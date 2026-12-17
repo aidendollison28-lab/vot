@@ -1,0 +1,373 @@
+local P = game:GetService("Players")
+local U = game:GetService("UserInputService")
+local I = game:GetService("InsertService")
+local H = game:GetService("HttpService")
+local SG = game:GetService("StarterGui")
+local lp = P.LocalPlayer or P.PlayerAdded:Wait()
+local pg = lp:WaitForChild("PlayerGui")
+
+if pg:FindFirstChild("VortexCloneHub") then
+	pg.VortexCloneHub:Destroy()
+end
+
+local FILE = "VortexEmotes.json"
+local List = {
+	{Name = "Rocket Man", Id = 11444443576},
+	{Name = "Gold Rush Kid", Id = 10714347256},
+	{Name = "Sliving", Id = 15122972413},
+	{Name = "Super Freaky", Id = 14352343065},
+	{Name = "Floss Dance", Id = 5917459365},
+	{Name = "Hype Dance", Id = 3695333486},
+	{Name = "Stadium", Id = 3360686498},
+	{Name = "Godlike", Id = 3337994105},
+	{Name = "Applaud", Id = 5915693819},
+	{Name = "Laugh", Id = 4841405708}
+}
+
+local function saveJson()
+	if type(writefile) == "function" then
+		pcall(writefile, FILE, H:JSONEncode(List))
+	end
+end
+
+if type(isfile) == "function" and type(readfile) == "function" then
+	local ok, ex = pcall(isfile, FILE)
+	if ok and ex then
+		local okR, raw = pcall(readfile, FILE)
+		local okD, dec = pcall(function() return H:JSONDecode(raw) end)
+		if okR and okD and type(dec) == "table" and #dec > 0 then
+			List = dec
+		end
+	end
+else
+	saveJson()
+end
+
+-- Check if the game allows Roblox's native Emote Wheel
+local function isNativeWheelEnabled()
+	local ok, res = pcall(function()
+		return SG:GetCoreGuiEnabled(Enum.CoreGuiType.EmotesMenu)
+	end)
+	return ok and res == true
+end
+
+-- Inject emotes directly into Roblox's actual Emote Wheel
+local wheelOffset = 0
+local function syncNativeWheel()
+	local hum = lp.Character and lp.Character:FindFirstChildOfClass("Humanoid")
+	if not hum then return end
+	pcall(function()
+		local desc = hum:GetAppliedDescription()
+		local w, eq = {}, {}
+		for slot = 1, 8 do
+			local idx = ((wheelOffset + slot - 1) % #List) + 1
+			local item = List[idx]
+			if item then
+				w[item.Name] = {tonumber(item.Id)}
+				eq[slot] = item.Name
+			end
+		end
+		desc:SetEmotes(w)
+		desc:SetEquippedEmotes(eq)
+		hum:ApplyDescription(desc)
+	end)
+end
+
+if lp.Character then task.spawn(syncNativeWheel) end
+lp.CharacterAdded:Connect(function()
+	task.wait(0.8)
+	syncNativeWheel()
+end)
+
+local function mk(c, p, pr)
+	local o = Instance.new(c)
+	for k, v in pairs(pr) do o[k] = v end
+	o.Parent = p
+	return o
+end
+
+-- Universal 4-Method Animation Resolver (Works for Catalog, Limited, UGC, Off-Sale & Raw IDs)
+local function resolveAnimObject(id)
+	local n = tonumber(id)
+	if not n then return nil end
+	local ok1, m = pcall(function() return I:LoadAsset(n) end)
+	if ok1 and m then
+		local f = m:IsA("Animation") and m or m:FindFirstChildWhichIsA("Animation", true)
+		if f then
+			local c = f:Clone()
+			m:Destroy()
+			return c
+		end
+		m:Destroy()
+	end
+	if type(game.GetObjects) == "function" then
+		local ok2, o = pcall(function() return game:GetObjects("rbxassetid://" .. n) end)
+		if ok2 and o and o[1] then
+			local f = o[1]:IsA("Animation") and o[1] or o[1]:FindFirstChildWhichIsA("Animation", true)
+			if f then return f:Clone() end
+		end
+	end
+	local a = Instance.new("Animation")
+	a.AnimationId = "rbxassetid://" .. n
+	return a
+end
+
+-- Play on Real Character
+local curTrack = nil
+local function stopEmote()
+	if curTrack then
+		pcall(function() curTrack:Stop(0.15) curTrack:Destroy() end)
+		curTrack = nil
+	end
+end
+
+local function playOnSelf(id)
+	local n = tonumber(id)
+	local hum = lp.Character and lp.Character:FindFirstChildOfClass("Humanoid")
+	if not n or not hum then return end
+	local anim = hum:FindFirstChildOfClass("Animator") or mk("Animator", hum, {})
+	stopEmote()
+	task.spawn(function()
+		local ok1, t1 = pcall(function() return hum:PlayEmoteAndGetAnimTrackById(n) end)
+		if ok1 and t1 then curTrack = t1 return end
+		local a = resolveAnimObject(n)
+		if a then
+			local ok2, t2 = pcall(function() return anim:LoadAnimation(a) end)
+			if ok2 and t2 then
+				t2.Priority = Enum.AnimationPriority.Action4
+				t2.Looped = true
+				t2:Play(0.15)
+				curTrack = t2
+			end
+		end
+	end)
+end
+
+local gui = mk("ScreenGui", pg, {Name = "VortexCloneHub", ResetOnSpawn = false, DisplayOrder = 999999, IgnoreGuiInset = true})
+
+-- Top-Bar Button (Opens Manager or Fallback Wheel if game disabled Roblox's wheel)
+local topBtn = mk("TextButton", gui, {Size = UDim2.new(0, 34, 0, 34), Position = UDim2.new(0, 152, 0, 6), BackgroundColor3 = Color3.fromRGB(18, 21, 32), BackgroundTransparency = 0.15, BorderSizePixel = 0, Text = "💃", TextColor3 = Color3.new(1, 1, 1), Font = Enum.Font.SourceSansBold, TextSize = 18})
+mk("UICorner", topBtn, {CornerRadius = UDim.new(1, 0)})
+mk("UIStroke", topBtn, {Color = Color3.fromRGB(124, 77, 255), Thickness = 1.5})
+
+-- ==========================================
+-- 1. 3D CLONE PREVIEWER (ViewportFrame)
+-- ==========================================
+local previewBox = mk("Frame", gui, {Size = UDim2.new(0, 220, 0, 270), Position = UDim2.new(0.5, 200, 0.5, -135), BackgroundColor3 = Color3.fromRGB(14, 17, 26), BorderSizePixel = 2, BorderColor3 = Color3.fromRGB(0, 229, 255), Active = true, Draggable = true, Visible = false})
+local pTitle = mk("TextLabel", previewBox, {Size = UDim2.new(1, -30, 0, 28), Position = UDim2.new(0, 8, 0, 0), BackgroundTransparency = 1, Text = "CLONE PREVIEW", TextColor3 = Color3.fromRGB(0, 229, 255), Font = Enum.Font.SourceSansBold, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left})
+local pClose = mk("TextButton", previewBox, {Size = UDim2.new(0, 24, 0, 22), Position = UDim2.new(1, -27, 0, 3), BackgroundColor3 = Color3.fromRGB(215, 55, 70), Text = "X", TextColor3 = Color3.new(1, 1, 1), Font = Enum.Font.SourceSansBold, TextSize = 11})
+
+local vp = mk("ViewportFrame", previewBox, {Size = UDim2.new(1, -12, 1, -36), Position = UDim2.new(0, 6, 0, 30), BackgroundColor3 = Color3.fromRGB(10, 12, 18), BorderSizePixel = 0})
+local worldModel = mk("WorldModel", vp, {})
+local vpCam = mk("Camera", vp, {})
+vp.CurrentCamera = vpCam
+
+pClose.MouseButton1Click:Connect(function()
+	previewBox.Visible = false
+	worldModel:ClearAllChildren()
+end)
+
+local function previewOnClone(id, name)
+	local char = lp.Character
+	if not char then return end
+	previewBox.Visible = true
+	pTitle.Text = "PREVIEW: " .. tostring(name)
+	worldModel:ClearAllChildren()
+
+	char.Archivable = true
+	local clone = char:Clone()
+	char.Archivable = false
+	for _, d in ipairs(clone:GetDescendants()) do
+		if d:IsA("Script") or d:IsA("LocalScript") or d:IsA("Sound") then
+			d:Destroy()
+		end
+	end
+	clone.Parent = worldModel
+	local hrp = clone:FindFirstChild("HumanoidRootPart")
+	local hum = clone:FindFirstChildOfClass("Humanoid")
+	if hrp then
+		clone:PivotTo(CFrame.new(0, 0, 0))
+		vpCam.CFrame = CFrame.new(Vector3.new(0, 1.2, -5.2), Vector3.new(0, 0.8, 0))
+	end
+	if hum then
+		local animator = hum:FindFirstChildOfClass("Animator") or mk("Animator", hum, {})
+		task.spawn(function()
+			local a = resolveAnimObject(id)
+			if a then
+				local ok, tr = pcall(function() return animator:LoadAnimation(a) end)
+				if ok and tr then
+					tr.Priority = Enum.AnimationPriority.Action4
+					tr.Looped = true
+					tr:Play(0.1)
+				end
+			end
+		end)
+	end
+end
+
+-- ==========================================
+-- 2. FALLBACK RADIAL WHEEL (Only used when game disables Roblox's wheel)
+-- ==========================================
+local wheelFrame = mk("Frame", gui, {Size = UDim2.new(0, 350, 0, 405), Position = UDim2.new(0.5, -175, 0.5, -202), BackgroundTransparency = 1, Visible = false})
+local wTop = mk("Frame", wheelFrame, {Size = UDim2.new(1, 0, 0, 34), BackgroundColor3 = Color3.fromRGB(16, 19, 28), BorderSizePixel = 2, BorderColor3 = Color3.fromRGB(124, 77, 255)})
+local wSearch = mk("TextBox", wTop, {Size = UDim2.new(1, -96, 1, -6), Position = UDim2.new(0, 4, 0, 3), BackgroundColor3 = Color3.fromRGB(26, 30, 44), BorderSizePixel = 0, PlaceholderText = "Search emotes (type A...)", Text = "", TextColor3 = Color3.new(1, 1, 1), Font = Enum.Font.SourceSansBold, TextSize = 12, ClearTextOnFocus = false})
+local wAddBtn = mk("TextButton", wTop, {Size = UDim2.new(0, 54, 1, -6), Position = UDim2.new(1, -88, 0, 3), BackgroundColor3 = Color3.fromRGB(124, 77, 255), Text = "+ ADD", TextColor3 = Color3.new(1, 1, 1), Font = Enum.Font.SourceSansBold, TextSize = 11})
+local wCloseBtn = mk("TextButton", wTop, {Size = UDim2.new(0, 26, 1, -6), Position = UDim2.new(1, -30, 0, 3), BackgroundColor3 = Color3.fromRGB(215, 55, 70), Text = "X", TextColor3 = Color3.new(1, 1, 1), Font = Enum.Font.SourceSansBold, TextSize = 12})
+
+local ring = mk("Frame", wheelFrame, {Size = UDim2.new(0, 300, 0, 300), Position = UDim2.new(0.5, -150, 0, 46), BackgroundColor3 = Color3.fromRGB(14, 17, 26), BackgroundTransparency = 0.15, BorderSizePixel = 2, BorderColor3 = Color3.fromRGB(124, 77, 255)})
+mk("UICorner", ring, {CornerRadius = UDim.new(1, 0)})
+local centerStop = mk("TextButton", ring, {Size = UDim2.new(0, 88, 0, 88), Position = UDim2.new(0.5, -44, 0.5, -44), BackgroundColor3 = Color3.fromRGB(22, 26, 38), BorderSizePixel = 0, Text = "STOP\nEMOTE", TextColor3 = Color3.fromRGB(0, 229, 255), Font = Enum.Font.SourceSansBold, TextSize = 12})
+mk("UICorner", centerStop, {CornerRadius = UDim.new(1, 0)})
+centerStop.MouseButton1Click:Connect(stopEmote)
+
+local leftBtn = mk("TextButton", wheelFrame, {Size = UDim2.new(0, 44, 0, 30), Position = UDim2.new(0.5, -106, 1, -34), BackgroundColor3 = Color3.fromRGB(24, 28, 42), BorderColor3 = Color3.fromRGB(124, 77, 255), Text = "<", TextColor3 = Color3.new(1, 1, 1), Font = Enum.Font.SourceSansBold, TextSize = 16})
+local pageLbl = mk("TextLabel", wheelFrame, {Size = UDim2.new(0, 108, 0, 30), Position = UDim2.new(0.5, -54, 1, -34), BackgroundColor3 = Color3.fromRGB(16, 19, 28), BorderColor3 = Color3.fromRGB(55, 62, 85), Text = "PAGE 1 / 1", TextColor3 = Color3.fromRGB(0, 229, 255), Font = Enum.Font.SourceSansBold, TextSize = 12})
+local rightBtn = mk("TextButton", wheelFrame, {Size = UDim2.new(0, 44, 0, 30), Position = UDim2.new(0.5, 62, 1, -34), BackgroundColor3 = Color3.fromRGB(24, 28, 42), BorderColor3 = Color3.fromRGB(124, 77, 255), Text = ">", TextColor3 = Color3.new(1, 1, 1), Font = Enum.Font.SourceSansBold, TextSize = 16})
+local wheelPage = 1
+local function getFiltered(q)
+q = string.lower(q or "")
+if q == "" then return List end
+local starts, contains = {}, {}
+for _, it in ipairs(List) do
+local low = string.lower(tostring(it.Name))
+if string.sub(low, 1, #q) == q then
+table.insert(starts, it)
+elseif string.find(low, q, 1, true) or string.find(tostring(it.Id), q, 1, true) then
+table.insert(contains, it)
+end
+end
+for _, it in ipairs(contains) do table.insert(starts, it) end
+return starts
+end
+local function renderFallbackWheel()
+for _, c in ipairs(ring:GetChildren()) do
+if c:IsA("TextButton") and c ~= centerStop then c:Destroy() end
+end
+local items = getFiltered(wSearch.Text)
+local totalPages = math.max(1, math.ceil(#items / 8))
+if wheelPage > totalPages then wheelPage = 1 end
+if wheelPage < 1 then wheelPage = totalPages end
+pageLbl.Text = "PAGE " .. wheelPage .. " / " .. totalPages
+local startIdx = (wheelPage - 1) * 8
+for s = 1, 8 do
+local item = items[startIdx + s]
+local ang = math.rad(-90 + (s - 1) * 45)
+local x = 150 + math.cos(ang) * 102 - 33
+local y = 150 + math.sin(ang) * 102 - 33
+local slot = mk("TextButton", ring, {Size = UDim2.new(0, 66, 0, 66), Position = UDim2.new(0, x, 0, y), BackgroundColor3 = Color3.fromRGB(26, 30, 44), Text = ""})
+mk("UICorner", slot, {CornerRadius = UDim.new(1, 0)})
+if item then
+local img = mk("ImageLabel", slot, {Size = UDim2.new(1, -6, 1, -6), Position = UDim2.new(0, 3, 0, 3), BackgroundTransparency = 1, Image = "rbxthumb://type=Asset&id=" .. tostring(item.Id) .. "&w=150&h=150"})
+mk("UICorner", img, {CornerRadius = UDim.new(1, 0)})
+mk("TextLabel", slot, {Size = UDim2.new(1, 0, 0, 15), Position = UDim2.new(0, 0, 1, -15), BackgroundColor3 = Color3.fromRGB(10, 12, 18), BackgroundTransparency = 0.2, Text = tostring(item.Name), TextColor3 = Color3.new(1, 1, 1), Font = Enum.Font.SourceSansBold, TextSize = 10, TextTruncate = Enum.TextTruncate.AtEnd})
+slot.MouseButton1Click:Connect(function()
+playOnSelf(item.Id)
+wheelFrame.Visible = false
+end)
+end
+end
+end
+leftBtn.MouseButton1Click:Connect(function() wheelPage = wheelPage - 1 renderFallbackWheel() end)
+rightBtn.MouseButton1Click:Connect(function() wheelPage = wheelPage + 1 renderFallbackWheel() end)
+wSearch:GetPropertyChangedSignal("Text"):Connect(function() wheelPage = 1 renderFallbackWheel() end)
+wCloseBtn.MouseButton1Click:Connect(function() wheelFrame.Visible = false end)
+-- ==========================================
+-- 3. EMOTE MANAGER + CLONE VIEW + JSON GUIDE
+-- ==========================================
+local menu = mk("Frame", gui, {Size = UDim2.new(0, 375, 0, 490), Position = UDim2.new(0.5, -187, 0.5, -245), BackgroundColor3 = Color3.fromRGB(14, 17, 26), BorderSizePixel = 2, BorderColor3 = Color3.fromRGB(124, 77, 255), Active = true, Draggable = true, Visible = false})
+local mTop = mk("Frame", menu, {Size = UDim2.new(1, 0, 0, 32), BackgroundColor3 = Color3.fromRGB(22, 26, 38), BorderSizePixel = 0})
+mk("TextLabel", mTop, {Size = UDim2.new(1, -40, 1, 0), Position = UDim2.new(0, 8, 0, 0), BackgroundTransparency = 1, Text = "VORTEX EMOTE STUDIO (ALL IDs)", TextColor3 = Color3.fromRGB(0, 229, 255), Font = Enum.Font.SourceSansBold, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left})
+local mClose = mk("TextButton", mTop, {Size = UDim2.new(0, 26, 0, 24), Position = UDim2.new(1, -30, 0, 4), BackgroundColor3 = Color3.fromRGB(215, 55, 70), Text = "X", TextColor3 = Color3.new(1, 1, 1), Font = Enum.Font.SourceSansBold, TextSize = 12})
+mClose.MouseButton1Click:Connect(function() menu.Visible = false end)
+mk("TextLabel", menu, {Size = UDim2.new(1, -12, 0, 34), Position = UDim2.new(0, 6, 0, 36), BackgroundColor3 = Color3.fromRGB(22, 27, 40), BorderColor3 = Color3.fromRGB(0, 180, 120), Text = "Auto-Saves to: Solara -> workspace -> VortexEmotes.json\nDrop VortexEmotes.json into workspace after updates to restore!", TextColor3 = Color3.fromRGB(130, 240, 185), Font = Enum.Font.SourceSansBold, TextSize = 10, TextWrapped = true})
+local nBox = mk("TextBox", menu, {Size = UDim2.new(0.54, -6, 0, 28), Position = UDim2.new(0, 6, 0, 76), BackgroundColor3 = Color3.fromRGB(24, 28, 42), BorderColor3 = Color3.fromRGB(65, 75, 105), PlaceholderText = "Emote Name (e.g. Aki)", Text = "", TextColor3 = Color3.new(1, 1, 1), Font = Enum.Font.SourceSansBold, TextSize = 11, ClearTextOnFocus = false})
+local eBox = mk("TextBox", menu, {Size = UDim2.new(0.46, -6, 0, 28), Position = UDim2.new(0.54, 2, 0, 76), BackgroundColor3 = Color3.fromRGB(24, 28, 42), BorderColor3 = Color3.fromRGB(65, 75, 105), PlaceholderText = "Any Emote / Anim ID", Text = "", TextColor3 = Color3.new(1, 1, 1), Font = Enum.Font.Code, TextSize = 11, ClearTextOnFocus = false})
+local addOneBtn = mk("TextButton", menu, {Size = UDim2.new(1, -12, 0, 26), Position = UDim2.new(0, 6, 0, 108), BackgroundColor3 = Color3.fromRGB(0, 195, 105), Text = "+ ADD & KEEP ADDING MORE", TextColor3 = Color3.new(1, 1, 1), Font = Enum.Font.SourceSansBold, TextSize = 11})
+local bulkBox = mk("TextBox", menu, {Size = UDim2.new(1, -12, 0, 44), Position = UDim2.new(0, 6, 0, 140), BackgroundColor3 = Color3.fromRGB(18, 22, 33), BorderColor3 = Color3.fromRGB(65, 75, 105), PlaceholderText = "Bulk Paste: Name | EmoteID (or paste raw IDs one per line)", Text = "", TextColor3 = Color3.new(1, 1, 1), Font = Enum.Font.Code, TextSize = 11, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, MultiLine = true, ClearTextOnFocus = false})
+local bulkBtn = mk("TextButton", menu, {Size = UDim2.new(1, -12, 0, 26), Position = UDim2.new(0, 6, 0, 188), BackgroundColor3 = Color3.fromRGB(124, 77, 255), Text = "IMPORT BULK LIST & SYNC WHEEL", TextColor3 = Color3.new(1, 1, 1), Font = Enum.Font.SourceSansBold, TextSize = 11})
+local mSearch = mk("TextBox", menu, {Size = UDim2.new(1, -12, 0, 26), Position = UDim2.new(0, 6, 0, 220), BackgroundColor3 = Color3.fromRGB(24, 28, 42), BorderColor3 = Color3.fromRGB(65, 75, 105), PlaceholderText = "Search library (type 'A' to find Aki, Applaud...)", Text = "", TextColor3 = Color3.new(1, 1, 1), Font = Enum.Font.SourceSansBold, TextSize = 12, ClearTextOnFocus = false})
+local scroll = mk("ScrollingFrame", menu, {Size = UDim2.new(1, -12, 1, -288), Position = UDim2.new(0, 6, 0, 250), BackgroundColor3 = Color3.fromRGB(18, 22, 33), BorderColor3 = Color3.fromRGB(48, 56, 78), ScrollBarThickness = 5})
+local stopSelfBtn = mk("TextButton", menu, {Size = UDim2.new(0.48, -6, 0, 28), Position = UDim2.new(0, 6, 1, -32), BackgroundColor3 = Color3.fromRGB(215, 55, 70), Text = "STOP EMOTE", TextColor3 = Color3.new(1, 1, 1), Font = Enum.Font.SourceSansBold, TextSize = 11})
+local loadMoreBtn = mk("TextButton", menu, {Size = UDim2.new(0.48, -6, 0, 28), Position = UDim2.new(0.52, 0, 1, -32), BackgroundColor3 = Color3.fromRGB(65, 75, 110), Text = "LOAD +40 MORE", TextColor3 = Color3.new(1, 1, 1), Font = Enum.Font.SourceSansBold, TextSize = 11})
+stopSelfBtn.MouseButton1Click:Connect(stopEmote)
+local maxCards = 40
+local function renderMenu(reset)
+if reset then maxCards = 40 end
+for _, c in ipairs(scroll:GetChildren()) do
+if c:IsA("Frame") then c:Destroy() end
+end
+local items = getFiltered(mSearch.Text)
+local y = 4
+for i = 1, math.min(#items, maxCards) do
+local it = items[i]
+local row = mk("Frame", scroll, {Size = UDim2.new(1, -10, 0, 48), Position = UDim2.new(0, 5, 0, y), BackgroundColor3 = Color3.fromRGB(26, 30, 44), BorderColor3 = Color3.fromRGB(58, 66, 92)})
+mk("ImageLabel", row, {Size = UDim2.new(0, 40, 0, 40), Position = UDim2.new(0, 4, 0, 4), BackgroundColor3 = Color3.fromRGB(14, 17, 25), Image = "rbxthumb://type=Asset&id=" .. tostring(it.Id) .. "&w=150&h=150"})
+mk("TextLabel", row, {Size = UDim2.new(1, -158, 0, 20), Position = UDim2.new(0, 50, 0, 4), BackgroundTransparency = 1, Text = tostring(it.Name), TextColor3 = Color3.new(1, 1, 1), Font = Enum.Font.SourceSansBold, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd})
+mk("TextLabel", row, {Size = UDim2.new(1, -158, 0, 16), Position = UDim2.new(0, 50, 0, 26), BackgroundTransparency = 1, Text = "ID: " .. tostring(it.Id), TextColor3 = Color3.fromRGB(155, 170, 195), Font = Enum.Font.Code, TextSize = 10, TextXAlignment = Enum.TextXAlignment.Left})
+-- VIEW Button (3D Clone Preview)
+local vBtn = mk("TextButton", row, {Size = UDim2.new(0, 48, 0, 32), Position = UDim2.new(1, -104, 0, 8), BackgroundColor3 = Color3.fromRGB(0, 150, 230), Text = "VIEW", TextColor3 = Color3.new(1, 1, 1), Font = Enum.Font.SourceSansBold, TextSize = 11})
+vBtn.MouseButton1Click:Connect(function() previewOnClone(it.Id, it.Name) end)
+-- PLAY Button (Real Character)
+local pBtn = mk("TextButton", row, {Size = UDim2.new(0, 48, 0, 32), Position = UDim2.new(1, -52, 0, 8), BackgroundColor3 = Color3.fromRGB(0, 195, 105), Text = "PLAY", TextColor3 = Color3.new(1, 1, 1), Font = Enum.Font.SourceSansBold, TextSize = 11})
+pBtn.MouseButton1Click:Connect(function() playOnSelf(it.Id) end)
+y = y + 52
+end
+scroll.CanvasSize = UDim2.new(0, 0, 0, y + 4)
+loadMoreBtn.Visible = (#items > maxCards)
+end
+addOneBtn.MouseButton1Click:Connect(function()
+local eid = tonumber((eBox.Text:gsub("%D", "")))
+if not eid then return end
+local nm = nBox.Text ~= "" and nBox.Text or ("Emote " .. eid)
+table.insert(List, 1, {Name = nm, Id = eid})
+saveJson()
+syncNativeWheel()
+nBox.Text = ""
+eBox.Text = ""
+renderMenu(true)
+renderFallbackWheel()
+end)
+bulkBtn.MouseButton1Click:Connect(function()
+local added = 0
+for line in string.gmatch(bulkBox.Text, "[^\r\n]+") do
+local idStr = string.match(line, "%d%d%d%d%d+")
+local eid = idStr and tonumber(idStr)
+if eid then
+local nm = line:gsub("rbxassetid://", ""):gsub("%d%d%d%d%d+", ""):gsub("[|,:;%-%[%]]", " "):gsub("%s+", " "):match("^%s*(.-)%s*$")
+table.insert(List, 1, {Name = (nm and nm ~= "") and nm or ("Emote " .. eid), Id = eid})
+added = added + 1
+end
+end
+if added > 0 then
+saveJson()
+syncNativeWheel()
+bulkBox.Text = ""
+renderMenu(true)
+renderFallbackWheel()
+end
+end)
+wAddBtn.MouseButton1Click:Connect(function()
+wheelFrame.Visible = false
+menu.Visible = true
+renderMenu(true)
+end)
+topBtn.MouseButton1Click:Connect(function()
+menu.Visible = not menu.Visible
+if menu.Visible then renderMenu(true) end
+end)
+loadMoreBtn.MouseButton1Click:Connect(function() maxCards = maxCards + 40 renderMenu(false) end)
+mSearch:GetPropertyChangedSignal("Text"):Connect(function() renderMenu(true) end)
+-- Smart Wheel Keybind (Uses Roblox's real wheel if enabled; uses Vortex Wheel if game disabled it)
+U.InputBegan:Connect(function(inp, gpe)
+if gpe then return end
+if inp.KeyCode == Enum.KeyCode.B or inp.KeyCode == Enum.KeyCode.Period then
+if isNativeWheelEnabled() then
+syncNativeWheel()
+wheelFrame.Visible = false
+else
+wheelFrame.Visible = not wheelFrame.Visible
+if wheelFrame.Visible then renderFallbackWheel() end
+end
+end
+end)
+renderMenu(true)
