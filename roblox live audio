@@ -1,0 +1,2620 @@
+local P,UIS,TS=game:GetService("Players"),game:GetService("UserInputService"),game:GetService("TweenService")
+local pg=P.LocalPlayer:WaitForChild("PlayerGui")
+if pg:FindFirstChild("NovaGenHub") then pg.NovaGenHub:Destroy() end
+local sg=Instance.new("ScreenGui",pg) sg.Name="NovaGenHub" sg.ResetOnSpawn=false sg.IgnoreGuiInset=true sg.DisplayOrder=999
+local conns={}
+local lf=Instance.new("Frame",sg) lf.Size=UDim2.new(1,0,1,0) lf.Position=UDim2.new(0,0,0,0) lf.BackgroundColor3=Color3.fromRGB(11,13,19) lf.ZIndex=90 Instance.new("UICorner",lf).CornerRadius=UDim.new(0,16) local ls=Instance.new("UIStroke",lf) ls.Color=Color3.fromRGB(139,92,246) ls.Thickness=1.5
+local ll=Instance.new("TextLabel",lf) ll.Size=UDim2.new(1,0,1,0) ll.BackgroundTransparency=1 ll.Text="LOADING roblox audio staeler and live songs" ll.TextColor3=Color3.fromRGB(139,92,246) ll.Font=Enum.Font.GothamBold ll.TextSize=20 ll.ZIndex=91
+local root=Instance.new("Frame",sg) root.Size=UDim2.new(0,634,0,432) root.Position=UDim2.new(0.5,-317,0.5,-216) root.BackgroundTransparency=1 root.Active=true root.Draggable=true root.Visible=false
+
+local stage=Instance.new("Frame",root) stage.Size=UDim2.new(1,0,1,-52) stage.BackgroundColor3=Color3.fromRGB(12,14,20) stage.BackgroundTransparency=0.14 stage.ClipsDescendants=true stage.ZIndex=2
+Instance.new("UICorner",stage).CornerRadius=UDim.new(0,16)
+local stStroke=Instance.new("UIStroke",stage) stStroke.Color=Color3.fromRGB(42,48,68) stStroke.Thickness=1.2
+
+local bg=Instance.new("ImageLabel",stage) bg.Size=UDim2.new(1,0,1,0) bg.BackgroundTransparency=1 bg.ScaleType=Enum.ScaleType.Crop bg.ZIndex=0
+local tint=Instance.new("Frame",stage) tint.Size=UDim2.new(1,0,1,0) tint.BackgroundColor3=Color3.fromRGB(12,14,20) tint.BackgroundTransparency=1 tint.BorderSizePixel=0 tint.ZIndex=1
+local top=Instance.new("Frame",stage) top.Size=UDim2.new(1,0,0,40) top.BackgroundTransparency=1 top.ZIndex=4
+local dot=Instance.new("Frame",top) dot.Size=UDim2.new(0,10,0,10) dot.Position=UDim2.new(0,16,0.5,-5) dot.BackgroundColor3=Color3.fromRGB(139,92,246) dot.ZIndex=5 Instance.new("UICorner",dot).CornerRadius=UDim.new(1,0)
+local ttl=Instance.new("TextLabel",top) ttl.Size=UDim2.new(1,-100,1,0) ttl.Position=UDim2.new(0,34,0,0) ttl.BackgroundTransparency=1 ttl.Text="roblox audio staeler and live songs" ttl.TextColor3=Color3.fromRGB(245,248,255) ttl.Font=Enum.Font.GothamBold ttl.TextSize=14 ttl.TextXAlignment=0 ttl.ZIndex=5
+local hb=Instance.new("TextButton",top) hb.Size=UDim2.new(0,44,0,24) hb.Position=UDim2.new(1,-78,0.5,-12) hb.BackgroundColor3=Color3.fromRGB(26,30,42) hb.Text="Hide" hb.TextColor3=Color3.fromRGB(210,220,240) hb.Font=Enum.Font.GothamSemibold hb.TextSize=11 hb.ZIndex=5 Instance.new("UICorner",hb).CornerRadius=UDim.new(1,0) hb.MouseButton1Click:Connect(function() root.Visible=false end)
+local xb=Instance.new("TextButton",top) xb.Size=UDim2.new(0,24,0,24) xb.Position=UDim2.new(1,-30,0.5,-12) xb.BackgroundColor3=Color3.fromRGB(26,30,42) xb.Text="X" xb.TextColor3=Color3.fromRGB(244,63,94) xb.Font=Enum.Font.GothamBold xb.TextSize=11 xb.ZIndex=5 Instance.new("UICorner",xb).CornerRadius=UDim.new(1,0)
+
+local gridArea=Instance.new("Frame",stage) gridArea.Size=UDim2.new(1,-24,1,-48) gridArea.Position=UDim2.new(0,12,0,40) gridArea.BackgroundTransparency=1 gridArea.ZIndex=4
+
+local dock=Instance.new("Frame",root) dock.Size=UDim2.new(0.92,0,0,44) dock.Position=UDim2.new(0.04,0,1,-44) dock.BackgroundColor3=Color3.fromRGB(16,19,28) dock.BackgroundTransparency=0.12 dock.ZIndex=4
+Instance.new("UICorner",dock).CornerRadius=UDim.new(1,0)
+local dkStroke=Instance.new("UIStroke",dock) dkStroke.Color=Color3.fromRGB(139,92,246) dkStroke.Thickness=1.2
+local dkScroll=Instance.new("ScrollingFrame",dock) dkScroll.Size=UDim2.new(1,-20,1,-6) dkScroll.Position=UDim2.new(0,10,0,3) dkScroll.BackgroundTransparency=1 dkScroll.CanvasSize=UDim2.new() dkScroll.AutomaticCanvasSize=Enum.AutomaticSize.X dkScroll.ScrollingDirection=Enum.ScrollingDirection.X dkScroll.ScrollBarThickness=3 dkScroll.ScrollBarImageColor3=Color3.fromRGB(139,92,246) dkScroll.ZIndex=5
+local dkList=Instance.new("UIListLayout",dkScroll) dkList.FillDirection=Enum.FillDirection.Horizontal dkList.HorizontalAlignment=Enum.HorizontalAlignment.Left dkList.VerticalAlignment=Enum.VerticalAlignment.Center dkList.Padding=UDim.new(0,6)
+
+local tabs,curPage={},nil
+local C1,C2=Color3.fromRGB(139,92,246),Color3.fromRGB(59,130,246)
+local TAB_STYLE,BTN_STYLE=1,1
+
+local function addTab(name)
+    local b=Instance.new("TextButton",dkScroll) b.Size=UDim2.new(0,96,0,26) b.BackgroundColor3=TAB_STYLE==3 and Color3.fromRGB(18,22,32) or Color3.fromRGB(26,31,44) b.Text=name b.TextColor3=Color3.fromRGB(225,232,248) b.Font=Enum.Font.GothamSemibold b.TextSize=12 b.ZIndex=6 Instance.new("UICorner",b).CornerRadius=UDim.new(1,0)
+    local ul=Instance.new("Frame",b) ul.Size=UDim2.new(0.7,0,0,2) ul.Position=UDim2.new(0.15,0,1,-2) ul.BackgroundColor3=C1 ul.BorderSizePixel=0 ul.Visible=false ul.ZIndex=7
+    local pgFrame=Instance.new("ScrollingFrame",gridArea) pgFrame.Size=UDim2.new(1,0,1,0) pgFrame.CanvasSize=UDim2.new() pgFrame.AutomaticCanvasSize=Enum.AutomaticSize.Y pgFrame.ScrollingDirection=Enum.ScrollingDirection.Y pgFrame.ScrollBarThickness=4 pgFrame.ScrollBarImageColor3=C1 pgFrame.BackgroundTransparency=1 pgFrame.Visible=false pgFrame.ZIndex=5
+    local pd=Instance.new("UIPadding",pgFrame) pd.PaddingRight=UDim.new(0,6) pd.PaddingBottom=UDim.new(0,6)
+    local g=Instance.new("UIGridLayout",pgFrame) g.CellSize=UDim2.new(0.485,0,0,66) g.CellPadding=UDim2.new(0.03,0,0,10)
+    local function sel()
+        if curPage then curPage.Visible=false end pgFrame.Visible=true curPage=pgFrame
+        for _,t in pairs(tabs) do t.B.BackgroundColor3=TAB_STYLE==3 and Color3.fromRGB(18,22,32) or Color3.fromRGB(26,31,44) t.U.Visible=false end
+        if TAB_STYLE==3 then b.BackgroundColor3=Color3.fromRGB(28,34,48) ul.Visible=true else b.BackgroundColor3=C1 end
+    end
+    b.MouseButton1Click:Connect(sel)
+    tabs[name]={B=b,U=ul,P=pgFrame} if not curPage then sel() end return pgFrame
+end
+
+local function mkTile(p,title,tag)
+    local f=Instance.new("Frame",p) f.BackgroundColor3=Color3.fromRGB(20,24,35) f.BackgroundTransparency=0.18 f.ZIndex=6 Instance.new("UICorner",f).CornerRadius=UDim.new(0,12)
+    local s=Instance.new("UIStroke",f) s.Color=BTN_STYLE==3 and C1 or Color3.fromRGB(44,52,74) s.Thickness=BTN_STYLE==3 and 1.3 or 1
+    local t=Instance.new("TextLabel",f)
+    if BTN_STYLE==2 then
+        t.Size=UDim2.new(0.55,0,1,0) t.Position=UDim2.new(0,12,0,0)
+    else
+        t.Size=UDim2.new(1,-60,0,22) t.Position=UDim2.new(0,12,0,8)
+    end
+    t.BackgroundTransparency=1 t.Text=title t.TextColor3=Color3.fromRGB(245,248,255) t.Font=Enum.Font.GothamBold t.TextSize=12 t.TextXAlignment=0 t.ZIndex=7
+    local bgd=Instance.new("TextLabel",f) bgd.Size=UDim2.new(0,48,0,18) bgd.Position=BTN_STYLE==2 and UDim2.new(0.56,0,0.5,-9) or UDim2.new(1,-56,0,10) bgd.BackgroundColor3=C1 bgd.BackgroundTransparency=0.82 bgd.Text=tag bgd.TextColor3=C1 bgd.Font=Enum.Font.GothamBold bgd.TextSize=9 bgd.ZIndex=7 Instance.new("UICorner",bgd).CornerRadius=UDim.new(1,0)
+    return f,t,bgd
+end
+
+local function addBtn(p,lbl,code)
+    local f=mkTile(p,lbl,"ACTION")
+    local b=Instance.new("TextButton",f)
+    b.Size=BTN_STYLE==2 and UDim2.new(0,92,0,26) or UDim2.new(1,-20,0,24)
+    b.Position=BTN_STYLE==2 and UDim2.new(1,-100,0.5,-13) or UDim2.new(0,10,1,-30)
+    b.BackgroundColor3=BTN_STYLE==3 and Color3.fromRGB(28,34,48) or C1 b.Text="Execute" b.TextColor3=Color3.new(1,1,1) b.Font=Enum.Font.GothamBold b.TextSize=11 b.ZIndex=7 Instance.new("UICorner",b).CornerRadius=UDim.new(0,7)
+    local fn=loadstring(code)
+    b.MouseButton1Click:Connect(function() if fn then pcall(fn) end end)
+end
+
+local function addTog(p,lbl,def,code)
+    local st=def
+    local f,_,bgd=mkTile(p,lbl,st and "ON" or "OFF")
+    local b=Instance.new("TextButton",f)
+    b.Size=BTN_STYLE==2 and UDim2.new(0,92,0,26) or UDim2.new(1,-20,0,24)
+    b.Position=BTN_STYLE==2 and UDim2.new(1,-100,0.5,-13) or UDim2.new(0,10,1,-30)
+    b.BackgroundColor3=st and C1 or Color3.fromRGB(34,40,56) b.Text=st and "Active" or "Disabled" b.TextColor3=Color3.new(1,1,1) b.Font=Enum.Font.GothamSemibold b.TextSize=11 b.ZIndex=7 Instance.new("UICorner",b).CornerRadius=UDim.new(0,7)
+    local fn=loadstring("local state=...\n"..code)
+    b.MouseButton1Click:Connect(function() st=not st bgd.Text=st and "ON" or "OFF" b.Text=st and "Active" or "Disabled" TS:Create(b,TweenInfo.new(0.15),{BackgroundColor3=st and C1 or Color3.fromRGB(34,40,56)}):Play() if fn then pcall(fn,st) end end)
+end
+
+local function addSld(p,lbl,mn,mx,df,code)
+    local f,_,bgd=mkTile(p,lbl,tostring(df))
+    local tr=Instance.new("TextButton",f)
+    tr.Size=BTN_STYLE==2 and UDim2.new(0.32,0,0,10) or UDim2.new(1,-20,0,10)
+    tr.Position=BTN_STYLE==2 and UDim2.new(0.66,0,0.5,-5) or UDim2.new(0,10,1,-22)
+    tr.BackgroundColor3=Color3.fromRGB(36,42,58) tr.Text="" tr.AutoButtonColor=false tr.ZIndex=7 Instance.new("UICorner",tr).CornerRadius=UDim.new(1,0)
+    local fl=Instance.new("Frame",tr) fl.Size=UDim2.new(math.clamp((df-mn)/math.max(1,mx-mn),0,1),0,1,0) fl.BackgroundColor3=C1 fl.BorderSizePixel=0 fl.ZIndex=8 Instance.new("UICorner",fl).CornerRadius=UDim.new(1,0)
+    local fn=loadstring("local value=...\n"..code) local dr=false
+    local function upd(x) local r=math.clamp((x-tr.AbsolutePosition.X)/math.max(1,tr.AbsoluteSize.X),0,1) fl.Size=UDim2.new(r,0,1,0) local v=math.floor(mn+r*(mx-mn)+0.5) bgd.Text=tostring(v) if fn then pcall(fn,v) end end
+    tr.MouseButton1Down:Connect(function() dr=true upd(UIS:GetMouseLocation().X) end)
+    table.insert(conns,UIS.InputChanged:Connect(function(i) if dr and i.UserInputType==Enum.UserInputType.MouseMovement then upd(i.Position.X) end end))
+    table.insert(conns,UIS.InputEnded:Connect(function(i) if i.UserInputType==Enum.UserInputType.MouseButton1 then dr=false end end))
+end
+
+local function addKey(p,lbl,keyN,code)
+    local bk=Enum.KeyCode[keyN] or Enum.KeyCode.E local lis=false
+    local f,_,bgd=mkTile(p,lbl,bk.Name)
+    local b=Instance.new("TextButton",f)
+    b.Size=BTN_STYLE==2 and UDim2.new(0,92,0,26) or UDim2.new(1,-20,0,24)
+    b.Position=BTN_STYLE==2 and UDim2.new(1,-100,0.5,-13) or UDim2.new(0,10,1,-30)
+    b.BackgroundColor3=Color3.fromRGB(34,40,56) b.Text="Bind: "..bk.Name b.TextColor3=Color3.new(1,1,1) b.Font=Enum.Font.GothamSemibold b.TextSize=11 b.ZIndex=7 Instance.new("UICorner",b).CornerRadius=UDim.new(0,7)
+    local fn=loadstring(code)
+    b.MouseButton1Click:Connect(function() lis=true b.Text="Press Key..." end)
+    table.insert(conns,UIS.InputBegan:Connect(function(i,g) if lis and i.UserInputType==Enum.UserInputType.Keyboard then bk=i.KeyCode bgd.Text=bk.Name b.Text="Bind: "..bk.Name lis=false elseif not g and not lis and i.KeyCode==bk then if fn then pcall(fn) end end end))
+end
+local t1=addTab("Main")
+addBtn(t1,"live roblox audio",[[
+-- Live Roblox Audio Browser UI + Boombox Mode
+-- Features: Draggable, Hide (_ / RightShift), Close (X), Boombox Mode Toggle (ðŸ“» Boombox / ðŸŽ§ Local), Live Name & Partial/Full ID Search, Cover Art, SoundService Fast Play/Stop, Instant Private Audio Detection, Global Stop Sound, Skip +/-10s, Loop, Sound FX Settings (Volume, Bass Boost, Pitch/Speed, Reverb, Distortion), Copy ID, Load More
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local MarketplaceService = game:GetService("MarketplaceService")
+local AssetService = game:GetService("AssetService")
+local HttpService = game:GetService("HttpService")
+local ContentProvider = game:GetService("ContentProvider")
+local SoundService = game:GetService("SoundService")
+local LogService = game:GetService("LogService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- Clean up old instance & leftover sounds if re-executed
+if playerGui:FindFirstChild("LiveAudioBrowser") then
+	playerGui.LiveAudioBrowser:Destroy()
+end
+if SoundService:FindFirstChild("LiveAudioBrowserPreview") then
+	SoundService.LiveAudioBrowserPreview:Destroy()
+end
+
+-- State
+local currentPages = nil
+local currentCursor = ""
+local currentKeyword = ""
+local isLoading = false
+local searchVersion = 0
+local currentSound = nil
+local currentPlayingId = nil
+local playButtonsById = {}
+local blockedAudioIds = {}
+local boomboxMode = false
+
+-- Audio FX State
+local fxSettings = {
+	Volume = 1.0,
+	Bass = 0,          -- LowGain in dB (0 to 24)
+	Speed = 1.0,       -- PlaybackSpeed (0.5 to 2.0)
+	Reverb = 0,        -- 0 = Off, 1 = Medium, 2 = Heavy
+	Distortion = 0.0,  -- Level (0.0 to 0.8)
+	Looped = true
+}
+
+-- Create ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "LiveAudioBrowser"
+screenGui.ResetOnSpawn = false
+screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+screenGui.Parent = playerGui
+
+-- Floating Re-open Pill (shown when hidden)
+local reopenBtn = Instance.new("TextButton")
+reopenBtn.Name = "ReopenButton"
+reopenBtn.Size = UDim2.new(0, 130, 0, 34)
+reopenBtn.Position = UDim2.new(0, 16, 1, -50)
+reopenBtn.BackgroundColor3 = Color3.fromRGB(24, 26, 32)
+reopenBtn.TextColor3 = Color3.fromRGB(240, 242, 248)
+reopenBtn.Font = Enum.Font.GothamBold
+reopenBtn.TextSize = 13
+reopenBtn.Text = "ðŸŽµ Audio Browser"
+reopenBtn.Visible = false
+reopenBtn.Parent = screenGui
+
+local reopenCorner = Instance.new("UICorner")
+reopenCorner.CornerRadius = UDim.new(0, 8)
+reopenCorner.Parent = reopenBtn
+
+local reopenStroke = Instance.new("UIStroke")
+reopenStroke.Color = Color3.fromRGB(65, 130, 255)
+reopenStroke.Thickness = 1.2
+reopenStroke.Parent = reopenBtn
+
+-- Main Window
+local mainFrame = Instance.new("Frame")
+mainFrame.Name = "MainFrame"
+mainFrame.Size = UDim2.new(0, 440, 0, 500)
+mainFrame.Position = UDim2.new(0.5, -220, 0.5, -250)
+mainFrame.BackgroundColor3 = Color3.fromRGB(20, 22, 27)
+mainFrame.BorderSizePixel = 0
+mainFrame.Parent = screenGui
+
+local mainCorner = Instance.new("UICorner")
+mainCorner.CornerRadius = UDim.new(0, 12)
+mainCorner.Parent = mainFrame
+
+local mainStroke = Instance.new("UIStroke")
+mainStroke.Color = Color3.fromRGB(48, 52, 64)
+mainStroke.Thickness = 1.2
+mainStroke.Parent = mainFrame
+
+-- Top Bar (Drag Handle)
+local topBar = Instance.new("Frame")
+topBar.Name = "TopBar"
+topBar.Size = UDim2.new(1, 0, 0, 42)
+topBar.BackgroundColor3 = Color3.fromRGB(27, 30, 38)
+topBar.BorderSizePixel = 0
+topBar.Parent = mainFrame
+
+local topCorner = Instance.new("UICorner")
+topCorner.CornerRadius = UDim.new(0, 12)
+topCorner.Parent = topBar
+
+local topCover = Instance.new("Frame")
+topCover.Size = UDim2.new(1, 0, 0, 12)
+topCover.Position = UDim2.new(0, 0, 1, -12)
+topCover.BackgroundColor3 = Color3.fromRGB(27, 30, 38)
+topCover.BorderSizePixel = 0
+topCover.Parent = topBar
+
+local titleLabel = Instance.new("TextLabel")
+titleLabel.Size = UDim2.new(1, -248, 1, 0)
+titleLabel.Position = UDim2.new(0, 14, 0, 0)
+titleLabel.BackgroundTransparency = 1
+titleLabel.Text = "Live Audio Finder"
+titleLabel.TextColor3 = Color3.fromRGB(245, 247, 252)
+titleLabel.Font = Enum.Font.GothamBold
+titleLabel.TextSize = 14
+titleLabel.TextTruncate = Enum.TextTruncate.AtEnd
+titleLabel.TextXAlignment = Enum.TextXAlignment.Left
+titleLabel.Parent = topBar
+
+-- Boombox Mode Toggle Button (ðŸŽ§ Local / ðŸ“» Boombox)
+local boomboxBtn = Instance.new("TextButton")
+boomboxBtn.Name = "BoomboxToggleButton"
+boomboxBtn.Size = UDim2.new(0, 84, 0, 26)
+boomboxBtn.Position = UDim2.new(1, -220, 0.5, -13)
+boomboxBtn.BackgroundColor3 = Color3.fromRGB(42, 46, 58)
+boomboxBtn.Text = "ðŸŽ§ Local"
+boomboxBtn.TextColor3 = Color3.fromRGB(220, 224, 235)
+boomboxBtn.Font = Enum.Font.GothamBold
+boomboxBtn.TextSize = 11
+boomboxBtn.Parent = topBar
+
+local boomboxCorner = Instance.new("UICorner")
+boomboxCorner.CornerRadius = UDim.new(0, 6)
+boomboxCorner.Parent = boomboxBtn
+
+-- Settings / FX Toggle Button (âš™ FX)
+local fxToggleBtn = Instance.new("TextButton")
+fxToggleBtn.Name = "FxToggleButton"
+fxToggleBtn.Size = UDim2.new(0, 52, 0, 26)
+fxToggleBtn.Position = UDim2.new(1, -130, 0.5, -13)
+fxToggleBtn.BackgroundColor3 = Color3.fromRGB(42, 46, 58)
+fxToggleBtn.Text = "âš™ FX"
+fxToggleBtn.TextColor3 = Color3.fromRGB(220, 224, 235)
+fxToggleBtn.Font = Enum.Font.GothamBold
+fxToggleBtn.TextSize = 12
+fxToggleBtn.Parent = topBar
+
+local fxToggleCorner = Instance.new("UICorner")
+fxToggleCorner.CornerRadius = UDim.new(0, 6)
+fxToggleCorner.Parent = fxToggleBtn
+
+-- Hide Button (_)
+local hideBtn = Instance.new("TextButton")
+hideBtn.Name = "HideButton"
+hideBtn.Size = UDim2.new(0, 30, 0, 26)
+hideBtn.Position = UDim2.new(1, -72, 0.5, -13)
+hideBtn.BackgroundColor3 = Color3.fromRGB(42, 46, 58)
+hideBtn.Text = "â€”"
+hideBtn.TextColor3 = Color3.fromRGB(220, 224, 235)
+hideBtn.Font = Enum.Font.GothamBold
+hideBtn.TextSize = 13
+hideBtn.Parent = topBar
+
+local hideCorner = Instance.new("UICorner")
+hideCorner.CornerRadius = UDim.new(0, 6)
+hideCorner.Parent = hideBtn
+
+-- Close Button (X)
+local closeBtn = Instance.new("TextButton")
+closeBtn.Name = "CloseButton"
+closeBtn.Size = UDim2.new(0, 30, 0, 26)
+closeBtn.Position = UDim2.new(1, -36, 0.5, -13)
+closeBtn.BackgroundColor3 = Color3.fromRGB(190, 55, 65)
+closeBtn.Text = "X"
+closeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+closeBtn.Font = Enum.Font.GothamBold
+closeBtn.TextSize = 13
+closeBtn.Parent = topBar
+
+local closeCorner = Instance.new("UICorner")
+closeCorner.CornerRadius = UDim.new(0, 6)
+closeCorner.Parent = closeBtn
+
+-- Smooth Dragging Logic
+do
+	local dragging = false
+	local dragStart, startPos
+
+	topBar.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+			dragging = true
+			dragStart = input.Position
+			startPos = mainFrame.Position
+		end
+	end)
+
+	UserInputService.InputChanged:Connect(function(input)
+		if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+			local delta = input.Position - dragStart
+			mainFrame.Position = UDim2.new(
+				startPos.X.Scale,
+				startPos.X.Offset + delta.X,
+				startPos.Y.Scale,
+				startPos.Y.Offset + delta.Y
+			)
+		end
+	end)
+
+	UserInputService.InputEnded:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+			dragging = false
+		end
+	end)
+end
+
+-- Search Container
+local searchFrame = Instance.new("Frame")
+searchFrame.Size = UDim2.new(1, -124, 0, 38)
+searchFrame.Position = UDim2.new(0, 12, 0, 52)
+searchFrame.BackgroundColor3 = Color3.fromRGB(30, 33, 42)
+searchFrame.BorderSizePixel = 0
+searchFrame.Parent = mainFrame
+
+local searchCorner = Instance.new("UICorner")
+searchCorner.CornerRadius = UDim.new(0, 8)
+searchCorner.Parent = searchFrame
+
+local searchStroke = Instance.new("UIStroke")
+searchStroke.Color = Color3.fromRGB(58, 63, 78)
+searchStroke.Thickness = 1
+searchStroke.Parent = searchFrame
+
+-- Global Stop Sound Button (next to search bar)
+local globalStopBtn = Instance.new("TextButton")
+globalStopBtn.Name = "GlobalStopButton"
+globalStopBtn.Size = UDim2.new(0, 92, 0, 38)
+globalStopBtn.Position = UDim2.new(1, -104, 0, 52)
+globalStopBtn.BackgroundColor3 = Color3.fromRGB(45, 50, 64)
+globalStopBtn.Text = "â¹ Stop Sound"
+globalStopBtn.TextColor3 = Color3.fromRGB(160, 166, 182)
+globalStopBtn.Font = Enum.Font.GothamBold
+globalStopBtn.TextSize = 11
+globalStopBtn.Parent = mainFrame
+
+local globalStopCorner = Instance.new("UICorner")
+globalStopCorner.CornerRadius = UDim.new(0, 8)
+globalStopCorner.Parent = globalStopBtn
+
+local searchBox = Instance.new("TextBox")
+searchBox.Size = UDim2.new(1, -44, 1, 0)
+searchBox.Position = UDim2.new(0, 12, 0, 0)
+searchBox.BackgroundTransparency = 1
+searchBox.PlaceholderText = "Type song name or sound ID..."
+searchBox.PlaceholderColor3 = Color3.fromRGB(130, 136, 152)
+searchBox.Text = ""
+searchBox.TextColor3 = Color3.fromRGB(245, 247, 252)
+searchBox.Font = Enum.Font.Gotham
+searchBox.TextSize = 13
+searchBox.TextXAlignment = Enum.TextXAlignment.Left
+searchBox.ClearTextOnFocus = false
+searchBox.Parent = searchFrame
+
+local clearSearchBtn = Instance.new("TextButton")
+clearSearchBtn.Size = UDim2.new(0, 28, 0, 28)
+clearSearchBtn.Position = UDim2.new(1, -33, 0.5, -14)
+clearSearchBtn.BackgroundTransparency = 1
+clearSearchBtn.Text = "âœ•"
+clearSearchBtn.TextColor3 = Color3.fromRGB(150, 156, 172)
+clearSearchBtn.Font = Enum.Font.GothamBold
+clearSearchBtn.TextSize = 13
+clearSearchBtn.Visible = false
+clearSearchBtn.Parent = searchFrame
+
+-- Collapsible Sound FX & Playback Settings Panel
+local fxPanel = Instance.new("Frame")
+fxPanel.Name = "FxPanel"
+fxPanel.Size = UDim2.new(1, -24, 0, 148)
+fxPanel.Position = UDim2.new(0, 12, 0, 96)
+fxPanel.BackgroundColor3 = Color3.fromRGB(26, 29, 37)
+fxPanel.BorderSizePixel = 0
+fxPanel.Visible = false
+fxPanel.Parent = mainFrame
+
+local fxPanelCorner = Instance.new("UICorner")
+fxPanelCorner.CornerRadius = UDim.new(0, 8)
+fxPanelCorner.Parent = fxPanel
+
+local fxPanelStroke = Instance.new("UIStroke")
+fxPanelStroke.Color = Color3.fromRGB(65, 130, 255)
+fxPanelStroke.Thickness = 1
+fxPanelStroke.Parent = fxPanel
+
+-- Apply live FX to currentSound (or Boombox Handle Sound if active)
+local function getTargetSoundForFX()
+	if currentSound then
+		return currentSound
+	end
+	local char = player.Character
+	if char then
+		for _, desc in ipairs(char:GetDescendants()) do
+			if desc:IsA("Sound") and desc.IsPlaying then
+				return desc
+			end
+		end
+	end
+	return nil
+end
+
+local function applySoundFX(sound)
+	local target = sound or getTargetSoundForFX()
+	if not target then return end
+	target.Volume = fxSettings.Volume
+	target.PlaybackSpeed = fxSettings.Speed
+	target.Looped = fxSettings.Looped
+
+	-- Bass Boost (EqualizerSoundEffect)
+	local eq = target:FindFirstChild("BassEQ") or Instance.new("EqualizerSoundEffect")
+	eq.Name = "BassEQ"
+	eq.LowGain = fxSettings.Bass
+	eq.MidGain = 0
+	eq.HighGain = fxSettings.Bass > 12 and -2 or 0
+	eq.Enabled = (fxSettings.Bass > 0)
+	eq.Parent = target
+
+	-- Reverb
+	local rev = target:FindFirstChild("FxReverb") or Instance.new("ReverbSoundEffect")
+	rev.Name = "FxReverb"
+	if fxSettings.Reverb == 1 then
+		rev.DecayTime = 1.5
+		rev.Density = 0.7
+		rev.Diffusion = 0.7
+		rev.DryLevel = 0
+		rev.WetLevel = -6
+		rev.Enabled = true
+	elseif fxSettings.Reverb == 2 then
+		rev.DecayTime = 3.2
+		rev.Density = 1.0
+		rev.Diffusion = 1.0
+		rev.DryLevel = -2
+		rev.WetLevel = 0
+		rev.Enabled = true
+	else
+		rev.Enabled = false
+	end
+	rev.Parent = target
+
+	-- Distortion
+	local dist = target:FindFirstChild("FxDistortion") or Instance.new("DistortionSoundEffect")
+	dist.Name = "FxDistortion"
+	dist.Level = fxSettings.Distortion
+	dist.Enabled = (fxSettings.Distortion > 0)
+	dist.Parent = target
+end
+
+-- Helper to build compact FX control rows inside fxPanel
+local fxValueLabels = {}
+local function createStepperRow(rowIndex, colIndex, title, getTextFn, onMinus, onPlus)
+	local colWidth = 200
+	local xPos = colIndex == 1 and 8 or 212
+	local yPos = 8 + (rowIndex - 1) * 34
+
+	local holder = Instance.new("Frame")
+	holder.Size = UDim2.new(0, colWidth, 0, 28)
+	holder.Position = UDim2.new(0, xPos, 0, yPos)
+	holder.BackgroundColor3 = Color3.fromRGB(34, 38, 49)
+	holder.BorderSizePixel = 0
+	holder.Parent = fxPanel
+
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, 6)
+	c.Parent = holder
+
+	local lbl = Instance.new("TextLabel")
+	lbl.Size = UDim2.new(1, -56, 1, 0)
+	lbl.Position = UDim2.new(0, 8, 0, 0)
+	lbl.BackgroundTransparency = 1
+	lbl.Text = title .. ": " .. getTextFn()
+	lbl.TextColor3 = Color3.fromRGB(230, 234, 245)
+	lbl.Font = Enum.Font.GothamBold
+	lbl.TextSize = 11
+	lbl.TextXAlignment = Enum.TextXAlignment.Left
+	lbl.Parent = holder
+	fxValueLabels[title] = { label = lbl, getText = getTextFn }
+
+	local minusBtn = Instance.new("TextButton")
+	minusBtn.Size = UDim2.new(0, 22, 0, 22)
+	minusBtn.Position = UDim2.new(1, -48, 0.5, -11)
+	minusBtn.BackgroundColor3 = Color3.fromRGB(48, 53, 68)
+	minusBtn.Text = "-"
+	minusBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	minusBtn.Font = Enum.Font.GothamBold
+	minusBtn.TextSize = 13
+	minusBtn.Parent = holder
+	local mc = Instance.new("UICorner")
+	mc.CornerRadius = UDim.new(0, 5)
+	mc.Parent = minusBtn
+
+	local plusBtn = Instance.new("TextButton")
+	plusBtn.Size = UDim2.new(0, 22, 0, 22)
+	plusBtn.Position = UDim2.new(1, -24, 0.5, -11)
+	plusBtn.BackgroundColor3 = Color3.fromRGB(65, 130, 255)
+	plusBtn.Text = "+"
+	plusBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	plusBtn.Font = Enum.Font.GothamBold
+	plusBtn.TextSize = 13
+	plusBtn.Parent = holder
+	local pc = Instance.new("UICorner")
+	pc.CornerRadius = UDim.new(0, 5)
+	pc.Parent = plusBtn
+
+	minusBtn.MouseButton1Click:Connect(function()
+		onMinus()
+		lbl.Text = title .. ": " .. getTextFn()
+		applySoundFX()
+	end)
+
+	plusBtn.MouseButton1Click:Connect(function()
+		onPlus()
+		lbl.Text = title .. ": " .. getTextFn()
+		applySoundFX()
+	end)
+end
+
+-- Row 1: Bass Boost & Volume
+createStepperRow(1, 1, "Bass", function()
+	return "+" .. tostring(fxSettings.Bass) .. " dB"
+end, function()
+	fxSettings.Bass = math.max(0, fxSettings.Bass - 4)
+end, function()
+	fxSettings.Bass = math.min(24, fxSettings.Bass + 4)
+end)
+
+createStepperRow(1, 2, "Volume", function()
+	return string.format("%.1fx", fxSettings.Volume)
+end, function()
+	fxSettings.Volume = math.max(0, math.floor((fxSettings.Volume - 0.2) * 10 + 0.5) / 10)
+end, function()
+	fxSettings.Volume = math.min(3.0, math.floor((fxSettings.Volume + 0.2) * 10 + 0.5) / 10)
+end)
+
+-- Row 2: Pitch/Speed & Distortion
+createStepperRow(2, 1, "Pitch/Spd", function()
+	return string.format("%.2fx", fxSettings.Speed)
+end, function()
+	fxSettings.Speed = math.max(0.5, math.floor((fxSettings.Speed - 0.1) * 100 + 0.5) / 100)
+end, function()
+	fxSettings.Speed = math.min(2.0, math.floor((fxSettings.Speed + 0.1) * 100 + 0.5) / 100)
+end)
+
+createStepperRow(2, 2, "Distort", function()
+	return tostring(math.floor(fxSettings.Distortion * 100 + 0.5)) .. "%"
+end, function()
+	fxSettings.Distortion = math.max(0, math.floor((fxSettings.Distortion - 0.15) * 100 + 0.5) / 100)
+end, function()
+	fxSettings.Distortion = math.min(0.75, math.floor((fxSettings.Distortion + 0.15) * 100 + 0.5) / 100)
+end)
+
+-- Row 3: Reverb & Skip Intro (+10s)
+createStepperRow(3, 1, "Reverb", function()
+	return fxSettings.Reverb == 0 and "Off" or (fxSettings.Reverb == 1 and "Club" or "Hall")
+end, function()
+	fxSettings.Reverb = math.max(0, fxSettings.Reverb - 1)
+end, function()
+	fxSettings.Reverb = math.min(2, fxSettings.Reverb + 1)
+end)
+
+-- Skip / Scrub Controls (-10s / +10s) for long intros
+local skipHolder = Instance.new("Frame")
+skipHolder.Size = UDim2.new(0, 200, 0, 28)
+skipHolder.Position = UDim2.new(0, 212, 0, 76)
+skipHolder.BackgroundColor3 = Color3.fromRGB(34, 38, 49)
+skipHolder.BorderSizePixel = 0
+skipHolder.Parent = fxPanel
+local skipCorner = Instance.new("UICorner")
+skipCorner.CornerRadius = UDim.new(0, 6)
+skipCorner.Parent = skipHolder
+
+local back10Btn = Instance.new("TextButton")
+back10Btn.Size = UDim2.new(0.48, 0, 0, 22)
+back10Btn.Position = UDim2.new(0.015, 0, 0.5, -11)
+back10Btn.BackgroundColor3 = Color3.fromRGB(48, 53, 68)
+back10Btn.Text = "âª -10s"
+back10Btn.TextColor3 = Color3.fromRGB(240, 242, 248)
+back10Btn.Font = Enum.Font.GothamBold
+back10Btn.TextSize = 11
+back10Btn.Parent = skipHolder
+local b10c = Instance.new("UICorner")
+b10c.CornerRadius = UDim.new(0, 5)
+b10c.Parent = back10Btn
+
+local fwd10Btn = Instance.new("TextButton")
+fwd10Btn.Size = UDim2.new(0.48, 0, 0, 22)
+fwd10Btn.Position = UDim2.new(0.505, 0, 0.5, -11)
+fwd10Btn.BackgroundColor3 = Color3.fromRGB(46, 145, 88)
+fwd10Btn.Text = "Skip +10s â©"
+fwd10Btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+fwd10Btn.Font = Enum.Font.GothamBold
+fwd10Btn.TextSize = 11
+fwd10Btn.Parent = skipHolder
+local f10c = Instance.new("UICorner")
+f10c.CornerRadius = UDim.new(0, 5)
+f10c.Parent = fwd10Btn
+
+back10Btn.MouseButton1Click:Connect(function()
+	local target = getTargetSoundForFX()
+	if target and target.IsLoaded then
+		target.TimePosition = math.max(0, target.TimePosition - 10)
+	end
+end)
+
+fwd10Btn.MouseButton1Click:Connect(function()
+	local target = getTargetSoundForFX()
+	if target and target.IsLoaded then
+		local t = target.TimePosition + 10
+		if target.TimeLength > 0 and t >= target.TimeLength then
+			t = 0
+		end
+		target.TimePosition = t
+	end
+end)
+
+-- Row 4: Loop Toggle & Reset FX
+local loopBtn = Instance.new("TextButton")
+loopBtn.Size = UDim2.new(0, 200, 0, 28)
+loopBtn.Position = UDim2.new(0, 8, 0, 110)
+loopBtn.BackgroundColor3 = Color3.fromRGB(46, 145, 88)
+loopBtn.Text = "ðŸ” Loop: ON"
+loopBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+loopBtn.Font = Enum.Font.GothamBold
+loopBtn.TextSize = 11
+loopBtn.Parent = fxPanel
+local loopCorner = Instance.new("UICorner")
+loopCorner.CornerRadius = UDim.new(0, 6)
+loopCorner.Parent = loopBtn
+
+loopBtn.MouseButton1Click:Connect(function()
+	fxSettings.Looped = not fxSettings.Looped
+	loopBtn.Text = fxSettings.Looped and "ðŸ” Loop: ON" or "ðŸ” Loop: OFF"
+	loopBtn.BackgroundColor3 = fxSettings.Looped and Color3.fromRGB(46, 145, 88) or Color3.fromRGB(48, 53, 68)
+	applySoundFX()
+end)
+
+local resetFxBtn = Instance.new("TextButton")
+resetFxBtn.Size = UDim2.new(0, 200, 0, 28)
+resetFxBtn.Position = UDim2.new(0, 212, 0, 110)
+resetFxBtn.BackgroundColor3 = Color3.fromRGB(165, 55, 65)
+resetFxBtn.Text = "â†º Reset Sound FX"
+resetFxBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+resetFxBtn.Font = Enum.Font.GothamBold
+resetFxBtn.TextSize = 11
+resetFxBtn.Parent = fxPanel
+local resetFxCorner = Instance.new("UICorner")
+resetFxCorner.CornerRadius = UDim.new(0, 6)
+resetFxCorner.Parent = resetFxBtn
+
+resetFxBtn.MouseButton1Click:Connect(function()
+	fxSettings.Volume = 1.0
+	fxSettings.Bass = 0
+	fxSettings.Speed = 1.0
+	fxSettings.Reverb = 0
+	fxSettings.Distortion = 0.0
+	for title, entry in pairs(fxValueLabels) do
+		entry.label.Text = title .. ": " .. entry.getText()
+	end
+	applySoundFX()
+end)
+
+-- Status Label
+local statusLabel = Instance.new("TextLabel")
+statusLabel.Size = UDim2.new(1, -24, 0, 20)
+statusLabel.Position = UDim2.new(0, 12, 0, 94)
+statusLabel.BackgroundTransparency = 1
+statusLabel.Text = "Loading live trending audio..."
+statusLabel.TextColor3 = Color3.fromRGB(155, 162, 180)
+statusLabel.Font = Enum.Font.Gotham
+statusLabel.TextSize = 11
+statusLabel.TextXAlignment = Enum.TextXAlignment.Left
+statusLabel.Parent = mainFrame
+
+-- Scrolling Results List
+local scrollFrame = Instance.new("ScrollingFrame")
+scrollFrame.Size = UDim2.new(1, -24, 1, -126)
+scrollFrame.Position = UDim2.new(0, 12, 0, 118)
+scrollFrame.BackgroundTransparency = 1
+scrollFrame.BorderSizePixel = 0
+scrollFrame.ScrollBarThickness = 5
+scrollFrame.ScrollBarImageColor3 = Color3.fromRGB(80, 86, 105)
+scrollFrame.CanvasSize = UDim2.new(0, 0, 0, 0)
+scrollFrame.AutomaticCanvasSize = Enum.AutomaticSize.Y
+scrollFrame.Parent = mainFrame
+
+-- Toggle FX Panel Drawer smoothly
+fxToggleBtn.MouseButton1Click:Connect(function()
+	fxPanel.Visible = not fxPanel.Visible
+	if fxPanel.Visible then
+		fxToggleBtn.BackgroundColor3 = Color3.fromRGB(65, 130, 255)
+		statusLabel.Position = UDim2.new(0, 12, 0, 250)
+		scrollFrame.Position = UDim2.new(0, 12, 0, 274)
+		scrollFrame.Size = UDim2.new(1, -24, 1, -282)
+	else
+		fxToggleBtn.BackgroundColor3 = Color3.fromRGB(42, 46, 58)
+		statusLabel.Position = UDim2.new(0, 12, 0, 94)
+		scrollFrame.Position = UDim2.new(0, 12, 0, 118)
+		scrollFrame.Size = UDim2.new(1, -24, 1, -126)
+	end
+end)
+
+local listLayout = Instance.new("UIListLayout")
+listLayout.Padding = UDim.new(0, 8)
+listLayout.SortOrder = Enum.SortOrder.LayoutOrder
+listLayout.Parent = scrollFrame
+
+-- Load More Button (sits at bottom of ScrollingFrame)
+local loadMoreBtn = Instance.new("TextButton")
+loadMoreBtn.Name = "LoadMoreButton"
+loadMoreBtn.Size = UDim2.new(1, 0, 0, 36)
+loadMoreBtn.BackgroundColor3 = Color3.fromRGB(42, 95, 210)
+loadMoreBtn.Text = "Load More"
+loadMoreBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+loadMoreBtn.Font = Enum.Font.GothamBold
+loadMoreBtn.TextSize = 13
+loadMoreBtn.LayoutOrder = 999999
+loadMoreBtn.Visible = false
+loadMoreBtn.Parent = scrollFrame
+
+local loadMoreCorner = Instance.new("UICorner")
+loadMoreCorner.CornerRadius = UDim.new(0, 8)
+loadMoreCorner.Parent = loadMoreBtn
+
+-- Boombox Auto-Detector & Sender
+local function sendToBoombox(assetId, isStop)
+	local idStr = isStop and "" or tostring(assetId)
+	local idNum = isStop and 0 or tonumber(assetId)
+	local char = player.Character
+	local backpack = player:FindFirstChildOfClass("Backpack")
+
+	-- 1. Find equipped Boombox/Radio tool or auto-equip from Backpack
+	local tool = nil
+	if char then
+		for _, item in ipairs(char:GetChildren()) do
+			if item:IsA("Tool") then
+				local n = item.Name:lower()
+				if n:find("boom") or n:find("radio") or n:find("music") or n:find("stereo") or n:find("speaker") then
+					tool = item
+					break
+				end
+			end
+		end
+		if not tool then
+			tool = char:FindFirstChildOfClass("Tool")
+		end
+	end
+
+	if not tool and backpack then
+		for _, item in ipairs(backpack:GetChildren()) do
+			if item:IsA("Tool") then
+				local n = item.Name:lower()
+				if n:find("boom") or n:find("radio") or n:find("music") or n:find("stereo") or n:find("speaker") then
+					item.Parent = char
+					tool = item
+					task.wait(0.12)
+					break
+				end
+			end
+		end
+	end
+
+	-- 2. Fire any RemoteEvent / RemoteFunction inside the Boombox tool
+	if tool then
+		for _, desc in ipairs(tool:GetDescendants()) do
+			if desc:IsA("RemoteEvent") then
+				if isStop then
+					pcall(function() desc:FireServer("StopSong") end)
+					pcall(function() desc:FireServer("Stop") end)
+					pcall(function() desc:FireServer("") end)
+				else
+					pcall(function() desc:FireServer("PlaySong", idStr) end)
+					pcall(function() desc:FireServer("PlaySong", idNum) end)
+					pcall(function() desc:FireServer(idStr) end)
+					pcall(function() desc:FireServer(idNum) end)
+				end
+				-- Apply FX to the Boombox's handle sound shortly after server starts it
+				if not isStop then
+					task.delay(0.35, function()
+						applySoundFX()
+					end)
+				end
+				return true, (isStop and "Stopped " or "Playing on ") .. tool.Name
+			elseif desc:IsA("RemoteFunction") then
+				pcall(function()
+					desc:InvokeServer(isStop and "" or idStr)
+				end)
+				if not isStop then
+					task.delay(0.35, function()
+						applySoundFX()
+					end)
+				end
+				return true, (isStop and "Stopped " or "Playing on ") .. tool.Name
+			end
+		end
+	end
+
+	-- 3. Fallback: Search ReplicatedStorage for game-wide Radio/Boombox remotes
+	for _, desc in ipairs(ReplicatedStorage:GetDescendants()) do
+		local n = desc.Name:lower()
+		if desc:IsA("RemoteEvent") and (n:find("boom") or n:find("radio") or n:find("music") or n:find("song")) then
+			if isStop then
+				pcall(function() desc:FireServer("Stop") end)
+				pcall(function() desc:FireServer("") end)
+			else
+				pcall(function() desc:FireServer(idStr) end)
+				pcall(function() desc:FireServer(idNum) end)
+			end
+			if not isStop then
+				task.delay(0.35, function()
+					applySoundFX()
+				end)
+			end
+			return true, (isStop and "Stopped via " or "Sent to ") .. desc.Name
+		end
+	end
+
+	return false, "No Boombox tool or radio remote found in this game"
+end
+
+-- Toggle Boombox Mode
+boomboxBtn.MouseButton1Click:Connect(function()
+	boomboxMode = not boomboxMode
+	if boomboxMode then
+		boomboxBtn.Text = "ðŸ“» Boombox"
+		boomboxBtn.BackgroundColor3 = Color3.fromRGB(205, 110, 40)
+		boomboxBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+		statusLabel.Text = "Boombox Mode ON â€” clicking Play sends ID to your Boombox"
+	else
+		boomboxBtn.Text = "ðŸŽ§ Local"
+		boomboxBtn.BackgroundColor3 = Color3.fromRGB(42, 46, 58)
+		boomboxBtn.TextColor3 = Color3.fromRGB(220, 224, 235)
+		statusLabel.Text = "Local Mode ON â€” playing in your headphones"
+	end
+end)
+
+-- Helper to mark an asset ID as Private/Blocked by Roblox
+local function markIdBlocked(assetId)
+	blockedAudioIds[assetId] = true
+	local btn = playButtonsById[assetId]
+	if btn and btn.Parent then
+		btn.Text = "ðŸ”’ Private"
+		btn.BackgroundColor3 = Color3.fromRGB(135, 50, 58)
+	end
+end
+
+-- Background Preloader for Fast Instant Playback
+local function preloadTracks(tracks)
+	task.spawn(function()
+		local soundsToPreload = {}
+		for _, t in ipairs(tracks) do
+			if t.Id and not blockedAudioIds[tonumber(t.Id)] then
+				local s = Instance.new("Sound")
+				s.SoundId = "rbxassetid://" .. tostring(t.Id)
+				table.insert(soundsToPreload, s)
+			end
+		end
+		if #soundsToPreload > 0 then
+			pcall(function()
+				ContentProvider:PreloadAsync(soundsToPreload)
+			end)
+			for _, s in ipairs(soundsToPreload) do
+				s:Destroy()
+			end
+		end
+	end)
+end
+
+-- Audio Preview Controller
+local function stopCurrentSound()
+	if currentSound then
+		currentSound:Stop()
+		currentSound:Destroy()
+		currentSound = nil
+	end
+	if boomboxMode and currentPlayingId then
+		sendToBoombox(currentPlayingId, true)
+	end
+	if currentPlayingId and playButtonsById[currentPlayingId] then
+		if blockedAudioIds[currentPlayingId] then
+			playButtonsById[currentPlayingId].Text = "ðŸ”’ Private"
+			playButtonsById[currentPlayingId].BackgroundColor3 = Color3.fromRGB(135, 50, 58)
+		else
+			playButtonsById[currentPlayingId].Text = "â–¶ Play"
+			playButtonsById[currentPlayingId].BackgroundColor3 = Color3.fromRGB(46, 145, 88)
+		end
+	end
+	currentPlayingId = nil
+	globalStopBtn.BackgroundColor3 = Color3.fromRGB(45, 50, 64)
+	globalStopBtn.TextColor3 = Color3.fromRGB(160, 166, 182)
+end
+
+-- Instant Engine Rejection Listener (catches Roblox's "Failed to load sound" immediately)
+local logConn
+logConn = LogService.MessageOut:Connect(function(message, messageType)
+	if messageType == Enum.MessageType.MessageError and message:find("Failed to load sound") then
+		local failedId = tonumber(message:match("(%d+)"))
+		if failedId then
+			markIdBlocked(failedId)
+			if currentPlayingId == failedId then
+				statusLabel.Text = "ID " .. tostring(failedId) .. " is private/locked by Roblox (not licensed for this game)"
+				stopCurrentSound()
+			end
+		end
+	end
+end)
+
+globalStopBtn.MouseButton1Click:Connect(function()
+	stopCurrentSound()
+end)
+
+local function togglePlaySound(assetId, btn)
+	if blockedAudioIds[assetId] then
+		statusLabel.Text = "ID " .. tostring(assetId) .. " is private/locked by Roblox â€” try public Creator Store tracks"
+		return
+	end
+
+	if currentPlayingId == assetId then
+		stopCurrentSound()
+		return
+	end
+
+	stopCurrentSound()
+
+	-- Boombox Server Mode
+	if boomboxMode then
+		local sent, msg = sendToBoombox(assetId, false)
+		statusLabel.Text = msg
+		if sent then
+			currentPlayingId = assetId
+			btn.Text = "â¹ Stop"
+			btn.BackgroundColor3 = Color3.fromRGB(205, 110, 40)
+			globalStopBtn.BackgroundColor3 = Color3.fromRGB(205, 110, 40)
+			globalStopBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+		end
+		return
+	end
+
+	-- Local Headphones Mode
+	local sound = Instance.new("Sound")
+	sound.Name = "LiveAudioBrowserPreview"
+	sound.SoundId = "rbxassetid://" .. tostring(assetId)
+	applySoundFX(sound)
+	sound.Parent = SoundService
+
+	currentSound = sound
+	currentPlayingId = assetId
+	btn.Text = "â³..."
+	btn.BackgroundColor3 = Color3.fromRGB(205, 110, 40)
+	globalStopBtn.BackgroundColor3 = Color3.fromRGB(205, 110, 40)
+	globalStopBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+	sound.Ended:Connect(function()
+		if currentPlayingId == assetId and not sound.Looped then
+			stopCurrentSound()
+		end
+	end)
+
+	-- Fast priority preload & immediate play with instant private-audio cutoff
+	task.spawn(function()
+		pcall(function()
+			ContentProvider:PreloadAsync({ sound })
+		end)
+
+		if currentSound ~= sound or currentPlayingId ~= assetId then return end
+
+		if sound.IsLoaded and sound.TimeLength > 0 then
+			btn.Text = "â¹ Stop"
+			sound:Play()
+		else
+			local waited = 0
+			while not (sound.IsLoaded and sound.TimeLength > 0) and waited < 3.5 and currentSound == sound and not blockedAudioIds[assetId] do
+				task.wait(0.15)
+				waited += 0.15
+			end
+			if currentSound ~= sound then return end
+			if sound.IsLoaded and sound.TimeLength > 0 and not blockedAudioIds[assetId] then
+				btn.Text = "â¹ Stop"
+				sound:Play()
+			else
+				markIdBlocked(assetId)
+				statusLabel.Text = "ID " .. tostring(assetId) .. " is private/locked by Roblox (not licensed for this game)"
+				stopCurrentSound()
+			end
+		end
+	end)
+end
+
+-- Clipboard Helper
+local function copyToClipboard(text, btn)
+	local ok = pcall(function()
+		if setclipboard then
+			setclipboard(tostring(text))
+		elseif toclipboard then
+			toclipboard(tostring(text))
+		end
+	end)
+
+	local oldText = btn.Text
+	btn.Text = ok and "Copied!" or tostring(text)
+	btn.BackgroundColor3 = Color3.fromRGB(65, 130, 255)
+	task.delay(1.2, function()
+		if btn and btn.Parent then
+			btn.Text = oldText
+			btn.BackgroundColor3 = Color3.fromRGB(45, 50, 64)
+		end
+	end)
+end
+
+-- Clear Result Cards (keeps LoadMoreBtn & Layout)
+local function clearResults()
+	playButtonsById = {}
+	for _, child in ipairs(scrollFrame:GetChildren()) do
+		if child:IsA("Frame") then
+			child:Destroy()
+		end
+	end
+	loadMoreBtn.Visible = false
+end
+
+-- Create a Track Card
+local itemCounter = 0
+local function addTrackCard(track)
+	itemCounter += 1
+	local assetId = tonumber(track.Id)
+	if not assetId then return end
+
+	local card = Instance.new("Frame")
+	card.Name = "Track_" .. assetId
+	card.Size = UDim2.new(1, -6, 0, 68)
+	card.BackgroundColor3 = Color3.fromRGB(28, 31, 40)
+	card.BorderSizePixel = 0
+	card.LayoutOrder = itemCounter
+	card.Parent = scrollFrame
+
+	local cardCorner = Instance.new("UICorner")
+	cardCorner.CornerRadius = UDim.new(0, 8)
+	cardCorner.Parent = card
+
+	-- Cover Art Thumbnail
+	local cover = Instance.new("ImageLabel")
+	cover.Size = UDim2.new(0, 52, 0, 52)
+	cover.Position = UDim2.new(0, 8, 0.5, -26)
+	cover.BackgroundColor3 = Color3.fromRGB(38, 42, 54)
+	cover.Image = "rbxthumb://type=Asset&id=" .. assetId .. "&w=150&h=150"
+	cover.ScaleType = Enum.ScaleType.Crop
+	cover.Parent = card
+
+	local coverCorner = Instance.new("UICorner")
+	coverCorner.CornerRadius = UDim.new(0, 6)
+	coverCorner.Parent = cover
+
+	-- Track Title
+	local nameLabel = Instance.new("TextLabel")
+	nameLabel.Size = UDim2.new(1, -205, 0, 22)
+	nameLabel.Position = UDim2.new(0, 68, 0, 11)
+	nameLabel.BackgroundTransparency = 1
+	nameLabel.Text = track.Title or ("Audio #" .. assetId)
+	nameLabel.TextColor3 = Color3.fromRGB(242, 245, 252)
+	nameLabel.Font = Enum.Font.GothamBold
+	nameLabel.TextSize = 13
+	nameLabel.TextTruncate = Enum.TextTruncate.AtEnd
+	nameLabel.TextXAlignment = Enum.TextXAlignment.Left
+	nameLabel.Parent = card
+
+	-- Sound ID & Hint Label
+	local idLabel = Instance.new("TextLabel")
+	idLabel.Size = UDim2.new(1, -205, 0, 18)
+	idLabel.Position = UDim2.new(0, 68, 0, 35)
+	idLabel.BackgroundTransparency = 1
+	idLabel.Text = (track.Hint and (track.Hint .. " â€¢ ") or "") .. "ID: " .. tostring(assetId)
+	idLabel.TextColor3 = Color3.fromRGB(145, 152, 170)
+	idLabel.Font = Enum.Font.Gotham
+	idLabel.TextSize = 11
+	idLabel.TextTruncate = Enum.TextTruncate.AtEnd
+	idLabel.TextXAlignment = Enum.TextXAlignment.Left
+	idLabel.Parent = card
+
+	-- Play / Stop Button
+	local isBlocked = blockedAudioIds[assetId]
+	local playBtn = Instance.new("TextButton")
+	playBtn.Size = UDim2.new(0, 60, 0, 28)
+	playBtn.Position = UDim2.new(1, -132, 0.5, -14)
+	playBtn.BackgroundColor3 = isBlocked
+		and Color3.fromRGB(135, 50, 58)
+		or ((currentPlayingId == assetId) and Color3.fromRGB(205, 110, 40) or Color3.fromRGB(46, 145, 88))
+	playBtn.Text = isBlocked and "ðŸ”’ Private" or ((currentPlayingId == assetId) and "â¹ Stop" or "â–¶ Play")
+	playBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	playBtn.Font = Enum.Font.GothamBold
+	playBtn.TextSize = 11
+	playBtn.Parent = card
+
+	local playCorner = Instance.new("UICorner")
+	playCorner.CornerRadius = UDim.new(0, 6)
+	playCorner.Parent = playBtn
+
+	playButtonsById[assetId] = playBtn
+	playBtn.MouseButton1Click:Connect(function()
+		togglePlaySound(assetId, playBtn)
+	end)
+
+	-- Copy ID Button
+	local copyBtn = Instance.new("TextButton")
+	copyBtn.Size = UDim2.new(0, 60, 0, 28)
+	copyBtn.Position = UDim2.new(1, -66, 0.5, -14)
+	copyBtn.BackgroundColor3 = Color3.fromRGB(45, 50, 64)
+	copyBtn.Text = "Copy ID"
+	copyBtn.TextColor3 = Color3.fromRGB(235, 238, 245)
+	copyBtn.Font = Enum.Font.GothamBold
+	copyBtn.TextSize = 11
+	copyBtn.Parent = card
+
+	local copyCorner = Instance.new("UICorner")
+	copyCorner.CornerRadius = UDim.new(0, 6)
+	copyCorner.Parent = copyBtn
+
+	copyBtn.MouseButton1Click:Connect(function()
+		copyToClipboard(assetId, copyBtn)
+	end)
+end
+
+-- Live Catalog Fetcher (Engine API + Toolbox HTTP Fallback)
+local function fetchCatalogPage(keyword, cursor)
+	-- Attempt 1: Native AssetService:SearchAudio (returns publicly licensed playable tracks)
+	if not cursor or cursor == "" then
+		local ok, pages = pcall(function()
+			local params = Instance.new("AudioSearchParams")
+			params.SearchKeyword = keyword
+			return AssetService:SearchAudio(params)
+		end)
+		if ok and pages then
+			currentPages = pages
+			local items = {}
+			for _, item in ipairs(pages:GetCurrentPage()) do
+				table.insert(items, {
+					Id = item.Id,
+					Title = item.Title
+				})
+			end
+			if #items > 0 then
+				return items, not pages.IsFinished
+			end
+		end
+	elseif currentPages and not currentPages.IsFinished then
+		local ok = pcall(function()
+			currentPages:AdvanceToNextPageAsync()
+		end)
+		if ok then
+			local items = {}
+			for _, item in ipairs(currentPages:GetCurrentPage()) do
+				table.insert(items, {
+					Id = item.Id,
+					Title = item.Title
+				})
+			end
+			return items, not currentPages.IsFinished
+		end
+	end
+
+	-- Attempt 2: Public Toolbox Audio Search API (if executor supports http request)
+	local reqFunc = (syn and syn.request) or (http and http.request) or http_request or request
+	if reqFunc then
+		local url = "https://roblox.com"
+			.. HttpService:UrlEncode(keyword or "")
+			.. (cursor and cursor ~= "" and ("&cursor=" .. HttpService:UrlEncode(cursor)) or "")
+
+		local ok, res = pcall(function()
+			return reqFunc({ Url = url, Method = "GET" })
+		end)
+
+		if ok and res and res.Body then
+			local decodedOk, data = pcall(function()
+				return HttpService:JSONDecode(res.Body)
+			end)
+			if decodedOk and data and data.data then
+				local items = {}
+				for _, entry in ipairs(data.data) do
+					if entry.id then
+						table.insert(items, {
+							Id = entry.id,
+							Title = entry.name or ("Audio #" .. tostring(entry.id))
+						})
+					end
+				end
+				currentCursor = data.nextPageCursor or ""
+				return items, (currentCursor ~= "")
+			end
+		end
+	end
+
+	return {}, false
+end
+
+-- Live Numeric ID Lookup (Exact + Prefix Guessing as you type digits)
+local function lookupNumericMatches(digitStr, version)
+	local matches = {}
+	local seen = {}
+
+	local function tryId(idNum, hintText)
+		if seen[idNum] or searchVersion ~= version then return end
+		seen[idNum] = true
+
+		local ok, info = pcall(function()
+			return MarketplaceService:GetProductInfo(idNum, Enum.InfoType.Asset)
+		end)
+
+		if ok and info and info.AssetTypeId == 3 then
+			table.insert(matches, {
+				Id = idNum,
+				Title = info.Name,
+				Hint = hintText
+			})
+		end
+	end
+
+	-- 1. Check the exact digits typed so far
+	local exact = tonumber(digitStr)
+	if exact then
+		tryId(exact, "Exact ID match")
+	end
+
+	-- 2. Also query catalog with the digits to catch tracks whose ID/title starts with those numbers
+	local catalogItems = fetchCatalogPage(digitStr, "")
+	for _, item in ipairs(catalogItems) do
+		if not seen[item.Id] then
+			seen[item.Id] = true
+			local isPrefix = tostring(item.Id):sub(1, #digitStr) == digitStr
+			table.insert(matches, {
+				Id = item.Id,
+				Title = item.Title,
+				Hint = isPrefix and "Starts with " .. digitStr or "ID match"
+			})
+		end
+	end
+
+	return matches
+end
+
+-- Main Search Runner
+local function runSearch(rawText, append)
+	if isLoading and append then return end
+	searchVersion += 1
+	local thisVersion = searchVersion
+	isLoading = true
+
+	local query = (rawText or ""):match("^%s*(.-)%s*$")
+
+	if not append then
+		clearResults()
+		itemCounter = 0
+		currentPages = nil
+		currentCursor = ""
+		currentKeyword = query
+	end
+
+	-- Numeric / Partial ID mode
+	if query ~= "" and query:match("^%d+$") then
+		statusLabel.Text = "Checking live ID matches for \"" .. query .. "\"..."
+		local matches = lookupNumericMatches(query, thisVersion)
+		if searchVersion ~= thisVersion then isLoading = false return end
+
+		for _, item in ipairs(matches) do
+			addTrackCard(item)
+		end
+		preloadTracks(matches)
+
+		statusLabel.Text = #matches > 0
+			and ("Found " .. #matches .. " live match(es) â€” keep typing to narrow ID")
+			or ("No audio found yet for \"" .. query .. "\" â€” keep typing digits...")
+		loadMoreBtn.Visible = false
+		isLoading = false
+		return
+	end
+
+	-- Name / Keyword Live Search mode
+	statusLabel.Text = query == ""
+		and "Showing live audio..."
+		or ("Searching live for \"" .. query .. "\"...")
+
+	local items, hasMore = fetchCatalogPage(query, append and currentCursor or "")
+	if searchVersion ~= thisVersion then isLoading = false return end
+
+	for _, item in ipairs(items) do
+		addTrackCard(item)
+	end
+	preloadTracks(items)
+
+	loadMoreBtn.Visible = hasMore
+	loadMoreBtn.Text = "Load More"
+
+	if itemCounter == 0 then
+		statusLabel.Text = "No audio results found for \"" .. query .. "\""
+	else
+		statusLabel.Text = query == ""
+			and ("Loaded " .. itemCounter .. " live tracks")
+			or ("Showing " .. itemCounter .. " live results for \"" .. query .. "\"")
+	end
+
+	isLoading = false
+end
+
+-- Debounced Live Typing Listener
+local debounceId = 0
+searchBox:GetPropertyChangedSignal("Text"):Connect(function()
+	local text = searchBox.Text
+	clearSearchBtn.Visible = (text ~= "")
+	debounceId += 1
+	local myDebounce = debounceId
+
+	task.delay(0.35, function()
+		if debounceId == myDebounce then
+			runSearch(text, false)
+		end
+	end)
+end)
+
+clearSearchBtn.MouseButton1Click:Connect(function()
+	searchBox.Text = ""
+end)
+
+loadMoreBtn.MouseButton1Click:Connect(function()
+	if isLoading then return end
+	loadMoreBtn.Text = "Loading..."
+	runSearch(currentKeyword, true)
+end)
+
+-- Hide / Show Logic
+local function setHidden(hidden)
+	mainFrame.Visible = not hidden
+	reopenBtn.Visible = hidden
+end
+
+hideBtn.MouseButton1Click:Connect(function()
+	setHidden(true)
+end)
+
+reopenBtn.MouseButton1Click:Connect(function()
+	setHidden(false)
+end)
+
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+	if gameProcessed then return end
+	if input.KeyCode == Enum.KeyCode.RightShift then
+		setHidden(mainFrame.Visible)
+	end
+end)
+
+-- Close (X) Logic
+closeBtn.MouseButton1Click:Connect(function()
+	if logConn then
+		logConn:Disconnect()
+		logConn = nil
+	end
+	stopCurrentSound()
+	screenGui:Destroy()
+end)
+
+-- Initial live load
+task.spawn(function()
+	runSearch("", false)
+end)
+]])
+addBtn(t1,"stael a audio id",[[
+-- Live Roblox Server Boombox & Audio Scanner (Persistent History)
+-- Features: Draggable, Hide (_ / RightShift), Close (X), Persistent Server Audio History (stays even when players stop/change songs), Live Cover Art & Song Name Lookup, Boombox Mode Toggle (ðŸ“» Boombox / ðŸŽ§ Local), Sound FX Settings (Bass, Volume, Pitch/Speed, Reverb, Distortion, Skip +/-10s, Loop), Global Stop Sound, Copy ID, Clear History
+
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+local MarketplaceService = game:GetService("MarketplaceService")
+local ContentProvider = game:GetService("ContentProvider")
+local SoundService = game:GetService("SoundService")
+local LogService = game:GetService("LogService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- Clean up old instance & leftover sounds if re-executed
+if playerGui:FindFirstChild("ServerAudioScanner") then
+	playerGui.ServerAudioScanner:Destroy()
+end
+if SoundService:FindFirstChild("ScannerPreviewSound") then
+	SoundService.ScannerPreviewSound:Destroy()
+end
+
+-- State
+local detectedHistory = {}      -- Ordered list of captured tracks (newest first)
+local detectedSeenKeys = {}     -- Dedup key: assetId .. "_" .. sourceText
+local currentSound = nil
+local currentPlayingId = nil
+local playButtonsById = {}
+local blockedAudioIds = {}
+local boomboxMode = false
+local assetInfoCache = {}
+local watcherConnections = {}
+
+-- Audio FX State
+local fxSettings = {
+	Volume = 1.0,
+	Bass = 0,          -- LowGain in dB (0 to 24)
+	Speed = 1.0,       -- PlaybackSpeed (0.5 to 2.0)
+	Reverb = 0,        -- 0 = Off, 1 = Club, 2 = Hall
+	Distortion = 0.0,  -- Level (0.0 to 0.75)
+	Looped = true
+}
+
+-- Create ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "ServerAudioScanner"
+screenGui.ResetOnSpawn = false
+screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+screenGui.Parent = playerGui
+
+-- Floating Re-open Pill (shown when hidden)
+local reopenBtn = Instance.new("TextButton")
+reopenBtn.Name = "ReopenButton"
+reopenBtn.Size = UDim2.new(0, 145, 0, 34)
+reopenBtn.Position = UDim2.new(0, 16, 1, -50)
+reopenBtn.BackgroundColor3 = Color3.fromRGB(24, 26, 32)
+reopenBtn.TextColor3 = Color3.fromRGB(240, 242, 248)
+reopenBtn.Font = Enum.Font.GothamBold
+reopenBtn.TextSize = 13
+reopenBtn.Text = "ðŸ“¡ Audio Scanner"
+reopenBtn.Visible = false
+reopenBtn.Parent = screenGui
+
+local reopenCorner = Instance.new("UICorner")
+reopenCorner.CornerRadius = UDim.new(0, 8)
+reopenCorner.Parent = reopenBtn
+
+local reopenStroke = Instance.new("UIStroke")
+reopenStroke.Color = Color3.fromRGB(65, 130, 255)
+reopenStroke.Thickness = 1.2
+reopenStroke.Parent = reopenBtn
+
+-- Main Window
+local mainFrame = Instance.new("Frame")
+mainFrame.Name = "MainFrame"
+mainFrame.Size = UDim2.new(0, 440, 0, 500)
+mainFrame.Position = UDim2.new(0.5, -220, 0.5, -250)
+mainFrame.BackgroundColor3 = Color3.fromRGB(20, 22, 27)
+mainFrame.BorderSizePixel = 0
+mainFrame.Parent = screenGui
+
+local mainCorner = Instance.new("UICorner")
+mainCorner.CornerRadius = UDim.new(0, 12)
+mainCorner.Parent = mainFrame
+
+local mainStroke = Instance.new("UIStroke")
+mainStroke.Color = Color3.fromRGB(48, 52, 64)
+mainStroke.Thickness = 1.2
+mainStroke.Parent = mainFrame
+
+-- Top Bar (Drag Handle)
+local topBar = Instance.new("Frame")
+topBar.Name = "TopBar"
+topBar.Size = UDim2.new(1, 0, 0, 42)
+topBar.BackgroundColor3 = Color3.fromRGB(27, 30, 38)
+topBar.BorderSizePixel = 0
+topBar.Parent = mainFrame
+
+local topCorner = Instance.new("UICorner")
+topCorner.CornerRadius = UDim.new(0, 12)
+topCorner.Parent = topBar
+
+local topCover = Instance.new("Frame")
+topCover.Size = UDim2.new(1, 0, 0, 12)
+topCover.Position = UDim2.new(0, 0, 1, -12)
+topCover.BackgroundColor3 = Color3.fromRGB(27, 30, 38)
+topCover.BorderSizePixel = 0
+topCover.Parent = topBar
+
+local titleLabel = Instance.new("TextLabel")
+titleLabel.Size = UDim2.new(1, -248, 1, 0)
+titleLabel.Position = UDim2.new(0, 14, 0, 0)
+titleLabel.BackgroundTransparency = 1
+titleLabel.Text = "ðŸ“¡ Server Audio Scanner"
+titleLabel.TextColor3 = Color3.fromRGB(245, 247, 252)
+titleLabel.Font = Enum.Font.GothamBold
+titleLabel.TextSize = 14
+titleLabel.TextTruncate = Enum.TextTruncate.AtEnd
+titleLabel.TextXAlignment = Enum.TextXAlignment.Left
+titleLabel.Parent = topBar
+
+-- Boombox Mode Toggle Button (ðŸŽ§ Local / ðŸ“» Boombox)
+local boomboxBtn = Instance.new("TextButton")
+boomboxBtn.Name = "BoomboxToggleButton"
+boomboxBtn.Size = UDim2.new(0, 84, 0, 26)
+boomboxBtn.Position = UDim2.new(1, -220, 0.5, -13)
+boomboxBtn.BackgroundColor3 = Color3.fromRGB(42, 46, 58)
+boomboxBtn.Text = "ðŸŽ§ Local"
+boomboxBtn.TextColor3 = Color3.fromRGB(220, 224, 235)
+boomboxBtn.Font = Enum.Font.GothamBold
+boomboxBtn.TextSize = 11
+boomboxBtn.Parent = topBar
+
+local boomboxCorner = Instance.new("UICorner")
+boomboxCorner.CornerRadius = UDim.new(0, 6)
+boomboxCorner.Parent = boomboxBtn
+
+-- Settings / FX Toggle Button (âš™ FX)
+local fxToggleBtn = Instance.new("TextButton")
+fxToggleBtn.Name = "FxToggleButton"
+fxToggleBtn.Size = UDim2.new(0, 52, 0, 26)
+fxToggleBtn.Position = UDim2.new(1, -130, 0.5, -13)
+fxToggleBtn.BackgroundColor3 = Color3.fromRGB(42, 46, 58)
+fxToggleBtn.Text = "âš™ FX"
+fxToggleBtn.TextColor3 = Color3.fromRGB(220, 224, 235)
+fxToggleBtn.Font = Enum.Font.GothamBold
+fxToggleBtn.TextSize = 12
+fxToggleBtn.Parent = topBar
+
+local fxToggleCorner = Instance.new("UICorner")
+fxToggleCorner.CornerRadius = UDim.new(0, 6)
+fxToggleCorner.Parent = fxToggleBtn
+
+-- Hide Button (_)
+local hideBtn = Instance.new("TextButton")
+hideBtn.Name = "HideButton"
+hideBtn.Size = UDim2.new(0, 30, 0, 26)
+hideBtn.Position = UDim2.new(1, -72, 0.5, -13)
+hideBtn.BackgroundColor3 = Color3.fromRGB(42, 46, 58)
+hideBtn.Text = "â€”"
+hideBtn.TextColor3 = Color3.fromRGB(220, 224, 235)
+hideBtn.Font = Enum.Font.GothamBold
+hideBtn.TextSize = 13
+hideBtn.Parent = topBar
+
+local hideCorner = Instance.new("UICorner")
+hideCorner.CornerRadius = UDim.new(0, 6)
+hideCorner.Parent = hideBtn
+
+-- Close Button (X)
+local closeBtn = Instance.new("TextButton")
+closeBtn.Name = "CloseButton"
+closeBtn.Size = UDim2.new(0, 30, 0, 26)
+closeBtn.Position = UDim2.new(1, -36, 0.5, -13)
+closeBtn.BackgroundColor3 = Color3.fromRGB(190, 55, 65)
+closeBtn.Text = "X"
+closeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+closeBtn.Font = Enum.Font.GothamBold
+closeBtn.TextSize = 13
+closeBtn.Parent = topBar
+
+local closeCorner = Instance.new("UICorner")
+closeCorner.CornerRadius = UDim.new(0, 6)
+closeCorner.Parent = closeBtn
+
+-- Smooth Dragging Logic
+do
+	local dragging = false
+	local dragStart, startPos
+
+	topBar.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+			dragging = true
+			dragStart = input.Position
+			startPos = mainFrame.Position
+		end
+	end)
+
+	UserInputService.InputChanged:Connect(function(input)
+		if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+			local delta = input.Position - dragStart
+			mainFrame.Position = UDim2.new(
+				startPos.X.Scale,
+				startPos.X.Offset + delta.X,
+				startPos.Y.Scale,
+				startPos.Y.Offset + delta.Y
+			)
+		end
+	end)
+
+	UserInputService.InputEnded:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+			dragging = false
+		end
+	end)
+end
+
+-- Filter Bar Container
+local searchFrame = Instance.new("Frame")
+searchFrame.Size = UDim2.new(1, -124, 0, 38)
+searchFrame.Position = UDim2.new(0, 12, 0, 52)
+searchFrame.BackgroundColor3 = Color3.fromRGB(30, 33, 42)
+searchFrame.BorderSizePixel = 0
+searchFrame.Parent = mainFrame
+
+local searchCorner = Instance.new("UICorner")
+searchCorner.CornerRadius = UDim.new(0, 8)
+searchCorner.Parent = searchFrame
+
+local searchStroke = Instance.new("UIStroke")
+searchStroke.Color = Color3.fromRGB(58, 63, 78)
+searchStroke.Thickness = 1
+searchStroke.Parent = searchFrame
+
+-- Global Stop Sound Button (next to filter bar)
+local globalStopBtn = Instance.new("TextButton")
+globalStopBtn.Name = "GlobalStopButton"
+globalStopBtn.Size = UDim2.new(0, 92, 0, 38)
+globalStopBtn.Position = UDim2.new(1, -104, 0, 52)
+globalStopBtn.BackgroundColor3 = Color3.fromRGB(45, 50, 64)
+globalStopBtn.Text = "â¹ Stop Sound"
+globalStopBtn.TextColor3 = Color3.fromRGB(160, 166, 182)
+globalStopBtn.Font = Enum.Font.GothamBold
+globalStopBtn.TextSize = 11
+globalStopBtn.Parent = mainFrame
+
+local globalStopCorner = Instance.new("UICorner")
+globalStopCorner.CornerRadius = UDim.new(0, 8)
+globalStopCorner.Parent = globalStopBtn
+
+local searchBox = Instance.new("TextBox")
+searchBox.Size = UDim2.new(1, -44, 1, 0)
+searchBox.Position = UDim2.new(0, 12, 0, 0)
+searchBox.BackgroundTransparency = 1
+searchBox.PlaceholderText = "Filter captured player, song, or ID..."
+searchBox.PlaceholderColor3 = Color3.fromRGB(130, 136, 152)
+searchBox.Text = ""
+searchBox.TextColor3 = Color3.fromRGB(245, 247, 252)
+searchBox.Font = Enum.Font.Gotham
+searchBox.TextSize = 13
+searchBox.TextXAlignment = Enum.TextXAlignment.Left
+searchBox.ClearTextOnFocus = false
+searchBox.Parent = searchFrame
+
+local clearSearchBtn = Instance.new("TextButton")
+clearSearchBtn.Size = UDim2.new(0, 28, 0, 28)
+clearSearchBtn.Position = UDim2.new(1, -33, 0.5, -14)
+clearSearchBtn.BackgroundTransparency = 1
+clearSearchBtn.Text = "âœ•"
+clearSearchBtn.TextColor3 = Color3.fromRGB(150, 156, 172)
+clearSearchBtn.Font = Enum.Font.GothamBold
+clearSearchBtn.TextSize = 13
+clearSearchBtn.Visible = false
+clearSearchBtn.Parent = searchFrame
+
+-- Collapsible Sound FX & Playback Settings Panel
+local fxPanel = Instance.new("Frame")
+fxPanel.Name = "FxPanel"
+fxPanel.Size = UDim2.new(1, -24, 0, 148)
+fxPanel.Position = UDim2.new(0, 12, 0, 96)
+fxPanel.BackgroundColor3 = Color3.fromRGB(26, 29, 37)
+fxPanel.BorderSizePixel = 0
+fxPanel.Visible = false
+fxPanel.Parent = mainFrame
+
+local fxPanelCorner = Instance.new("UICorner")
+fxPanelCorner.CornerRadius = UDim.new(0, 8)
+fxPanelCorner.Parent = fxPanel
+
+local fxPanelStroke = Instance.new("UIStroke")
+fxPanelStroke.Color = Color3.fromRGB(65, 130, 255)
+fxPanelStroke.Thickness = 1
+fxPanelStroke.Parent = fxPanel
+
+-- Apply live FX to currentSound (or Boombox Handle Sound if active)
+local function getTargetSoundForFX()
+	if currentSound then
+		return currentSound
+	end
+	local char = player.Character
+	if char then
+		for _, desc in ipairs(char:GetDescendants()) do
+			if desc:IsA("Sound") and desc.IsPlaying then
+				return desc
+			end
+		end
+	end
+	return nil
+end
+
+local function applySoundFX(sound)
+	local target = sound or getTargetSoundForFX()
+	if not target then return end
+	target.Volume = fxSettings.Volume
+	target.PlaybackSpeed = fxSettings.Speed
+	target.Looped = fxSettings.Looped
+
+	local eq = target:FindFirstChild("BassEQ") or Instance.new("EqualizerSoundEffect")
+	eq.Name = "BassEQ"
+	eq.LowGain = fxSettings.Bass
+	eq.MidGain = 0
+	eq.HighGain = fxSettings.Bass > 12 and -2 or 0
+	eq.Enabled = (fxSettings.Bass > 0)
+	eq.Parent = target
+
+	local rev = target:FindFirstChild("FxReverb") or Instance.new("ReverbSoundEffect")
+	rev.Name = "FxReverb"
+	if fxSettings.Reverb == 1 then
+		rev.DecayTime = 1.5
+		rev.Density = 0.7
+		rev.Diffusion = 0.7
+		rev.DryLevel = 0
+		rev.WetLevel = -6
+		rev.Enabled = true
+	elseif fxSettings.Reverb == 2 then
+		rev.DecayTime = 3.2
+		rev.Density = 1.0
+		rev.Diffusion = 1.0
+		rev.DryLevel = -2
+		rev.WetLevel = 0
+		rev.Enabled = true
+	else
+		rev.Enabled = false
+	end
+	rev.Parent = target
+
+	local dist = target:FindFirstChild("FxDistortion") or Instance.new("DistortionSoundEffect")
+	dist.Name = "FxDistortion"
+	dist.Level = fxSettings.Distortion
+	dist.Enabled = (fxSettings.Distortion > 0)
+	dist.Parent = target
+end
+
+-- Helper to build compact FX control rows inside fxPanel
+local fxValueLabels = {}
+local function createStepperRow(rowIndex, colIndex, title, getTextFn, onMinus, onPlus)
+	local colWidth = 200
+	local xPos = colIndex == 1 and 8 or 212
+	local yPos = 8 + (rowIndex - 1) * 34
+
+	local holder = Instance.new("Frame")
+	holder.Size = UDim2.new(0, colWidth, 0, 28)
+	holder.Position = UDim2.new(0, xPos, 0, yPos)
+	holder.BackgroundColor3 = Color3.fromRGB(34, 38, 49)
+	holder.BorderSizePixel = 0
+	holder.Parent = fxPanel
+
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, 6)
+	c.Parent = holder
+
+	local lbl = Instance.new("TextLabel")
+	lbl.Size = UDim2.new(1, -56, 1, 0)
+	lbl.Position = UDim2.new(0, 8, 0, 0)
+	lbl.BackgroundTransparency = 1
+	lbl.Text = title .. ": " .. getTextFn()
+	lbl.TextColor3 = Color3.fromRGB(230, 234, 245)
+	lbl.Font = Enum.Font.GothamBold
+	lbl.TextSize = 11
+	lbl.TextXAlignment = Enum.TextXAlignment.Left
+	lbl.Parent = holder
+	fxValueLabels[title] = { label = lbl, getText = getTextFn }
+
+	local minusBtn = Instance.new("TextButton")
+	minusBtn.Size = UDim2.new(0, 22, 0, 22)
+	minusBtn.Position = UDim2.new(1, -48, 0.5, -11)
+	minusBtn.BackgroundColor3 = Color3.fromRGB(48, 53, 68)
+	minusBtn.Text = "-"
+	minusBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	minusBtn.Font = Enum.Font.GothamBold
+	minusBtn.TextSize = 13
+	minusBtn.Parent = holder
+	local mc = Instance.new("UICorner")
+	mc.CornerRadius = UDim.new(0, 5)
+	mc.Parent = minusBtn
+
+	local plusBtn = Instance.new("TextButton")
+	plusBtn.Size = UDim2.new(0, 22, 0, 22)
+	plusBtn.Position = UDim2.new(1, -24, 0.5, -11)
+	plusBtn.BackgroundColor3 = Color3.fromRGB(65, 130, 255)
+	plusBtn.Text = "+"
+	plusBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	plusBtn.Font = Enum.Font.GothamBold
+	plusBtn.TextSize = 13
+	plusBtn.Parent = holder
+	local pc = Instance.new("UICorner")
+	pc.CornerRadius = UDim.new(0, 5)
+	pc.Parent = plusBtn
+
+	minusBtn.MouseButton1Click:Connect(function()
+		onMinus()
+		lbl.Text = title .. ": " .. getTextFn()
+		applySoundFX()
+	end)
+
+	plusBtn.MouseButton1Click:Connect(function()
+		onPlus()
+		lbl.Text = title .. ": " .. getTextFn()
+		applySoundFX()
+	end)
+end
+
+-- Row 1: Bass Boost & Volume
+createStepperRow(1, 1, "Bass", function()
+	return "+" .. tostring(fxSettings.Bass) .. " dB"
+end, function()
+	fxSettings.Bass = math.max(0, fxSettings.Bass - 4)
+end, function()
+	fxSettings.Bass = math.min(24, fxSettings.Bass + 4)
+end)
+
+createStepperRow(1, 2, "Volume", function()
+	return string.format("%.1fx", fxSettings.Volume)
+end, function()
+	fxSettings.Volume = math.max(0, math.floor((fxSettings.Volume - 0.2) * 10 + 0.5) / 10)
+end, function()
+	fxSettings.Volume = math.min(3.0, math.floor((fxSettings.Volume + 0.2) * 10 + 0.5) / 10)
+end)
+
+-- Row 2: Pitch/Speed & Distortion
+createStepperRow(2, 1, "Pitch/Spd", function()
+	return string.format("%.2fx", fxSettings.Speed)
+end, function()
+	fxSettings.Speed = math.max(0.5, math.floor((fxSettings.Speed - 0.1) * 100 + 0.5) / 100)
+end, function()
+	fxSettings.Speed = math.min(2.0, math.floor((fxSettings.Speed + 0.1) * 100 + 0.5) / 100)
+end)
+
+createStepperRow(2, 2, "Distort", function()
+	return tostring(math.floor(fxSettings.Distortion * 100 + 0.5)) .. "%"
+end, function()
+	fxSettings.Distortion = math.max(0, math.floor((fxSettings.Distortion - 0.15) * 100 + 0.5) / 100)
+end, function()
+	fxSettings.Distortion = math.min(0.75, math.floor((fxSettings.Distortion + 0.15) * 100 + 0.5) / 100)
+end)
+
+-- Row 3: Reverb & Skip Intro (+10s)
+createStepperRow(3, 1, "Reverb", function()
+	return fxSettings.Reverb == 0 and "Off" or (fxSettings.Reverb == 1 and "Club" or "Hall")
+end, function()
+	fxSettings.Reverb = math.max(0, fxSettings.Reverb - 1)
+end, function()
+	fxSettings.Reverb = math.min(2, fxSettings.Reverb + 1)
+end)
+
+local skipHolder = Instance.new("Frame")
+skipHolder.Size = UDim2.new(0, 200, 0, 28)
+skipHolder.Position = UDim2.new(0, 212, 0, 76)
+skipHolder.BackgroundColor3 = Color3.fromRGB(34, 38, 49)
+skipHolder.BorderSizePixel = 0
+skipHolder.Parent = fxPanel
+local skipCorner = Instance.new("UICorner")
+skipCorner.CornerRadius = UDim.new(0, 6)
+skipCorner.Parent = skipHolder
+
+local back10Btn = Instance.new("TextButton")
+back10Btn.Size = UDim2.new(0.48, 0, 0, 22)
+back10Btn.Position = UDim2.new(0.015, 0, 0.5, -11)
+back10Btn.BackgroundColor3 = Color3.fromRGB(48, 53, 68)
+back10Btn.Text = "âª -10s"
+back10Btn.TextColor3 = Color3.fromRGB(240, 242, 248)
+back10Btn.Font = Enum.Font.GothamBold
+back10Btn.TextSize = 11
+back10Btn.Parent = skipHolder
+local b10c = Instance.new("UICorner")
+b10c.CornerRadius = UDim.new(0, 5)
+b10c.Parent = back10Btn
+
+local fwd10Btn = Instance.new("TextButton")
+fwd10Btn.Size = UDim2.new(0.48, 0, 0, 22)
+fwd10Btn.Position = UDim2.new(0.505, 0, 0.5, -11)
+fwd10Btn.BackgroundColor3 = Color3.fromRGB(46, 145, 88)
+fwd10Btn.Text = "Skip +10s â©"
+fwd10Btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+fwd10Btn.Font = Enum.Font.GothamBold
+fwd10Btn.TextSize = 11
+fwd10Btn.Parent = skipHolder
+local f10c = Instance.new("UICorner")
+f10c.CornerRadius = UDim.new(0, 5)
+f10c.Parent = fwd10Btn
+
+back10Btn.MouseButton1Click:Connect(function()
+	local target = getTargetSoundForFX()
+	if target and target.IsLoaded then
+		target.TimePosition = math.max(0, target.TimePosition - 10)
+	end
+end)
+
+fwd10Btn.MouseButton1Click:Connect(function()
+	local target = getTargetSoundForFX()
+	if target and target.IsLoaded then
+		local t = target.TimePosition + 10
+		if target.TimeLength > 0 and t >= target.TimeLength then
+			t = 0
+		end
+		target.TimePosition = t
+	end
+end)
+
+-- Row 4: Loop Toggle & Reset FX
+local loopBtn = Instance.new("TextButton")
+loopBtn.Size = UDim2.new(0, 200, 0, 28)
+loopBtn.Position = UDim2.new(0, 8, 0, 110)
+loopBtn.BackgroundColor3 = Color3.fromRGB(46, 145, 88)
+loopBtn.Text = "ðŸ” Loop: ON"
+loopBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+loopBtn.Font = Enum.Font.GothamBold
+loopBtn.TextSize = 11
+loopBtn.Parent = fxPanel
+local loopCorner = Instance.new("UICorner")
+loopCorner.CornerRadius = UDim.new(0, 6)
+loopCorner.Parent = loopBtn
+
+loopBtn.MouseButton1Click:Connect(function()
+	fxSettings.Looped = not fxSettings.Looped
+	loopBtn.Text = fxSettings.Looped and "ðŸ” Loop: ON" or "ðŸ” Loop: OFF"
+	loopBtn.BackgroundColor3 = fxSettings.Looped and Color3.fromRGB(46, 145, 88) or Color3.fromRGB(48, 53, 68)
+	applySoundFX()
+end)
+
+local resetFxBtn = Instance.new("TextButton")
+resetFxBtn.Size = UDim2.new(0, 200, 0, 28)
+resetFxBtn.Position = UDim2.new(0, 212, 0, 110)
+resetFxBtn.BackgroundColor3 = Color3.fromRGB(165, 55, 65)
+resetFxBtn.Text = "â†º Reset Sound FX"
+resetFxBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+resetFxBtn.Font = Enum.Font.GothamBold
+resetFxBtn.TextSize = 11
+resetFxBtn.Parent = fxPanel
+local resetFxCorner = Instance.new("UICorner")
+resetFxCorner.CornerRadius = UDim.new(0, 6)
+resetFxCorner.Parent = resetFxBtn
+
+resetFxBtn.MouseButton1Click:Connect(function()
+	fxSettings.Volume = 1.0
+	fxSettings.Bass = 0
+	fxSettings.Speed = 1.0
+	fxSettings.Reverb = 0
+	fxSettings.Distortion = 0.0
+	for title, entry in pairs(fxValueLabels) do
+		entry.label.Text = title .. ": " .. entry.getText()
+	end
+	applySoundFX()
+end)
+
+-- Status Label + Clear History Button Row
+local statusLabel = Instance.new("TextLabel")
+statusLabel.Size = UDim2.new(1, -110, 0, 20)
+statusLabel.Position = UDim2.new(0, 12, 0, 94)
+statusLabel.BackgroundTransparency = 1
+statusLabel.Text = "Listening for server Boombox & audio IDs..."
+statusLabel.TextColor3 = Color3.fromRGB(155, 162, 180)
+statusLabel.Font = Enum.Font.Gotham
+statusLabel.TextSize = 11
+statusLabel.TextXAlignment = Enum.TextXAlignment.Left
+statusLabel.Parent = mainFrame
+
+local clearHistoryBtn = Instance.new("TextButton")
+clearHistoryBtn.Name = "ClearHistoryButton"
+clearHistoryBtn.Size = UDim2.new(0, 84, 0, 20)
+clearHistoryBtn.Position = UDim2.new(1, -96, 0, 94)
+clearHistoryBtn.BackgroundColor3 = Color3.fromRGB(36, 40, 50)
+clearHistoryBtn.Text = "Clear Log"
+clearHistoryBtn.TextColor3 = Color3.fromRGB(185, 192, 210)
+clearHistoryBtn.Font = Enum.Font.GothamBold
+clearHistoryBtn.TextSize = 10
+clearHistoryBtn.Parent = mainFrame
+
+local clearHistCorner = Instance.new("UICorner")
+clearHistCorner.CornerRadius = UDim.new(0, 5)
+clearHistCorner.Parent = clearHistoryBtn
+
+-- Scrolling Results List
+local scrollFrame = Instance.new("ScrollingFrame")
+scrollFrame.Size = UDim2.new(1, -24, 1, -126)
+scrollFrame.Position = UDim2.new(0, 12, 0, 118)
+scrollFrame.BackgroundTransparency = 1
+scrollFrame.BorderSizePixel = 0
+scrollFrame.ScrollBarThickness = 5
+scrollFrame.ScrollBarImageColor3 = Color3.fromRGB(80, 86, 105)
+scrollFrame.CanvasSize = UDim2.new(0, 0, 0, 0)
+scrollFrame.AutomaticCanvasSize = Enum.AutomaticSize.Y
+scrollFrame.Parent = mainFrame
+
+-- Toggle FX Panel Drawer smoothly
+fxToggleBtn.MouseButton1Click:Connect(function()
+	fxPanel.Visible = not fxPanel.Visible
+	if fxPanel.Visible then
+		fxToggleBtn.BackgroundColor3 = Color3.fromRGB(65, 130, 255)
+		statusLabel.Position = UDim2.new(0, 12, 0, 250)
+		clearHistoryBtn.Position = UDim2.new(1, -96, 0, 250)
+		scrollFrame.Position = UDim2.new(0, 12, 0, 274)
+		scrollFrame.Size = UDim2.new(1, -24, 1, -282)
+	else
+		fxToggleBtn.BackgroundColor3 = Color3.fromRGB(42, 46, 58)
+		statusLabel.Position = UDim2.new(0, 12, 0, 94)
+		clearHistoryBtn.Position = UDim2.new(1, -96, 0, 94)
+		scrollFrame.Position = UDim2.new(0, 12, 0, 118)
+		scrollFrame.Size = UDim2.new(1, -24, 1, -126)
+	end
+end)
+
+local listLayout = Instance.new("UIListLayout")
+listLayout.Padding = UDim.new(0, 8)
+listLayout.SortOrder = Enum.SortOrder.LayoutOrder
+listLayout.Parent = scrollFrame
+
+-- Boombox Auto-Detector & Sender
+local function sendToBoombox(assetId, isStop)
+	local idStr = isStop and "" or tostring(assetId)
+	local idNum = isStop and 0 or tonumber(assetId)
+	local char = player.Character
+	local backpack = player:FindFirstChildOfClass("Backpack")
+
+	local tool = nil
+	if char then
+		for _, item in ipairs(char:GetChildren()) do
+			if item:IsA("Tool") then
+				local n = item.Name:lower()
+				if n:find("boom") or n:find("radio") or n:find("music") or n:find("stereo") or n:find("speaker") then
+					tool = item
+					break
+				end
+			end
+		end
+		if not tool then
+			tool = char:FindFirstChildOfClass("Tool")
+		end
+	end
+
+	if not tool and backpack then
+		for _, item in ipairs(backpack:GetChildren()) do
+			if item:IsA("Tool") then
+				local n = item.Name:lower()
+				if n:find("boom") or n:find("radio") or n:find("music") or n:find("stereo") or n:find("speaker") then
+					item.Parent = char
+					tool = item
+					task.wait(0.12)
+					break
+				end
+			end
+		end
+	end
+
+	if tool then
+		for _, desc in ipairs(tool:GetDescendants()) do
+			if desc:IsA("RemoteEvent") then
+				if isStop then
+					pcall(function() desc:FireServer("StopSong") end)
+					pcall(function() desc:FireServer("Stop") end)
+					pcall(function() desc:FireServer("") end)
+				else
+					pcall(function() desc:FireServer("PlaySong", idStr) end)
+					pcall(function() desc:FireServer("PlaySong", idNum) end)
+					pcall(function() desc:FireServer(idStr) end)
+					pcall(function() desc:FireServer(idNum) end)
+				end
+				if not isStop then
+					task.delay(0.35, function()
+						applySoundFX()
+					end)
+				end
+				return true, (isStop and "Stopped " or "Playing on ") .. tool.Name
+			elseif desc:IsA("RemoteFunction") then
+				pcall(function()
+					desc:InvokeServer(isStop and "" or idStr)
+				end)
+				if not isStop then
+					task.delay(0.35, function()
+						applySoundFX()
+					end)
+				end
+				return true, (isStop and "Stopped " or "Playing on ") .. tool.Name
+			end
+		end
+	end
+
+	for _, desc in ipairs(ReplicatedStorage:GetDescendants()) do
+		local n = desc.Name:lower()
+		if desc:IsA("RemoteEvent") and (n:find("boom") or n:find("radio") or n:find("music") or n:find("song")) then
+			if isStop then
+				pcall(function() desc:FireServer("Stop") end)
+				pcall(function() desc:FireServer("") end)
+			else
+				pcall(function() desc:FireServer(idStr) end)
+				pcall(function() desc:FireServer(idNum) end)
+			end
+			if not isStop then
+				task.delay(0.35, function()
+					applySoundFX()
+				end)
+			end
+			return true, (isStop and "Stopped via " or "Sent to ") .. desc.Name
+		end
+	end
+
+	return false, "No Boombox tool or radio remote found in this game"
+end
+
+-- Toggle Boombox Mode
+boomboxBtn.MouseButton1Click:Connect(function()
+	boomboxMode = not boomboxMode
+	if boomboxMode then
+		boomboxBtn.Text = "ðŸ“» Boombox"
+		boomboxBtn.BackgroundColor3 = Color3.fromRGB(205, 110, 40)
+		boomboxBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+		statusLabel.Text = "Boombox Mode ON â€” clicking Play sends ID to your Boombox"
+	else
+		boomboxBtn.Text = "ðŸŽ§ Local"
+		boomboxBtn.BackgroundColor3 = Color3.fromRGB(42, 46, 58)
+		boomboxBtn.TextColor3 = Color3.fromRGB(220, 224, 235)
+		statusLabel.Text = "Local Mode ON â€” playing in your headphones"
+	end
+end)
+
+-- Helper to mark an asset ID as Private/Blocked by Roblox
+local function markIdBlocked(assetId)
+	blockedAudioIds[assetId] = true
+	local btn = playButtonsById[assetId]
+	if btn and btn.Parent then
+		btn.Text = "ðŸ”’ Private"
+		btn.BackgroundColor3 = Color3.fromRGB(135, 50, 58)
+	end
+end
+
+-- Audio Preview Controller
+local function stopCurrentSound()
+	if currentSound then
+		currentSound:Stop()
+		currentSound:Destroy()
+		currentSound = nil
+	end
+	if boomboxMode and currentPlayingId then
+		sendToBoombox(currentPlayingId, true)
+	end
+	if currentPlayingId and playButtonsById[currentPlayingId] then
+		if blockedAudioIds[currentPlayingId] then
+			playButtonsById[currentPlayingId].Text = "ðŸ”’ Private"
+			playButtonsById[currentPlayingId].BackgroundColor3 = Color3.fromRGB(135, 50, 58)
+		else
+			playButtonsById[currentPlayingId].Text = "â–¶ Play"
+			playButtonsById[currentPlayingId].BackgroundColor3 = Color3.fromRGB(46, 145, 88)
+		end
+	end
+	currentPlayingId = nil
+	globalStopBtn.BackgroundColor3 = Color3.fromRGB(45, 50, 64)
+	globalStopBtn.TextColor3 = Color3.fromRGB(160, 166, 182)
+end
+
+-- Instant Engine Rejection Listener
+local logConn
+logConn = LogService.MessageOut:Connect(function(message, messageType)
+	if messageType == Enum.MessageType.MessageError and message:find("Failed to load sound") then
+		local failedId = tonumber(message:match("(%d+)"))
+		if failedId then
+			markIdBlocked(failedId)
+			if currentPlayingId == failedId then
+				statusLabel.Text = "ID " .. tostring(failedId) .. " is private/locked by Roblox"
+				stopCurrentSound()
+			end
+		end
+	end
+end)
+
+globalStopBtn.MouseButton1Click:Connect(function()
+	stopCurrentSound()
+end)
+
+local function togglePlaySound(assetId, btn)
+	if blockedAudioIds[assetId] then
+		statusLabel.Text = "ID " .. tostring(assetId) .. " is private/locked by Roblox"
+		return
+	end
+
+	if currentPlayingId == assetId then
+		stopCurrentSound()
+		return
+	end
+
+	stopCurrentSound()
+
+	-- Boombox Server Mode
+	if boomboxMode then
+		local sent, msg = sendToBoombox(assetId, false)
+		statusLabel.Text = msg
+		if sent then
+			currentPlayingId = assetId
+			btn.Text = "â¹ Stop"
+			btn.BackgroundColor3 = Color3.fromRGB(205, 110, 40)
+			globalStopBtn.BackgroundColor3 = Color3.fromRGB(205, 110, 40)
+			globalStopBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+		end
+		return
+	end
+
+	-- Local Headphones Mode
+	local sound = Instance.new("Sound")
+	sound.Name = "ScannerPreviewSound"
+	sound.SoundId = "rbxassetid://" .. tostring(assetId)
+	applySoundFX(sound)
+	sound.Parent = SoundService
+
+	currentSound = sound
+	currentPlayingId = assetId
+	btn.Text = "â³..."
+	btn.BackgroundColor3 = Color3.fromRGB(205, 110, 40)
+	globalStopBtn.BackgroundColor3 = Color3.fromRGB(205, 110, 40)
+	globalStopBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+	sound.Ended:Connect(function()
+		if currentPlayingId == assetId and not sound.Looped then
+			stopCurrentSound()
+		end
+	end)
+
+	task.spawn(function()
+		pcall(function()
+			ContentProvider:PreloadAsync({ sound })
+		end)
+
+		if currentSound ~= sound or currentPlayingId ~= assetId then return end
+
+		if sound.IsLoaded and sound.TimeLength > 0 then
+			btn.Text = "â¹ Stop"
+			sound:Play()
+		else
+			local waited = 0
+			while not (sound.IsLoaded and sound.TimeLength > 0) and waited < 3.5 and currentSound == sound and not blockedAudioIds[assetId] do
+				task.wait(0.15)
+				waited += 0.15
+			end
+			if currentSound ~= sound then return end
+			if sound.IsLoaded and sound.TimeLength > 0 and not blockedAudioIds[assetId] then
+				btn.Text = "â¹ Stop"
+				sound:Play()
+			else
+				markIdBlocked(assetId)
+				statusLabel.Text = "ID " .. tostring(assetId) .. " is private/locked by Roblox"
+				stopCurrentSound()
+			end
+		end
+	end)
+end
+
+-- Clipboard Helper
+local function copyToClipboard(text, btn)
+	local ok = pcall(function()
+		if setclipboard then
+			setclipboard(tostring(text))
+		elseif toclipboard then
+			toclipboard(tostring(text))
+		end
+	end)
+
+	local oldText = btn.Text
+	btn.Text = ok and "Copied!" or tostring(text)
+	btn.BackgroundColor3 = Color3.fromRGB(65, 130, 255)
+	task.delay(1.2, function()
+		if btn and btn.Parent then
+			btn.Text = oldText
+			btn.BackgroundColor3 = Color3.fromRGB(45, 50, 64)
+		end
+	end)
+end
+
+-- =========================================================================
+-- PERSISTENT SERVER AUDIO SCANNER & HISTORY LOG
+-- =========================================================================
+local function extractAssetId(soundIdStr)
+	if not soundIdStr or soundIdStr == "" then return nil end
+	local digits = tostring(soundIdStr):match("(%d+)")
+	return digits and tonumber(digits) or nil
+end
+
+local function identifySoundSource(sound)
+	for _, plr in ipairs(Players:GetPlayers()) do
+		local char = plr.Character
+		local bp = plr:FindFirstChildOfClass("Backpack")
+		if (char and sound:IsDescendantOf(char)) or (bp and sound:IsDescendantOf(bp)) then
+			local tool = sound:FindFirstAncestorOfClass("Tool")
+			local toolTag = tool and (" (" .. tool.Name .. ")") or " (Boombox)"
+			return "ðŸ”Š @" .. plr.Name .. toolTag
+		end
+	end
+
+	local tool = sound:FindFirstAncestorOfClass("Tool")
+	if tool then
+		return "ðŸ“» " .. tool.Name
+	end
+	if sound:IsDescendantOf(SoundService) then
+		return "ðŸŽµ Game Audio"
+	end
+	local parentName = sound.Parent and sound.Parent.Name or "Server"
+	return "ðŸŒ " .. parentName
+end
+
+local function createTrackCard(entry, orderIndex)
+	local assetId = entry.Id
+
+	local card = Instance.new("Frame")
+	card.Name = "Captured_" .. assetId .. "_" .. orderIndex
+	card.Size = UDim2.new(1, -6, 0, 68)
+	card.BackgroundColor3 = Color3.fromRGB(28, 31, 40)
+	card.BorderSizePixel = 0
+	card.LayoutOrder = orderIndex
+	card.Parent = scrollFrame
+
+	local cardCorner = Instance.new("UICorner")
+	cardCorner.CornerRadius = UDim.new(0, 8)
+	cardCorner.Parent = card
+
+	-- Cover Art Thumbnail
+	local cover = Instance.new("ImageLabel")
+	cover.Size = UDim2.new(0, 52, 0, 52)
+	cover.Position = UDim2.new(0, 8, 0.5, -26)
+	cover.BackgroundColor3 = Color3.fromRGB(38, 42, 54)
+	cover.Image = "rbxthumb://type=Asset&id=" .. assetId .. "&w=150&h=150"
+	cover.ScaleType = Enum.ScaleType.Crop
+	cover.Parent = card
+
+	local coverCorner = Instance.new("UICorner")
+	coverCorner.CornerRadius = UDim.new(0, 6)
+	coverCorner.Parent = cover
+
+	-- Track Title
+	local nameLabel = Instance.new("TextLabel")
+	nameLabel.Size = UDim2.new(1, -205, 0, 22)
+	nameLabel.Position = UDim2.new(0, 68, 0, 11)
+	nameLabel.BackgroundTransparency = 1
+	nameLabel.Text = entry.Title
+	nameLabel.TextColor3 = Color3.fromRGB(242, 245, 252)
+	nameLabel.Font = Enum.Font.GothamBold
+	nameLabel.TextSize = 13
+	nameLabel.TextTruncate = Enum.TextTruncate.AtEnd
+	nameLabel.TextXAlignment = Enum.TextXAlignment.Left
+	nameLabel.Parent = card
+
+	-- Player Source & Sound ID
+	local idLabel = Instance.new("TextLabel")
+	idLabel.Size = UDim2.new(1, -205, 0, 18)
+	idLabel.Position = UDim2.new(0, 68, 0, 35)
+	idLabel.BackgroundTransparency = 1
+	idLabel.Text = entry.Source .. " â€¢ ID: " .. tostring(assetId)
+	idLabel.TextColor3 = Color3.fromRGB(115, 185, 255)
+	idLabel.Font = Enum.Font.Gotham
+	idLabel.TextSize = 11
+	idLabel.TextTruncate = Enum.TextTruncate.AtEnd
+	idLabel.TextXAlignment = Enum.TextXAlignment.Left
+	idLabel.Parent = card
+
+	-- Play / Stop Button
+	local isBlocked = blockedAudioIds[assetId]
+	local playBtn = Instance.new("TextButton")
+	playBtn.Size = UDim2.new(0, 60, 0, 28)
+	playBtn.Position = UDim2.new(1, -132, 0.5, -14)
+	playBtn.BackgroundColor3 = isBlocked
+		and Color3.fromRGB(135, 50, 58)
+		or ((currentPlayingId == assetId) and Color3.fromRGB(205, 110, 40) or Color3.fromRGB(46, 145, 88))
+	playBtn.Text = isBlocked and "ðŸ”’ Private" or ((currentPlayingId == assetId) and "â¹ Stop" or "â–¶ Play")
+	playBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	playBtn.Font = Enum.Font.GothamBold
+	playBtn.TextSize = 11
+	playBtn.Parent = card
+
+	local playCorner = Instance.new("UICorner")
+	playCorner.CornerRadius = UDim.new(0, 6)
+	playCorner.Parent = playBtn
+
+	playButtonsById[assetId] = playBtn
+	playBtn.MouseButton1Click:Connect(function()
+		togglePlaySound(assetId, playBtn)
+	end)
+
+	-- Copy ID Button
+	local copyBtn = Instance.new("TextButton")
+	copyBtn.Size = UDim2.new(0, 60, 0, 28)
+	copyBtn.Position = UDim2.new(1, -66, 0.5, -14)
+	copyBtn.BackgroundColor3 = Color3.fromRGB(45, 50, 64)
+	copyBtn.Text = "Copy ID"
+	copyBtn.TextColor3 = Color3.fromRGB(235, 238, 245)
+	copyBtn.Font = Enum.Font.GothamBold
+	copyBtn.TextSize = 11
+	copyBtn.Parent = card
+
+	local copyCorner = Instance.new("UICorner")
+	copyCorner.CornerRadius = UDim.new(0, 6)
+	copyCorner.Parent = copyBtn
+
+	copyBtn.MouseButton1Click:Connect(function()
+		copyToClipboard(assetId, copyBtn)
+	end)
+
+	return nameLabel
+end
+
+-- Renders the persistent list (respecting any filter typed in searchBox)
+local function renderHistoryList()
+	playButtonsById = {}
+	for _, child in ipairs(scrollFrame:GetChildren()) do
+		if child:IsA("Frame") then
+			child:Destroy()
+		end
+	end
+
+	local filter = (searchBox.Text or ""):lower():match("^%s*(.-)%s*$")
+	local shownCount = 0
+
+	for idx, entry in ipairs(detectedHistory) do
+		local matches = (filter == "")
+			or tostring(entry.Id):find(filter, 1, true)
+			or entry.Source:lower():find(filter, 1, true)
+			or entry.Title:lower():find(filter, 1, true)
+
+		if matches then
+			shownCount += 1
+			createTrackCard(entry, idx)
+		end
+	end
+
+	if #detectedHistory == 0 then
+		statusLabel.Text = "Listening live for server Boombox & audio IDs..."
+	elseif filter ~= "" then
+		statusLabel.Text = "Showing " .. shownCount .. " of " .. #detectedHistory .. " captured ID(s)"
+	else
+		statusLabel.Text = "Captured " .. #detectedHistory .. " audio ID(s) â€” stays even if changed"
+	end
+end
+
+-- Captures a new sound into persistent history if not already logged for that player/source
+local function captureSoundInstance(sound)
+	if not sound or not sound:IsA("Sound") then return end
+	if sound == currentSound or sound.Name == "ScannerPreviewSound" then return end
+	if not (sound.IsPlaying or sound.Playing) then return end
+
+	local assetId = extractAssetId(sound.SoundId)
+	if not assetId or assetId <= 0 then return end
+
+	local sourceText = identifySoundSource(sound)
+	local dedupKey = tostring(assetId) .. "_" .. sourceText
+
+	-- If already captured from this source, keep it as-is; new IDs get a new key and pop up on top
+	if detectedSeenKeys[dedupKey] then
+		return
+	end
+	detectedSeenKeys[dedupKey] = true
+
+	local initialTitle = assetInfoCache[assetId]
+		or (sound.Name ~= "Sound" and sound.Name or ("Audio #" .. tostring(assetId)))
+
+	local newEntry = {
+		Id = assetId,
+		Title = initialTitle,
+		Source = sourceText
+	}
+
+	-- Insert at index 1 so the newest song ID pops up right at the top while keeping all previous ones
+	table.insert(detectedHistory, 1, newEntry)
+	renderHistoryList()
+
+	-- Fetch live Roblox catalog name & update in place
+	if not assetInfoCache[assetId] then
+		task.spawn(function()
+			local ok, info = pcall(function()
+				return MarketplaceService:GetProductInfo(assetId, Enum.InfoType.Asset)
+			end)
+			if ok and info and info.Name then
+				assetInfoCache[assetId] = info.Name
+				newEntry.Title = info.Name
+				renderHistoryList()
+			end
+		end)
+	end
+end
+
+-- Attach live listeners to a Sound object so song switches pop up immediately
+local hookedSounds = setmetatable({}, { __mode = "k" })
+local function hookSound(sound)
+	if not sound:IsA("Sound") or hookedSounds[sound] then return end
+	if sound.Name == "ScannerPreviewSound" then return end
+	hookedSounds[sound] = true
+
+	if sound.IsPlaying or sound.Playing then
+		captureSoundInstance(sound)
+	end
+
+	local c1 = sound:GetPropertyChangedSignal("Playing"):Connect(function()
+		if sound.Playing then
+			task.delay(0.1, function()
+				captureSoundInstance(sound)
+			end)
+		end
+	end)
+
+	local c2 = sound:GetPropertyChangedSignal("SoundId"):Connect(function()
+		task.delay(0.15, function()
+			captureSoundInstance(sound)
+		end)
+	end)
+
+	table.insert(watcherConnections, c1)
+	table.insert(watcherConnections, c2)
+end
+
+-- Scan all existing sounds in workspace, players, and SoundService
+local function scanExistingContainers()
+	local containers = { workspace, SoundService }
+	for _, plr in ipairs(Players:GetPlayers()) do
+		if plr.Character then table.insert(containers, plr.Character) end
+		local bp = plr:FindFirstChildOfClass("Backpack")
+		if bp then table.insert(containers, bp) end
+	end
+
+	for _, container in ipairs(containers) do
+		for _, desc in ipairs(container:GetDescendants()) do
+			if desc:IsA("Sound") then
+				hookSound(desc)
+			end
+		end
+	end
+end
+
+-- Watch for any new Sounds spawned anywhere in the server
+table.insert(watcherConnections, workspace.DescendantAdded:Connect(function(desc)
+	if desc:IsA("Sound") then
+		hookSound(desc)
+	end
+end))
+
+table.insert(watcherConnections, SoundService.DescendantAdded:Connect(function(desc)
+	if desc:IsA("Sound") then
+		hookSound(desc)
+	end
+end))
+
+-- Watch new players joining / respawning with Boomboxes
+local function watchPlayer(plr)
+	local function onChar(char)
+		task.delay(0.3, function()
+			if not char or not char.Parent then return end
+			for _, desc in ipairs(char:GetDescendants()) do
+				if desc:IsA("Sound") then hookSound(desc) end
+			end
+		end)
+		local c = char.DescendantAdded:Connect(function(desc)
+			if desc:IsA("Sound") then hookSound(desc) end
+		end)
+		table.insert(watcherConnections, c)
+	end
+
+	if plr.Character then onChar(plr.Character) end
+	table.insert(watcherConnections, plr.CharacterAdded:Connect(onChar))
+end
+
+for _, plr in ipairs(Players:GetPlayers()) do
+	watchPlayer(plr)
+end
+table.insert(watcherConnections, Players.PlayerAdded:Connect(watchPlayer))
+
+-- Filter Box & Clear History Listeners
+searchBox:GetPropertyChangedSignal("Text"):Connect(function()
+	clearSearchBtn.Visible = (searchBox.Text ~= "")
+	renderHistoryList()
+end)
+
+clearSearchBtn.MouseButton1Click:Connect(function()
+	searchBox.Text = ""
+end)
+
+clearHistoryBtn.MouseButton1Click:Connect(function()
+	detectedHistory = {}
+	detectedSeenKeys = {}
+	renderHistoryList()
+	-- Re-capture anything still actively playing right now
+	scanExistingContainers()
+end)
+
+-- Hide / Show Logic
+local function setHidden(hidden)
+	mainFrame.Visible = not hidden
+	reopenBtn.Visible = hidden
+end
+
+hideBtn.MouseButton1Click:Connect(function()
+	setHidden(true)
+end)
+
+reopenBtn.MouseButton1Click:Connect(function()
+	setHidden(false)
+end)
+
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+	if gameProcessed then return end
+	if input.KeyCode == Enum.KeyCode.RightShift then
+		setHidden(mainFrame.Visible)
+	end
+end)
+
+-- Close (X) Logic
+closeBtn.MouseButton1Click:Connect(function()
+	if logConn then
+		logConn:Disconnect()
+		logConn = nil
+	end
+	for _, conn in ipairs(watcherConnections) do
+		if conn.Connected then
+			conn:Disconnect()
+		end
+	end
+	watcherConnections = {}
+	stopCurrentSound()
+	screenGui:Destroy()
+end)
+]])
+table.insert(conns,UIS.InputBegan:Connect(function(i,g) if not g and i.KeyCode==Enum.KeyCode.RightShift then root.Visible=not root.Visible end end))
+xb.MouseButton1Click:Connect(function() for _,c in ipairs(conns) do c:Disconnect() end sg:Destroy() end)
+task.delay(2,function() if lf then lf:Destroy() end root.Visible=true end)
