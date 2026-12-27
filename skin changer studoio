@@ -4,7 +4,7 @@ if pg:FindFirstChild("NovaGenHub") then pg.NovaGenHub:Destroy() end
 local sg=Instance.new("ScreenGui",pg) sg.Name="NovaGenHub" sg.ResetOnSpawn=false sg.IgnoreGuiInset=true sg.DisplayOrder=999
 local conns={}
 local lf=Instance.new("Frame",sg) lf.Size=UDim2.new(1,0,1,0) lf.Position=UDim2.new(0,0,0,0) lf.BackgroundColor3=Color3.fromRGB(11,13,19) lf.ZIndex=90 Instance.new("UICorner",lf).CornerRadius=UDim.new(0,16) local ls=Instance.new("UIStroke",lf) ls.Color=Color3.fromRGB(244,63,94) ls.Thickness=1.5
-local ll=Instance.new("TextLabel",lf) ll.Size=UDim2.new(1,0,1,0) ll.BackgroundTransparency=1 ll.Text="LOADING Skin changer studio" ll.TextColor3=Color3.fromRGB(244,63,94) ll.Font=Enum.Font.GothamBold ll.TextSize=20 ll.ZIndex=91
+local ll=Instance.new("TextLabel",lf) ll.Size=UDim2.new(1,0,1,0) ll.BackgroundTransparency=1 ll.Text="LOADING Skin Changer Studio" ll.TextColor3=Color3.fromRGB(244,63,94) ll.Font=Enum.Font.GothamBold ll.TextSize=20 ll.ZIndex=91
 local root=Instance.new("Frame",sg) root.Size=UDim2.new(0,820,0,432) root.Position=UDim2.new(0.5,-410,0.5,-216) root.BackgroundTransparency=1 root.Active=true root.Draggable=true root.Visible=false
 
 local stage=Instance.new("Frame",root) stage.Size=UDim2.new(1,0,1,-52) stage.BackgroundColor3=Color3.fromRGB(12,14,20) stage.BackgroundTransparency=0.14 stage.ClipsDescendants=true stage.ZIndex=2
@@ -15,24 +15,24 @@ local bg=Instance.new("ImageLabel",stage) bg.Size=UDim2.new(1,0,1,0) bg.Backgrou
 local tint=Instance.new("Frame",stage) tint.Size=UDim2.new(1,0,1,0) tint.BackgroundColor3=Color3.fromRGB(12,14,20) tint.BackgroundTransparency=1 tint.BorderSizePixel=0 tint.ZIndex=1
 local top=Instance.new("Frame",stage) top.Size=UDim2.new(1,0,0,40) top.BackgroundTransparency=1 top.ZIndex=4
 local dot=Instance.new("Frame",top) dot.Size=UDim2.new(0,10,0,10) dot.Position=UDim2.new(0,16,0.5,-5) dot.BackgroundColor3=Color3.fromRGB(244,63,94) dot.ZIndex=5 Instance.new("UICorner",dot).CornerRadius=UDim.new(1,0)
-local ttl=Instance.new("TextLabel",top) ttl.Size=UDim2.new(1,-100,1,0) ttl.Position=UDim2.new(0,34,0,0) ttl.BackgroundTransparency=1 ttl.Text="Skin changer studio" ttl.TextColor3=Color3.fromRGB(245,248,255) ttl.Font=Enum.Font.GothamBold ttl.TextSize=14 ttl.TextXAlignment=0 ttl.ZIndex=5
+local ttl=Instance.new("TextLabel",top) ttl.Size=UDim2.new(1,-100,1,0) ttl.Position=UDim2.new(0,34,0,0) ttl.BackgroundTransparency=1 ttl.Text="Skin Changer Studio" ttl.TextColor3=Color3.fromRGB(245,248,255) ttl.Font=Enum.Font.GothamBold ttl.TextSize=14 ttl.TextXAlignment=0 ttl.ZIndex=5
 local hb=Instance.new("TextButton",top) hb.Size=UDim2.new(0,44,0,24) hb.Position=UDim2.new(1,-78,0.5,-12) hb.BackgroundColor3=Color3.fromRGB(26,30,42) hb.Text="Hide" hb.TextColor3=Color3.fromRGB(210,220,240) hb.Font=Enum.Font.GothamSemibold hb.TextSize=11 hb.ZIndex=5 Instance.new("UICorner",hb).CornerRadius=UDim.new(1,0) hb.MouseButton1Click:Connect(function() root.Visible=false end)
 local xb=Instance.new("TextButton",top) xb.Size=UDim2.new(0,24,0,24) xb.Position=UDim2.new(1,-30,0.5,-12) xb.BackgroundColor3=Color3.fromRGB(26,30,42) xb.Text="X" xb.TextColor3=Color3.fromRGB(244,63,94) xb.Font=Enum.Font.GothamBold xb.TextSize=11 xb.ZIndex=5 Instance.new("UICorner",xb).CornerRadius=UDim.new(1,0)
 
 local gridArea=Instance.new("Frame",stage) gridArea.Size=UDim2.new(1,-24,1,-48) gridArea.Position=UDim2.new(0,12,0,40) gridArea.BackgroundTransparency=1 gridArea.ZIndex=4
 
 local dock=Instance.new("Frame",root) dock.Size=UDim2.new(0.92,0,0,44) dock.Position=UDim2.new(0.04,0,1,-44) dock.BackgroundColor3=Color3.fromRGB(16,19,28) dock.BackgroundTransparency=0.12 dock.ZIndex=4
-Instance.new("UICorner",dock).CornerRadius=UDim.new(0,4)
+Instance.new("UICorner",dock).CornerRadius=UDim.new(1,0)
 local dkStroke=Instance.new("UIStroke",dock) dkStroke.Color=Color3.fromRGB(244,63,94) dkStroke.Thickness=1.2
 local dkScroll=Instance.new("ScrollingFrame",dock) dkScroll.Size=UDim2.new(1,-20,1,-6) dkScroll.Position=UDim2.new(0,10,0,3) dkScroll.BackgroundTransparency=1 dkScroll.CanvasSize=UDim2.new() dkScroll.AutomaticCanvasSize=Enum.AutomaticSize.X dkScroll.ScrollingDirection=Enum.ScrollingDirection.X dkScroll.ScrollBarThickness=3 dkScroll.ScrollBarImageColor3=Color3.fromRGB(244,63,94) dkScroll.ZIndex=5
 local dkList=Instance.new("UIListLayout",dkScroll) dkList.FillDirection=Enum.FillDirection.Horizontal dkList.HorizontalAlignment=Enum.HorizontalAlignment.Left dkList.VerticalAlignment=Enum.VerticalAlignment.Center dkList.Padding=UDim.new(0,6)
 
 local tabs,curPage={},nil
 local C1,C2=Color3.fromRGB(244,63,94),Color3.fromRGB(236,72,153)
-local TAB_STYLE,BTN_STYLE=2,2
+local TAB_STYLE,BTN_STYLE=1,2
 
 local function addTab(name)
-    local b=Instance.new("TextButton",dkScroll) b.Size=UDim2.new(0,96,0,26) b.BackgroundColor3=TAB_STYLE==3 and Color3.fromRGB(18,22,32) or Color3.fromRGB(26,31,44) b.Text=name b.TextColor3=Color3.fromRGB(225,232,248) b.Font=Enum.Font.GothamSemibold b.TextSize=12 b.ZIndex=6 Instance.new("UICorner",b).CornerRadius=UDim.new(0,4)
+    local b=Instance.new("TextButton",dkScroll) b.Size=UDim2.new(0,96,0,26) b.BackgroundColor3=TAB_STYLE==3 and Color3.fromRGB(18,22,32) or Color3.fromRGB(26,31,44) b.Text=name b.TextColor3=Color3.fromRGB(225,232,248) b.Font=Enum.Font.GothamSemibold b.TextSize=12 b.ZIndex=6 Instance.new("UICorner",b).CornerRadius=UDim.new(1,0)
     local ul=Instance.new("Frame",b) ul.Size=UDim2.new(0.7,0,0,2) ul.Position=UDim2.new(0.15,0,1,-2) ul.BackgroundColor3=C1 ul.BorderSizePixel=0 ul.Visible=false ul.ZIndex=7
     local pgFrame=Instance.new("ScrollingFrame",gridArea) pgFrame.Size=UDim2.new(1,0,1,0) pgFrame.CanvasSize=UDim2.new() pgFrame.AutomaticCanvasSize=Enum.AutomaticSize.Y pgFrame.ScrollingDirection=Enum.ScrollingDirection.Y pgFrame.ScrollBarThickness=4 pgFrame.ScrollBarImageColor3=C1 pgFrame.BackgroundTransparency=1 pgFrame.Visible=false pgFrame.ZIndex=5
     local pd=Instance.new("UIPadding",pgFrame) pd.PaddingRight=UDim.new(0,6) pd.PaddingBottom=UDim.new(0,6)
@@ -107,7 +107,759 @@ local function addKey(p,lbl,keyN,code)
     table.insert(conns,UIS.InputBegan:Connect(function(i,g) if lis and i.UserInputType==Enum.UserInputType.Keyboard then bk=i.KeyCode bgd.Text=bk.Name b.Text="Bind: "..bk.Name lis=false elseif not g and not lis and i.KeyCode==bk then if fn then pcall(fn) end end end))
 end
 local t1=addTab("Main")
-addBtn(t1,"Paste your JSON and make your own skin changer menu.",[==[
+addBtn(t1,"make your skin changer haer",[[
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local HttpService = game:GetService("HttpService")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+if playerGui:FindFirstChild("LocalGunSkinChangerGui") then
+	playerGui.LocalGunSkinChangerGui:Destroy()
+end
+
+-- ==========================================
+-- 1. JSON SAVE / LOAD
+-- ==========================================
+local JSON_FILE = "saved_gun_skins.json"
+local savedSkins = {}
+
+local function saveJson()
+	local ok, str = pcall(function() return HttpService:JSONEncode(savedSkins) end)
+	if ok and str and type(writefile) == "function" then
+		pcall(function() writefile(JSON_FILE, str) end)
+	end
+end
+
+local function loadJson()
+	if type(isfile) == "function" and type(readfile) == "function" then
+		local ok, raw = pcall(function() return isfile(JSON_FILE) and readfile(JSON_FILE) or nil end)
+		if ok and type(raw) == "string" and raw ~= "" then
+			local okDec, tbl = pcall(function() return HttpService:JSONDecode(raw) end)
+			if okDec and type(tbl) == "table" then savedSkins = tbl end
+		end
+	end
+end
+loadJson()
+
+-- ==========================================
+-- 2. STATE & GUN SCANNER
+-- ==========================================
+local discoveredGuns, selectedGun, activeSkin = {}, nil, nil
+local handGizmos, vpGizmos = {}, {}
+local gizmoMode, previewPivot, targetPlayerIdx, avatarBackup, copiedUserId = "BOTH", nil, 1, nil, nil
+local posOffset, rotOffsetDeg = Vector3.zero, Vector3.zero
+local lastAppliedTool, lastAppliedVM, lastAppliedSkinId = nil, nil, 0
+local skinRevision = 0
+
+local function getPath(inst)
+	local p = {}
+	while inst and inst ~= game do table.insert(p, 1, inst.Name); inst = inst.Parent end
+	return table.concat(p, ".")
+end
+
+local function fromPath(path)
+	local curr = game
+	for seg in (path or ""):gmatch("[^%.]+") do
+		curr = curr:FindFirstChild(seg)
+		if not curr then return nil end
+	end
+	return curr ~= game and curr or nil
+end
+
+local function scanGuns()
+	discoveredGuns = {}
+	local seen = {}
+	for _, root in ipairs({ ReplicatedStorage, workspace, player:FindFirstChild("StarterGear"), player:FindFirstChild("Backpack") }) do
+		if root then
+			for _, d in ipairs(root:GetDescendants()) do
+				if (d:IsA("Tool") or d:IsA("Model")) and not d:FindFirstAncestorOfClass("Tool") and d.Name ~= "LocalAppliedSkin" then
+					local isPlayer = false
+					for _, p in ipairs(Players:GetPlayers()) do
+						if p.Character and (p.Character == d or d:IsDescendantOf(p.Character)) then isPlayer = true break end
+					end
+					local parts = 0
+					for _, p in ipairs(d:GetDescendants()) do if p:IsA("BasePart") then parts += 1 end end
+					local lp = getPath(d):lower()
+					local valid = (d:IsA("Tool") and d:FindFirstChild("Handle") and parts > 0)
+						or (parts > 0 and (lp:find("shop") or lp:find("gun") or lp:find("weapon") or lp:find("skin") or lp:find("armory") or lp:find("lock") or lp:find("viewmodel")))
+					if not isPlayer and valid then
+						local path = getPath(d)
+						if not seen[path] then
+							seen[path] = true
+							table.insert(discoveredGuns, { name = d.Name, instance = d, path = path })
+						end
+					end
+				end
+			end
+		end
+	end
+	table.sort(discoveredGuns, function(a, b) return a.name:lower() < b.name:lower() end)
+end
+
+-- ==========================================
+-- 3. NON-DESTRUCTIVE LOCAL SKIN ENGINE (PRESERVES EFFECTS, FLEX & JOINTS)
+-- ==========================================
+local function clearList(list)
+	for _, o in ipairs(list) do if o and o.Parent then o:Destroy() end end
+	table.clear(list)
+end
+
+local function restoreContainerParts(container)
+	if not container then return end
+	for _, d in ipairs(container:GetDescendants()) do
+		if d:IsA("BasePart") and not d:FindFirstAncestor("LocalAppliedSkin") then
+			local orig = d:GetAttribute("OrigTrans")
+			if orig ~= nil then
+				d.Transparency = orig
+				d.LocalTransparencyModifier = 0
+			end
+		end
+	end
+end
+
+local function removeSkinFromContainer(container)
+	if not container then return end
+	for _, child in ipairs(container:GetChildren()) do
+		if child.Name == "LocalAppliedSkin" then
+			child:Destroy()
+		end
+	end
+	restoreContainerParts(container)
+end
+
+local function clearAllSkins()
+	clearList(handGizmos)
+	lastAppliedTool, lastAppliedVM, lastAppliedSkinId = nil, nil, 0
+	if player.Character then
+		for _, t in ipairs(player.Character:GetChildren()) do
+			if t:IsA("Tool") then removeSkinFromContainer(t) end
+		end
+	end
+	if player:FindFirstChild("Backpack") then
+		for _, t in ipairs(player.Backpack:GetChildren()) do
+			if t:IsA("Tool") then removeSkinFromContainer(t) end
+		end
+	end
+	for _, c in ipairs(workspace.CurrentCamera:GetChildren()) do
+		if c:IsA("Model") then removeSkinFromContainer(c) end
+	end
+end
+
+local function isHelperPart(part, total)
+	if total <= 1 then return false end
+	local n = part.Name:lower()
+	local helper = (n == "hitbox" or n == "muzzle" or n == "aimpart" or n == "aim" or n == "camera" or n == "root" or n == "humanoidrootpart")
+	local hasMesh = part:IsA("MeshPart") or part:FindFirstChildOfClass("SpecialMesh") or part:FindFirstChildOfClass("Decal") or part:FindFirstChildOfClass("Texture")
+	local hasEffect = part:FindFirstChildOfClass("ParticleEmitter") or part:FindFirstChildOfClass("Beam") or part:FindFirstChildOfClass("Trail") or part:FindFirstChildOfClass("Light")
+	if hasEffect then return true end
+	return helper and not hasMesh
+end
+
+local function getGripPart(obj)
+	return obj:FindFirstChild("Handle") or (obj:IsA("Model") and obj.PrimaryPart) or obj:FindFirstChildWhichIsA("BasePart", true)
+end
+
+local function buildSkinModel(skinSource, targetAnchor)
+	skinSource.Archivable = true
+	local ok, clone = pcall(function() return skinSource:Clone() end)
+	if not ok or not clone then return nil end
+
+	local parts = {}
+	local jointedParts = {}
+
+	for _, d in ipairs(clone:GetDescendants()) do
+		if d:IsA("Sound") or d:IsA("TouchTransmitter") or d:IsA("ClickDetector") or d:IsA("ProximityPrompt") then
+			d:Destroy()
+		elseif d:IsA("BaseScript") then
+			if d:IsA("Script") and d.RunContext ~= Enum.RunContext.Client then
+				d:Destroy()
+			end
+		elseif d:IsA("BasePart") then
+			table.insert(parts, d)
+		elseif d:IsA("JointInstance") or d:IsA("WeldConstraint") then
+			if d.Part1 then jointedParts[d.Part1] = true end
+		elseif d:IsA("ParticleEmitter") or d:IsA("Beam") or d:IsA("Trail") or d:IsA("Light") or d:IsA("Fire") or d:IsA("Sparkles") or d:IsA("Smoke") or d:IsA("Highlight") then
+			d.Enabled = true
+		end
+	end
+	if #parts == 0 then clone:Destroy() return nil end
+
+	local visCount = 0
+	for _, p in ipairs(parts) do
+		p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch, p.Massless = false, false, false, false, true
+		p.LocalTransparencyModifier = 0
+		if p.Transparency >= 0.95 and not isHelperPart(p, #parts) then p.Transparency = 0 end
+		if p.Transparency < 0.95 then visCount += 1 end
+	end
+	if visCount == 0 then for _, p in ipairs(parts) do p.Transparency = 0 end end
+
+	local srcHandle = getGripPart(clone) or parts[1]
+	local srcCF = srcHandle.CFrame
+	local userCF = CFrame.new(posOffset) * CFrame.Angles(math.rad(rotOffsetDeg.X), math.rad(rotOffsetDeg.Y), math.rad(rotOffsetDeg.Z))
+
+	local container = Instance.new("Model")
+	container.Name = "LocalAppliedSkin"
+
+	local proxy = Instance.new("Part")
+	proxy.Name = "GizmoProxy"
+	proxy.Anchored, proxy.CanCollide, proxy.CanQuery, proxy.CanTouch, proxy.Massless, proxy.Transparency = false, false, false, false, true, 1
+	proxy.Size = Vector3.new(1.5, 1.5, 2.5)
+	proxy.CFrame = targetAnchor.CFrame * userCF
+	proxy.Parent = container
+	local pw = Instance.new("WeldConstraint", proxy); pw.Part0, pw.Part1 = targetAnchor, proxy
+
+	for _, child in ipairs(clone:GetChildren()) do
+		child.Parent = container
+	end
+
+	for _, p in ipairs(parts) do
+		local rel = srcCF:ToObjectSpace(p.CFrame)
+		p.CFrame = targetAnchor.CFrame * userCF * rel
+		if p == srcHandle or not jointedParts[p] then
+			local w = Instance.new("WeldConstraint", p)
+			w.Part0, w.Part1 = targetAnchor, p
+		end
+	end
+
+	clone:Destroy()
+	return container, proxy
+end
+
+local ARM_SET = {
+	["Left Arm"] = true, ["Right Arm"] = true, LeftUpperArm = true, LeftLowerArm = true, LeftHand = true,
+	RightUpperArm = true, RightLowerArm = true, RightHand = true, LeftArm = true, RightArm = true, CameraBone = true, HumanoidRootPart = true
+}
+
+local function applySkinToTarget(containerObj, src, isViewmodel)
+	if not containerObj or not src then return nil end
+
+	removeSkinFromContainer(containerObj)
+
+	local anchor = nil
+	if isViewmodel then
+		anchor = containerObj:FindFirstChild("Handle") or containerObj:FindFirstChild("GunRoot")
+		if not anchor then
+			for _, d in ipairs(containerObj:GetDescendants()) do
+				if d:IsA("BasePart") and not ARM_SET[d.Name] and d.Transparency < 1 then anchor = d break end
+			end
+		end
+	else
+		anchor = getGripPart(containerObj)
+	end
+	if not anchor then return nil end
+
+	local skinModel, proxy = buildSkinModel(src, anchor)
+	if not skinModel then return nil end
+
+	for _, d in ipairs(containerObj:GetDescendants()) do
+		if d:IsA("BasePart") and (not isViewmodel or not ARM_SET[d.Name]) then
+			if d:GetAttribute("OrigTrans") == nil then
+				d:SetAttribute("OrigTrans", d.Transparency)
+			end
+			d.Transparency = 1
+		end
+	end
+
+	skinModel.Parent = containerObj
+	return proxy
+end
+
+-- ==========================================
+-- 4. COMPACT UI BUILDER
+-- ==========================================
+local function make(cls, props, parent)
+	local inst = Instance.new(cls)
+	for k, v in pairs(props) do inst[k] = v end
+	if props.BorderSizePixel == nil and inst:IsA("GuiObject") then inst.BorderSizePixel = 0 end
+	inst.Parent = parent
+	return inst
+end
+
+local function round(parent, r)
+	make("UICorner", { CornerRadius = UDim.new(0, r or 6) }, parent)
+end
+
+local gui = make("ScreenGui", { Name = "LocalGunSkinChangerGui", ResetOnSpawn = false, DisplayOrder = 999 }, playerGui)
+local main = make("Frame", { Size = UDim2.new(0, 620, 0, 545), Position = UDim2.new(0.5, -310, 0.5, -272), BackgroundColor3 = Color3.fromRGB(24, 25, 32), Active = true }, gui)
+round(main, 10)
+
+local cursorUnlocker = make("TextButton", { Size = UDim2.new(1, 0, 1, 0), BackgroundTransparency = 1, Text = "", Modal = true, ZIndex = 0 }, main)
+
+local topBar = make("Frame", { Size = UDim2.new(1, 0, 0, 30), BackgroundColor3 = Color3.fromRGB(36, 38, 46) }, main)
+round(topBar, 10)
+make("TextLabel", { Size = UDim2.new(1, -66, 1, 0), Position = UDim2.new(0, 10, 0, 0), BackgroundTransparency = 1, Text = "Local 3D Gun & Player Skin Changer", TextColor3 = Color3.fromRGB(240, 240, 245), TextSize = 13, Font = Enum.Font.GothamBold, TextXAlignment = Enum.TextXAlignment.Left }, topBar)
+
+local hideBtn = make("TextButton", { Size = UDim2.new(0, 22, 0, 22), Position = UDim2.new(1, -52, 0.5, -11), BackgroundColor3 = Color3.fromRGB(68, 68, 80), Text = "-", TextColor3 = Color3.new(1, 1, 1), TextSize = 15, Font = Enum.Font.GothamBold }, topBar); round(hideBtn)
+local closeBtn = make("TextButton", { Size = UDim2.new(0, 22, 0, 22), Position = UDim2.new(1, -26, 0.5, -11), BackgroundColor3 = Color3.fromRGB(205, 60, 60), Text = "X", TextColor3 = Color3.new(1, 1, 1), TextSize = 12, Font = Enum.Font.GothamBold }, topBar); round(closeBtn)
+local showPill = make("TextButton", { Size = UDim2.new(0, 140, 0, 28), Position = UDim2.new(0, 16, 0.5, -14), BackgroundColor3 = Color3.fromRGB(36, 38, 46), Text = "Open Skin Changer", TextColor3 = Color3.new(1, 1, 1), TextSize = 12, Font = Enum.Font.GothamBold, Visible = false }, gui); round(showPill, 8)
+
+local rescanBtn = make("TextButton", { Size = UDim2.new(0.32, -8, 0, 26), Position = UDim2.new(0, 10, 0, 36), BackgroundColor3 = Color3.fromRGB(45, 135, 230), Text = "Rescan Guns", TextColor3 = Color3.new(1, 1, 1), TextSize = 11, Font = Enum.Font.GothamBold }, main); round(rescanBtn)
+local gizmoBtn = make("TextButton", { Size = UDim2.new(0.36, -8, 0, 26), Position = UDim2.new(0.32, 4, 0, 36), BackgroundColor3 = Color3.fromRGB(58, 95, 165), Text = "3D: Rings + Arrows", TextColor3 = Color3.new(1, 1, 1), TextSize = 11, Font = Enum.Font.GothamBold }, main); round(gizmoBtn)
+local resetGunBtn = make("TextButton", { Size = UDim2.new(0.32, -10, 0, 26), Position = UDim2.new(0.68, 0, 0, 36), BackgroundColor3 = Color3.fromRGB(75, 52, 58), Text = "Reset Gun", TextColor3 = Color3.fromRGB(245, 210, 210), TextSize = 11, Font = Enum.Font.GothamBold }, main); round(resetGunBtn)
+
+local function makeColumnScroll(xScale, wScale, xOff, titleText, titleColor)
+	make("TextLabel", { Size = UDim2.new(wScale, -10, 0, 18), Position = UDim2.new(xScale, xOff, 0, 68), BackgroundTransparency = 1, Text = titleText, TextColor3 = titleColor, TextSize = 11, Font = Enum.Font.GothamBold, TextXAlignment = Enum.TextXAlignment.Left }, main)
+	local sf = make("ScrollingFrame", { Size = UDim2.new(wScale, -10, 0, 352), Position = UDim2.new(xScale, xOff, 0, 88), BackgroundColor3 = Color3.fromRGB(18, 19, 24), ScrollBarThickness = 4, AutomaticCanvasSize = Enum.AutomaticSize.Y, CanvasSize = UDim2.new() }, main)
+	round(sf, 8)
+	make("UIListLayout", { Padding = UDim.new(0, 4) }, sf)
+	make("UIPadding", { PaddingTop = UDim.new(0, 5), PaddingLeft = UDim.new(0, 5), PaddingRight = UDim.new(0, 5) }, sf)
+	return sf
+end
+
+local gunsScroll = makeColumnScroll(0, 0.30, 10, "1. Shop & Game Guns:", Color3.fromRGB(175, 185, 200))
+local savedScroll = makeColumnScroll(0.70, 0.30, 0, "3. My Saved Guns (JSON):", Color3.fromRGB(110, 245, 165))
+
+make("TextLabel", { Size = UDim2.new(0.40, -10, 0, 18), Position = UDim2.new(0.30, 4, 0, 68), BackgroundTransparency = 1, Text = "2. Turn, Move & Save:", TextColor3 = Color3.fromRGB(100, 195, 255), TextSize = 11, Font = Enum.Font.GothamBold, TextXAlignment = Enum.TextXAlignment.Left }, main)
+local center = make("Frame", { Size = UDim2.new(0.40, -10, 0, 352), Position = UDim2.new(0.30, 4, 0, 88), BackgroundColor3 = Color3.fromRGB(20, 22, 29) }, main); round(center, 8)
+
+local vp = make("ViewportFrame", { Size = UDim2.new(1, -10, 0, 146), Position = UDim2.new(0, 5, 0, 5), BackgroundColor3 = Color3.fromRGB(14, 16, 22), Ambient = Color3.fromRGB(220, 220, 230), LightColor = Color3.new(1, 1, 1), LightDirection = Vector3.new(-1, -1, -1) }, center); round(vp)
+local vpCam = make("Camera", {}, vp); vp.CurrentCamera = vpCam
+
+-- Row 1: Turn Buttons (Rotates gun left, right, up, down)
+local turnRow = make("Frame", { Size = UDim2.new(1, -10, 0, 23), Position = UDim2.new(0, 5, 0, 155), BackgroundTransparency = 1 }, center)
+local turnLeftBtn = make("TextButton", { Size = UDim2.new(0.25, -2, 1, 0), Position = UDim2.new(0, 0, 0, 0), BackgroundColor3 = Color3.fromRGB(48, 56, 74), Text = "Turn â—€", TextColor3 = Color3.new(1, 1, 1), TextSize = 10, Font = Enum.Font.GothamBold }, turnRow); round(turnLeftBtn, 4)
+local turnRightBtn = make("TextButton", { Size = UDim2.new(0.25, -2, 1, 0), Position = UDim2.new(0.25, 1, 0, 0), BackgroundColor3 = Color3.fromRGB(48, 56, 74), Text = "Turn â–¶", TextColor3 = Color3.new(1, 1, 1), TextSize = 10, Font = Enum.Font.GothamBold }, turnRow); round(turnRightBtn, 4)
+local turnUpBtn = make("TextButton", { Size = UDim2.new(0.25, -2, 1, 0), Position = UDim2.new(0.50, 2, 0, 0), BackgroundColor3 = Color3.fromRGB(48, 56, 74), Text = "Flip â–²", TextColor3 = Color3.new(1, 1, 1), TextSize = 10, Font = Enum.Font.GothamBold }, turnRow); round(turnUpBtn, 4)
+local turnDownBtn = make("TextButton", { Size = UDim2.new(0.25, -2, 1, 0), Position = UDim2.new(0.75, 2, 0, 0), BackgroundColor3 = Color3.fromRGB(48, 56, 74), Text = "Flip â–¼", TextColor3 = Color3.new(1, 1, 1), TextSize = 10, Font = Enum.Font.GothamBold }, turnRow); round(turnDownBtn, 4)
+
+-- Row 2: Move Position Buttons (Slides gun left, right, up, down without turning)
+local moveRow = make("Frame", { Size = UDim2.new(1, -10, 0, 23), Position = UDim2.new(0, 5, 0, 181), BackgroundTransparency = 1 }, center)
+local moveLeftBtn = make("TextButton", { Size = UDim2.new(0.25, -2, 1, 0), Position = UDim2.new(0, 0, 0, 0), BackgroundColor3 = Color3.fromRGB(42, 72, 66), Text = "Move â—€", TextColor3 = Color3.new(1, 1, 1), TextSize = 10, Font = Enum.Font.GothamBold }, moveRow); round(moveLeftBtn, 4)
+local moveRightBtn = make("TextButton", { Size = UDim2.new(0.25, -2, 1, 0), Position = UDim2.new(0.25, 1, 0, 0), BackgroundColor3 = Color3.fromRGB(42, 72, 66), Text = "Move â–¶", TextColor3 = Color3.new(1, 1, 1), TextSize = 10, Font = Enum.Font.GothamBold }, moveRow); round(moveRightBtn, 4)
+local moveUpBtn = make("TextButton", { Size = UDim2.new(0.25, -2, 1, 0), Position = UDim2.new(0.50, 2, 0, 0), BackgroundColor3 = Color3.fromRGB(42, 72, 66), Text = "Move â–²", TextColor3 = Color3.new(1, 1, 1), TextSize = 10, Font = Enum.Font.GothamBold }, moveRow); round(moveUpBtn, 4)
+local moveDownBtn = make("TextButton", { Size = UDim2.new(0.25, -2, 1, 0), Position = UDim2.new(0.75, 2, 0, 0), BackgroundColor3 = Color3.fromRGB(42, 72, 66), Text = "Move â–¼", TextColor3 = Color3.new(1, 1, 1), TextSize = 10, Font = Enum.Font.GothamBold }, moveRow); round(moveDownBtn, 4)
+
+local readoutLbl = make("TextLabel", { Size = UDim2.new(1, -10, 0, 16), Position = UDim2.new(0, 5, 0, 208), BackgroundTransparency = 1, Text = "Pos: 0.0, 0.0, 0.0 | Rot: 0Â°, 0Â°, 0Â°", TextColor3 = Color3.fromRGB(165, 210, 245), TextSize = 10, Font = Enum.Font.GothamBold }, center)
+local resetPoseBtn = make("TextButton", { Size = UDim2.new(1, -10, 0, 22), Position = UDim2.new(0, 5, 0, 227), BackgroundColor3 = Color3.fromRGB(46, 50, 64), Text = "Reset Position & Rotation", TextColor3 = Color3.fromRGB(210, 220, 235), TextSize = 10, Font = Enum.Font.GothamBold }, center); round(resetPoseBtn, 5)
+local nameBox = make("TextBox", { Size = UDim2.new(1, -10, 0, 24), Position = UDim2.new(0, 5, 0, 253), BackgroundColor3 = Color3.fromRGB(30, 32, 42), PlaceholderText = "Custom skin name...", PlaceholderColor3 = Color3.fromRGB(125, 130, 145), Text = "", TextColor3 = Color3.new(1, 1, 1), TextSize = 11, Font = Enum.Font.Gotham, ClearTextOnFocus = false }, center); round(nameBox, 5)
+local saveBtn = make("TextButton", { Size = UDim2.new(1, -10, 0, 25), Position = UDim2.new(0, 5, 0, 281), BackgroundColor3 = Color3.fromRGB(40, 155, 95), Text = "Save Gun + Pose to JSON", TextColor3 = Color3.new(1, 1, 1), TextSize = 11, Font = Enum.Font.GothamBold }, center); round(saveBtn, 5)
+local equipBtn = make("TextButton", { Size = UDim2.new(1, -10, 0, 25), Position = UDim2.new(0, 5, 0, 310), BackgroundColor3 = Color3.fromRGB(45, 135, 230), Text = "Equip Skin Now", TextColor3 = Color3.new(1, 1, 1), TextSize = 11, Font = Enum.Font.GothamBold }, center); round(equipBtn, 5)
+
+local pBar = make("Frame", { Size = UDim2.new(1, -20, 0, 36), Position = UDim2.new(0, 10, 0, 448), BackgroundColor3 = Color3.fromRGB(28, 32, 42) }, main); round(pBar, 8)
+local cyclePBtn = make("TextButton", { Size = UDim2.new(0.42, -8, 0, 26), Position = UDim2.new(0, 6, 0.5, -13), BackgroundColor3 = Color3.fromRGB(46, 52, 68), Text = "Target: Pick Player", TextColor3 = Color3.new(1, 1, 1), TextSize = 11, Font = Enum.Font.GothamBold, TextTruncate = Enum.TextTruncate.AtEnd }, pBar); round(cyclePBtn)
+local takePBtn = make("TextButton", { Size = UDim2.new(0.32, -6, 0, 26), Position = UDim2.new(0.42, 4, 0.5, -13), BackgroundColor3 = Color3.fromRGB(130, 85, 220), Text = "Take Player Skin", TextColor3 = Color3.new(1, 1, 1), TextSize = 11, Font = Enum.Font.GothamBold }, pBar); round(takePBtn)
+local resetPBtn = make("TextButton", { Size = UDim2.new(0.26, -8, 0, 26), Position = UDim2.new(0.74, 2, 0.5, -13), BackgroundColor3 = Color3.fromRGB(70, 50, 58), Text = "Reset Avatar", TextColor3 = Color3.fromRGB(240, 210, 210), TextSize = 11, Font = Enum.Font.GothamBold }, pBar); round(resetPBtn)
+
+local statusBar = make("Frame", { Size = UDim2.new(1, -20, 0, 46), Position = UDim2.new(0, 10, 0, 490), BackgroundColor3 = Color3.fromRGB(30, 35, 44) }, main); round(statusBar, 8)
+local statusLbl = make("TextLabel", { Size = UDim2.new(1, -14, 1, -6), Position = UDim2.new(0, 7, 0, 3), BackgroundTransparency = 1, Text = "Use Turn â—€/â–¶/â–²/â–¼ to rotate and Move â—€/â–¶/â–²/â–¼ to slide left/right/up/down, then click Save Gun + Pose to JSON!", TextColor3 = Color3.fromRGB(215, 225, 240), TextSize = 11, Font = Enum.Font.GothamMedium, TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true }, statusBar)
+
+-- ==========================================
+-- 5. 3D GIZMOS, TURN & MOVE CONTROLS, PREVIEW
+-- ==========================================
+local refreshVisuals
+
+local function syncPreview()
+	readoutLbl.Text = string.format("Pos: %.1f, %.1f, %.1f | Rot: %dÂ°, %dÂ°, %dÂ°", posOffset.X, posOffset.Y, posOffset.Z, math.floor(rotOffsetDeg.X + 0.5), math.floor(rotOffsetDeg.Y + 0.5), math.floor(rotOffsetDeg.Z + 0.5))
+	if previewPivot and previewPivot.Parent then
+		previewPivot.CFrame = CFrame.new(posOffset * 0.6) * CFrame.Angles(math.rad(rotOffsetDeg.X), math.rad(rotOffsetDeg.Y), math.rad(rotOffsetDeg.Z))
+	end
+end
+
+local function turnGunBy(pitchDeg, yawDeg)
+	rotOffsetDeg = Vector3.new(
+		(rotOffsetDeg.X + pitchDeg) % 360,
+		(rotOffsetDeg.Y + yawDeg) % 360,
+		rotOffsetDeg.Z
+	)
+	syncPreview()
+	refreshVisuals(true)
+end
+
+local function moveGunBy(dx, dy)
+	posOffset = Vector3.new(
+		posOffset.X + dx,
+		posOffset.Y + dy,
+		posOffset.Z
+	)
+	syncPreview()
+	refreshVisuals(true)
+end
+
+turnLeftBtn.MouseButton1Click:Connect(function() turnGunBy(0, -45) end)
+turnRightBtn.MouseButton1Click:Connect(function() turnGunBy(0, 45) end)
+turnUpBtn.MouseButton1Click:Connect(function() turnGunBy(45, 0) end)
+turnDownBtn.MouseButton1Click:Connect(function() turnGunBy(-45, 0) end)
+
+moveLeftBtn.MouseButton1Click:Connect(function() moveGunBy(-0.15, 0) end)
+moveRightBtn.MouseButton1Click:Connect(function() moveGunBy(0.15, 0) end)
+moveUpBtn.MouseButton1Click:Connect(function() moveGunBy(0, 0.15) end)
+moveDownBtn.MouseButton1Click:Connect(function() moveGunBy(0, -0.15) end)
+
+local function attachGizmos(part, list, isVP)
+	if not part or not part.Parent or gizmoMode == "OFF" then return end
+	local sPos, sRot = posOffset, rotOffsetDeg
+	if gizmoMode == "BOTH" or gizmoMode == "ARROWS" then
+		local h = make("Handles", { Adornee = part, Style = Enum.HandlesStyle.Movement }, playerGui)
+		table.insert(list, h)
+		h.MouseButton1Down:Connect(function() sPos = posOffset end)
+		h.MouseDrag:Connect(function(face, dist)
+			posOffset = sPos + Vector3.FromNormalId(face) * (dist * (isVP and 0.65 or 1))
+			syncPreview(); refreshVisuals(true)
+		end)
+	end
+	if gizmoMode == "BOTH" or gizmoMode == "RINGS" then
+		local a = make("ArcHandles", { Adornee = part }, playerGui)
+		table.insert(list, a)
+		a.MouseButton1Down:Connect(function() sRot = rotOffsetDeg end)
+		a.MouseDrag:Connect(function(axis, ang)
+			local deg = math.deg(ang)
+			rotOffsetDeg = Vector3.new(
+				sRot.X + (axis == Enum.Axis.X and deg or 0),
+				sRot.Y + (axis == Enum.Axis.Y and deg or 0),
+				sRot.Z + (axis == Enum.Axis.Z and deg or 0)
+			)
+			syncPreview(); refreshVisuals(true)
+		end)
+	end
+end
+
+refreshVisuals = function(forceRebuild)
+	if not activeSkin then return end
+	if forceRebuild then skinRevision += 1 end
+
+	local inst = activeSkin.instance
+	if not inst or not inst.Parent then
+		inst = fromPath(activeSkin.sourcePath)
+		if not inst then
+			scanGuns()
+			inst = fromPath(activeSkin.sourcePath)
+		end
+		if inst then
+			activeSkin.instance = inst
+		else
+			return
+		end
+	end
+
+	local char = player.Character
+	local tool = char and char:FindFirstChildOfClass("Tool")
+	if tool then
+		local alreadyApplied = (lastAppliedTool == tool and lastAppliedSkinId == skinRevision and tool:FindFirstChild("LocalAppliedSkin"))
+		if not alreadyApplied then
+			local proxy = applySkinToTarget(tool, inst, false)
+			if proxy then
+				lastAppliedTool = tool
+				lastAppliedSkinId = skinRevision
+				clearList(handGizmos)
+				attachGizmos(proxy, handGizmos, false)
+			end
+		end
+	else
+		lastAppliedTool = nil
+		clearList(handGizmos)
+	end
+
+	for _, c in ipairs(workspace.CurrentCamera:GetChildren()) do
+		if c:IsA("Model") then
+			local vmApplied = (lastAppliedVM == c and lastAppliedSkinId == skinRevision and c:FindFirstChild("LocalAppliedSkin"))
+			if not vmApplied then
+				if applySkinToTarget(c, inst, true) then
+					lastAppliedVM = c
+				end
+			end
+		end
+	end
+end
+
+local function showPreview(src)
+	clearList(vpGizmos)
+	for _, c in ipairs(vp:GetChildren()) do if not c:IsA("Camera") then c:Destroy() end end
+	previewPivot = nil
+	if not src then return end
+
+	local wm = make("WorldModel", {}, vp)
+	src.Archivable = true
+	local ok, clone = pcall(function() return src:Clone() end)
+	if not ok or not clone then return end
+
+	local parts = {}
+	for _, d in ipairs(clone:GetDescendants()) do
+		if d:IsA("BaseScript") or d:IsA("Sound") then d:Destroy()
+		elseif d:IsA("BasePart") then table.insert(parts, d)
+		elseif d:IsA("ParticleEmitter") or d:IsA("Beam") or d:IsA("Trail") or d:IsA("Light") then d.Enabled = true end
+	end
+	for _, p in ipairs(parts) do
+		if p.Transparency >= 0.95 and not isHelperPart(p, #parts) then p.Transparency = 0 end
+	end
+
+	local m = make("Model", {}, wm); clone.Parent = m
+	local cf, sz = m:GetBoundingBox()
+	if sz.Magnitude < 0.05 then sz = Vector3.new(2, 2, 2) end
+	local maxD = math.max(sz.X, sz.Y, sz.Z)
+
+	local piv = make("Part", { Anchored = true, Transparency = 1, Size = Vector3.new(math.max(1.2, sz.X), math.max(1.2, sz.Y), math.max(1.8, sz.Z)) }, wm)
+	previewPivot = piv
+	m:PivotTo(CFrame.new(-cf.Position) * m:GetPivot())
+
+	for _, p in ipairs(parts) do
+		local rel = piv.CFrame:ToObjectSpace(p.CFrame)
+		p.Anchored = false
+		make("WeldConstraint", { Part0 = piv, Part1 = p }, p)
+		p.CFrame = piv.CFrame * rel
+	end
+
+	syncPreview()
+	vpCam.CFrame = CFrame.lookAt(Vector3.new(maxD * 0.4, maxD * 0.35, maxD * 1.65 + 1), Vector3.zero)
+	attachGizmos(piv, vpGizmos, true)
+end
+
+RunService.RenderStepped:Connect(function()
+	if activeSkin then
+		refreshVisuals(false)
+		local char = player.Character
+		local tool = char and char:FindFirstChildOfClass("Tool")
+		local applied = tool and tool:FindFirstChild("LocalAppliedSkin")
+		if applied then
+			for _, d in ipairs(applied:GetDescendants()) do
+				if d:IsA("BasePart") and d.Name ~= "GizmoProxy" then
+					d.LocalTransparencyModifier = 0
+				end
+			end
+		end
+	end
+end)
+
+-- ==========================================
+-- 6. LISTS & PLAYER SKIN COPIER
+-- ==========================================
+local function equipSkin(entry)
+	local inst = entry.instance or fromPath(entry.sourcePath)
+	if not inst then
+		scanGuns()
+		inst = fromPath(entry.sourcePath)
+	end
+	if not inst then
+		statusLbl.Text = "Model not found â€” click Rescan Guns."
+		return
+	end
+
+	posOffset = entry.pos and Vector3.new(entry.pos[1] or 0, entry.pos[2] or 0, entry.pos[3] or 0) or Vector3.zero
+	rotOffsetDeg = entry.rot and Vector3.new(entry.rot[1] or 0, entry.rot[2] or 0, entry.rot[3] or 0) or Vector3.zero
+	activeSkin = { customName = entry.customName or entry.name, instance = inst, sourcePath = entry.path or entry.sourcePath }
+
+	showPreview(inst)
+	refreshVisuals(true)
+	statusLbl.Text = "Equipped '" .. activeSkin.customName .. "' (all effects, particles & flex preserved)!"
+end
+
+local function refreshGunsUI()
+	for _, c in ipairs(gunsScroll:GetChildren()) do if c:IsA("TextButton") then c:Destroy() end end
+	for _, entry in ipairs(discoveredGuns) do
+		local b = make("TextButton", { Size = UDim2.new(1, -4, 0, 26), BackgroundColor3 = Color3.fromRGB(32, 35, 46), Text = "  " .. entry.name, TextColor3 = Color3.fromRGB(235, 240, 250), TextSize = 11, Font = Enum.Font.GothamBold, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd }, gunsScroll); round(b, 5)
+		b.MouseButton1Click:Connect(function()
+			selectedGun = entry; nameBox.Text = entry.name; showPreview(entry.instance)
+			statusLbl.Text = "Selected: " .. entry.name
+		end)
+	end
+end
+
+local function refreshSavedUI()
+	for _, c in ipairs(savedScroll:GetChildren()) do if c:IsA("Frame") then c:Destroy() end end
+	for idx, s in ipairs(savedSkins) do
+		local row = make("Frame", { Size = UDim2.new(1, -4, 0, 28), BackgroundColor3 = Color3.fromRGB(30, 42, 38) }, savedScroll); round(row)
+		local eq = make("TextButton", { Size = UDim2.new(1, -26, 1, 0), BackgroundTransparency = 1, Text = "  " .. s.customName, TextColor3 = Color3.fromRGB(165, 250, 200), TextSize = 11, Font = Enum.Font.GothamBold, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd }, row)
+		local del = make("TextButton", { Size = UDim2.new(0, 20, 0, 20), Position = UDim2.new(1, -23, 0.5, -10), BackgroundColor3 = Color3.fromRGB(185, 55, 55), Text = "X", TextColor3 = Color3.new(1, 1, 1), TextSize = 10, Font = Enum.Font.GothamBold }, row); round(del, 4)
+		eq.MouseButton1Click:Connect(function() equipSkin(s) end)
+		del.MouseButton1Click:Connect(function() table.remove(savedSkins, idx); saveJson(); refreshSavedUI() end)
+	end
+end
+
+local function copyPlayerSkin(target)
+	local myChar, tChar = player.Character, target and target.Character
+	local myHum = myChar and myChar:FindFirstChildOfClass("Humanoid")
+	if not myChar or not myHum or not tChar then return false end
+
+	if not avatarBackup then
+		local bk = { acc = {}, face = nil }
+		for _, c in ipairs(myChar:GetChildren()) do
+			if c:IsA("Accessory") then c.Archivable = true; table.insert(bk.acc, c:Clone())
+			elseif c:IsA("Shirt") then bk.shirt = c.ShirtTemplate
+			elseif c:IsA("Pants") then bk.pants = c.PantsTemplate
+			elseif c:IsA("ShirtGraphic") then bk.tshirt = c.Graphic
+			elseif c:IsA("BodyColors") then c.Archivable = true; bk.colors = c:Clone() end
+		end
+		local f = myChar:FindFirstChild("Head") and myChar.Head:FindFirstChildOfClass("Decal")
+		if f then bk.face = f.Texture end
+		avatarBackup = bk
+	end
+
+	for _, c in ipairs(myChar:GetChildren()) do
+		if c:IsA("Accessory") or c:IsA("Shirt") or c:IsA("Pants") or c:IsA("ShirtGraphic") or c:IsA("BodyColors") then c:Destroy() end
+	end
+
+	local tc = tChar:FindFirstChildOfClass("BodyColors"); if tc then tc.Archivable = true; tc:Clone().Parent = myChar end
+	local ts = tChar:FindFirstChildOfClass("Shirt"); if ts then make("Shirt", { ShirtTemplate = ts.ShirtTemplate }, myChar) end
+	local tp = tChar:FindFirstChildOfClass("Pants"); if tp then make("Pants", { PantsTemplate = tp.PantsTemplate }, myChar) end
+	local tg = tChar:FindFirstChildOfClass("ShirtGraphic"); if tg then make("ShirtGraphic", { Graphic = tg.Graphic }, myChar) end
+	local mh, th = myChar:FindFirstChild("Head"), tChar:FindFirstChild("Head")
+	if mh and th and mh:FindFirstChildOfClass("Decal") and th:FindFirstChildOfClass("Decal") then
+		mh:FindFirstChildOfClass("Decal").Texture = th:FindFirstChildOfClass("Decal").Texture
+	end
+	for _, c in ipairs(tChar:GetChildren()) do
+		if c:IsA("Accessory") then
+			c.Archivable = true
+			local cl = c:Clone()
+			for _, d in ipairs(cl:GetDescendants()) do
+				if d:IsA("BaseScript") or d:IsA("Sound") or d:IsA("TouchTransmitter") or d:IsA("ClickDetector") or d:IsA("ProximityPrompt") then d:Destroy()
+				elseif d:IsA("BasePart") then d.CanCollide, d.CanQuery, d.CanTouch, d.Massless = false, false, false, true end
+			end
+			pcall(function() myHum:AddAccessory(cl) end)
+		end
+	end
+	copiedUserId = target.UserId
+	return true
+end
+
+local function restoreAvatar()
+	copiedUserId = nil
+	local myChar = player.Character
+	local myHum = myChar and myChar:FindFirstChildOfClass("Humanoid")
+	if not avatarBackup or not myChar or not myHum then return end
+	for _, c in ipairs(myChar:GetChildren()) do
+		if c:IsA("Accessory") or c:IsA("Shirt") or c:IsA("Pants") or c:IsA("ShirtGraphic") or c:IsA("BodyColors") then c:Destroy() end
+	end
+	if avatarBackup.colors then avatarBackup.colors:Clone().Parent = myChar end
+	if avatarBackup.shirt then make("Shirt", { ShirtTemplate = avatarBackup.shirt }, myChar) end
+	if avatarBackup.pants then make("Pants", { PantsTemplate = avatarBackup.pants }, myChar) end
+	if avatarBackup.tshirt then make("ShirtGraphic", { Graphic = avatarBackup.tshirt }, myChar) end
+	local f = myChar:FindFirstChild("Head") and myChar.Head:FindFirstChildOfClass("Decal")
+	if f and avatarBackup.face then f.Texture = avatarBackup.face end
+	for _, a in ipairs(avatarBackup.acc) do pcall(function() myHum:AddAccessory(a:Clone()) end) end
+end
+
+local function updateTargetLabel()
+	local others = {}
+	for _, p in ipairs(Players:GetPlayers()) do if p ~= player then table.insert(others, p) end end
+	if #others == 0 then cyclePBtn.Text = "Target: None" return nil end
+	if targetPlayerIdx > #others then targetPlayerIdx = 1 end
+	cyclePBtn.Text = "Target: " .. others[targetPlayerIdx].DisplayName
+	return others[targetPlayerIdx]
+end
+
+-- ==========================================
+-- 7. EVENTS, RESPAWN HOOKS & WINDOW CONTROLS
+-- ==========================================
+gizmoBtn.MouseButton1Click:Connect(function()
+	local modes = { BOTH = "RINGS", RINGS = "ARROWS", ARROWS = "OFF", OFF = "BOTH" }
+	local labels = { BOTH = "3D: Rings + Arrows", RINGS = "3D: Rings Only", ARROWS = "3D: Push Arrows", OFF = "3D: Gizmo OFF" }
+	gizmoMode = modes[gizmoMode]
+	gizmoBtn.Text = labels[gizmoMode]
+	clearList(vpGizmos)
+	if previewPivot then attachGizmos(previewPivot, vpGizmos, true) end
+	refreshVisuals(true)
+end)
+
+resetPoseBtn.MouseButton1Click:Connect(function()
+	posOffset, rotOffsetDeg = Vector3.zero, Vector3.zero
+	syncPreview(); refreshVisuals(true)
+end)
+
+rescanBtn.MouseButton1Click:Connect(function()
+	scanGuns(); refreshGunsUI()
+	statusLbl.Text = "Found " .. #discoveredGuns .. " gun models!"
+end)
+
+saveBtn.MouseButton1Click:Connect(function()
+	local t = selectedGun or activeSkin
+	if not t then statusLbl.Text = "Select a gun first!" return end
+	local nm = nameBox.Text:match("^%s*(.-)%s*$")
+	if nm == "" then nm = t.name or t.customName end
+	table.insert(savedSkins, {
+		customName = nm, sourcePath = t.path or t.sourcePath,
+		pos = { posOffset.X, posOffset.Y, posOffset.Z },
+		rot = { rotOffsetDeg.X, rotOffsetDeg.Y, rotOffsetDeg.Z }
+	})
+	saveJson(); refreshSavedUI()
+	statusLbl.Text = "Saved '" .. nm .. "' to " .. JSON_FILE .. "!"
+end)
+
+equipBtn.MouseButton1Click:Connect(function()
+	if not selectedGun then statusLbl.Text = "Select a gun first!" return end
+	local nm = nameBox.Text:match("^%s*(.-)%s*$")
+	equipSkin({ customName = nm ~= "" and nm or selectedGun.name, instance = selectedGun.instance, sourcePath = selectedGun.path, pos = { posOffset.X, posOffset.Y, posOffset.Z }, rot = { rotOffsetDeg.X, rotOffsetDeg.Y, rotOffsetDeg.Z } })
+end)
+
+resetGunBtn.MouseButton1Click:Connect(function()
+	activeSkin = nil
+	clearAllSkins()
+	statusLbl.Text = "Reset to default gun."
+end)
+
+cyclePBtn.MouseButton1Click:Connect(function()
+	targetPlayerIdx += 1
+	local t = updateTargetLabel()
+	if t and t.Character then showPreview(t.Character) end
+end)
+
+takePBtn.MouseButton1Click:Connect(function()
+	local t = updateTargetLabel()
+	if t and copyPlayerSkin(t) then statusLbl.Text = "Copied " .. t.DisplayName .. "'s skin!" end
+end)
+
+resetPBtn.MouseButton1Click:Connect(function()
+	restoreAvatar(); statusLbl.Text = "Restored original avatar."
+end)
+
+local function onRespawn(char)
+	avatarBackup = nil
+	lastAppliedTool, lastAppliedVM = nil, nil
+	task.spawn(function()
+		char:WaitForChild("Humanoid", 5)
+		task.wait(0.4)
+		if char.Parent then
+			if copiedUserId then
+				local tp = Players:GetPlayerByUserId(copiedUserId)
+				if tp then copyPlayerSkin(tp) end
+			end
+			if activeSkin then
+				refreshVisuals(true)
+			end
+		end
+	end)
+end
+
+if player.Character then onRespawn(player.Character) end
+player.CharacterAdded:Connect(onRespawn)
+Players.PlayerAdded:Connect(updateTargetLabel); Players.PlayerRemoving:Connect(updateTargetLabel)
+
+scanGuns(); refreshGunsUI(); refreshSavedUI(); updateTargetLabel()
+
+-- Hide, Close & Drag
+local visible = true
+local function setVis(v)
+	visible = v
+	main.Visible = v
+	cursorUnlocker.Modal = v
+	showPill.Visible = not v
+end
+hideBtn.MouseButton1Click:Connect(function() setVis(false) end)
+showPill.MouseButton1Click:Connect(function() setVis(true) end)
+closeBtn.MouseButton1Click:Connect(function()
+	activeSkin = nil; clearAllSkins(); clearList(vpGizmos); restoreAvatar(); gui:Destroy()
+end)
+UserInputService.InputBegan:Connect(function(i, gp) if not gp and i.KeyCode == Enum.KeyCode.RightShift then setVis(not visible) end end)
+
+local dragging, dInput, dStart, sPos
+topBar.InputBegan:Connect(function(i)
+	if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
+		dragging, dStart, sPos = true, i.Position, main.Position
+		i.Changed:Connect(function() if i.UserInputState == Enum.UserInputState.End then dragging = false end end)
+	end
+end)
+topBar.InputChanged:Connect(function(i)
+	if i.UserInputType == Enum.UserInputType.MouseMovement or i.UserInputType == Enum.UserInputType.Touch then dInput = i end
+end)
+UserInputService.InputChanged:Connect(function(i)
+	if i == dInput and dragging then
+		local d = i.Position - dStart
+		main.Position = UDim2.new(sPos.X.Scale, sPos.X.Offset + d.X, sPos.Y.Scale, sPos.Y.Offset + d.Y)
+	end
+end)
+]])
+addBtn(t1,"Paste skin changer JSON code in here and make your menu. You can modify the menu",[==[
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
@@ -1118,24 +1870,27 @@ UserInputService.InputChanged:Connect(function(i)
 	end
 end)
 ]==])
-addBtn(t1,"Start making your skin changer here",[[
+addBtn(t1,"Run this one if you're trying to find more skin. It also loads the texture fast",[[
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local StarterPack = game:GetService("StarterPack")
+local ContentProvider = game:GetService("ContentProvider")
 local HttpService = game:GetService("HttpService")
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
-if playerGui:FindFirstChild("LocalGunSkinChangerGui") then
-	playerGui.LocalGunSkinChangerGui:Destroy()
+if playerGui:FindFirstChild("SafeShopWeaponScannerGui") then
+	playerGui.SafeShopWeaponScannerGui:Destroy()
 end
 
 -- ==========================================
--- 1. JSON SAVE / LOAD
+-- 1. JSON SAVE / LOAD & FAST TEXTURE PRELOADER
 -- ==========================================
-local JSON_FILE = "saved_gun_skins.json"
+local JSON_FILE = "saved_shop_weapons.json"
 local savedSkins = {}
+local preloadedCache = setmetatable({}, { __mode = "k" })
 
 local function saveJson()
 	local ok, str = pcall(function() return HttpService:JSONEncode(savedSkins) end)
@@ -1155,69 +1910,176 @@ local function loadJson()
 end
 loadJson()
 
+-- Forces Roblox to stream MeshPart geometry, SurfaceAppearance PBR maps, Decals & Textures immediately
+local function preloadWeaponTexturesFast(targetObj)
+	if not targetObj or preloadedCache[targetObj] then return end
+	preloadedCache[targetObj] = true
+
+	task.spawn(function()
+		local assetsToPreload = {}
+		local function collect(inst)
+			if inst:IsA("MeshPart") or inst:IsA("SpecialMesh") or inst:IsA("SurfaceAppearance")
+				or inst:IsA("Decal") or inst:IsA("Texture") or inst:IsA("ParticleEmitter")
+				or inst:IsA("Beam") or inst:IsA("Trail") then
+				table.insert(assetsToPreload, inst)
+			end
+		end
+
+		collect(targetObj)
+		for _, d in ipairs(targetObj:GetDescendants()) do
+			collect(d)
+		end
+
+		if #assetsToPreload > 0 then
+			pcall(function()
+				ContentProvider:PreloadAsync(assetsToPreload)
+			end)
+		end
+	end)
+end
+
 -- ==========================================
--- 2. STATE & GUN SCANNER
+-- 2. STATE & PASSIVE SHOP / WEAPON FILTER
 -- ==========================================
-local discoveredGuns, selectedGun, activeSkin = {}, nil, nil
-local handGizmos, vpGizmos = {}, {}
-local gizmoMode, previewPivot, targetPlayerIdx, avatarBackup, copiedUserId = "BOTH", nil, 1, nil, nil
+local discoveredWeapons = {}
+local selectedWeapon = nil
+local activeSkin = nil
+local previewSpinConn = nil
+local isScanning = false
+
 local posOffset, rotOffsetDeg = Vector3.zero, Vector3.zero
 local lastAppliedTool, lastAppliedVM, lastAppliedSkinId = nil, nil, 0
 local skinRevision = 0
 
-local function getPath(inst)
-	local p = {}
-	while inst and inst ~= game do table.insert(p, 1, inst.Name); inst = inst.Parent end
-	return table.concat(p, ".")
-end
+local SHOP_AND_WEAPON_TERMS = {
+	"shop", "store", "crate", "case", "box", "skin", "armory", "arsenal",
+	"weapon", "gun", "knife", "blade", "sword", "katana", "melee", "pistol",
+	"rifle", "sniper", "shotgun", "smg", "ak", "m4", "revolver", "deagle",
+	"glock", "karambit", "scythe", "axe", "bow", "launcher", "display",
+	"showcase", "preview", "stand", "pedestal", "lobby", "catalog", "bundle"
+}
 
-local function fromPath(path)
-	local curr = game
-	for seg in (path or ""):gmatch("[^%.]+") do
-		curr = curr:FindFirstChild(seg)
-		if not curr then return nil end
+local IGNORE_TERMS = {
+	"wall", "floor", "baseplate", "terrain", "tree", "rock", "grass",
+	"road", "building", "house", "roof", "ceiling", "stair", "chair", "bench"
+}
+
+local function matchesAnyTerm(str, termList)
+	local lower = str:lower()
+	for _, term in ipairs(termList) do
+		if lower:find(term, 1, true) then return true end
 	end
-	return curr ~= game and curr or nil
+	return false
 end
 
-local function scanGuns()
-	discoveredGuns = {}
-	local seen = {}
-	for _, root in ipairs({ ReplicatedStorage, workspace, player:FindFirstChild("StarterGear"), player:FindFirstChild("Backpack") }) do
-		if root then
-			for _, d in ipairs(root:GetDescendants()) do
-				if (d:IsA("Tool") or d:IsA("Model")) and not d:FindFirstAncestorOfClass("Tool") and d.Name ~= "LocalAppliedSkin" then
-					local isPlayer = false
-					for _, p in ipairs(Players:GetPlayers()) do
-						if p.Character and (p.Character == d or d:IsDescendantOf(p.Character)) then isPlayer = true break end
-					end
-					local parts = 0
-					for _, p in ipairs(d:GetDescendants()) do if p:IsA("BasePart") then parts += 1 end end
-					local lp = getPath(d):lower()
-					local valid = (d:IsA("Tool") and d:FindFirstChild("Handle") and parts > 0)
-						or (parts > 0 and (lp:find("shop") or lp:find("gun") or lp:find("weapon") or lp:find("skin") or lp:find("armory") or lp:find("lock") or lp:find("viewmodel")))
-					if not isPlayer and valid then
-						local path = getPath(d)
-						if not seen[path] then
-							seen[path] = true
-							table.insert(discoveredGuns, { name = d.Name, instance = d, path = path })
-						end
-					end
-				end
-			end
+local function getPath(inst)
+	local parts = {}
+	local curr = inst
+	while curr and curr ~= game do
+		table.insert(parts, 1, curr.Name)
+		curr = curr.Parent
+	end
+	return table.concat(parts, ".")
+end
+
+local function countPartsCapped(obj, cap)
+	if not obj then return 0 end
+	if obj:IsA("BasePart") then return 1 end
+	local n = 0
+	for _, d in ipairs(obj:GetDescendants()) do
+		if d:IsA("BasePart") then
+			n += 1
+			if n > cap then return n end
 		end
 	end
-	table.sort(discoveredGuns, function(a, b) return a.name:lower() < b.name:lower() end)
+	return n
+end
+
+local function forceDeepCloneClean(obj)
+	if not obj then return nil end
+	local prevArch = {}
+	pcall(function()
+		prevArch[obj] = obj.Archivable
+		obj.Archivable = true
+		for _, d in ipairs(obj:GetDescendants()) do
+			prevArch[d] = d.Archivable
+			d.Archivable = true
+		end
+	end)
+
+	local ok, clone = pcall(function() return obj:Clone() end)
+
+	pcall(function()
+		for inst, wasArch in pairs(prevArch) do
+			if inst and inst.Parent then
+				inst.Archivable = wasArch
+			end
+		end
+	end)
+
+	if not ok or not clone then return nil end
+
+	for _, d in ipairs(clone:GetDescendants()) do
+		if d:IsA("BaseScript") or d:IsA("RemoteEvent") or d:IsA("RemoteFunction")
+			or d:IsA("BindableEvent") or d:IsA("BindableFunction")
+			or d:IsA("ProximityPrompt") or d:IsA("ClickDetector")
+			or d:IsA("TouchTransmitter") or d:IsA("Sound") then
+			d:Destroy()
+		end
+	end
+
+	return clone
+end
+
+local function isShopOrWeaponAsset(inst, fullPath, isInsideViewport)
+	if not inst or not inst.Parent then return false end
+	if inst.Name == "LocalAppliedSkin" or inst:IsA("WorldModel") then return false end
+	if inst:IsA("Model") and inst:FindFirstChildOfClass("Humanoid") then return false end
+
+	for _, p in ipairs(Players:GetPlayers()) do
+		if p.Character and (p.Character == inst or inst:IsDescendantOf(p.Character)) then
+			return false
+		end
+	end
+
+	if inst:FindFirstAncestorOfClass("Tool") then
+		return false
+	end
+
+	local partCount = countPartsCapped(inst, 75)
+	if partCount == 0 or partCount > 75 then
+		return false
+	end
+
+	if isInsideViewport then
+		return true
+	end
+
+	if matchesAnyTerm(inst.Name, IGNORE_TERMS) then
+		return false
+	end
+
+	if inst:IsA("Tool") then
+		return true
+	end
+
+	if inst:IsA("Model") then
+		if inst:FindFirstChild("Handle") or inst:FindFirstChild("Muzzle", true)
+			or inst:FindFirstChild("Barrel", true) or inst:FindFirstChild("Blade", true)
+			or inst:FindFirstChild("Grip", true) then
+			return true
+		end
+		if matchesAnyTerm(inst.Name, SHOP_AND_WEAPON_TERMS) or matchesAnyTerm(fullPath, SHOP_AND_WEAPON_TERMS) then
+			return true
+		end
+	end
+
+	return false
 end
 
 -- ==========================================
--- 3. NON-DESTRUCTIVE LOCAL SKIN ENGINE (PRESERVES EFFECTS, FLEX & JOINTS)
+-- 3. NON-DESTRUCTIVE LOCAL SKIN ENGINE
 -- ==========================================
-local function clearList(list)
-	for _, o in ipairs(list) do if o and o.Parent then o:Destroy() end end
-	table.clear(list)
-end
-
 local function restoreContainerParts(container)
 	if not container then return end
 	for _, d in ipairs(container:GetDescendants()) do
@@ -1242,7 +2104,6 @@ local function removeSkinFromContainer(container)
 end
 
 local function clearAllSkins()
-	clearList(handGizmos)
 	lastAppliedTool, lastAppliedVM, lastAppliedSkinId = nil, nil, 0
 	if player.Character then
 		for _, t in ipairs(player.Character:GetChildren()) do
@@ -1270,42 +2131,52 @@ local function isHelperPart(part, total)
 end
 
 local function getGripPart(obj)
+	if obj:IsA("BasePart") then return obj end
 	return obj:FindFirstChild("Handle") or (obj:IsA("Model") and obj.PrimaryPart) or obj:FindFirstChildWhichIsA("BasePart", true)
 end
 
 local function buildSkinModel(skinSource, targetAnchor)
-	skinSource.Archivable = true
-	local ok, clone = pcall(function() return skinSource:Clone() end)
-	if not ok or not clone then return nil end
+	local clone = forceDeepCloneClean(skinSource)
+	if not clone then return nil end
 
-	local parts = {}
-	local jointedParts = {}
+	preloadWeaponTexturesFast(clone)
 
-	for _, d in ipairs(clone:GetDescendants()) do
-		if d:IsA("Sound") or d:IsA("TouchTransmitter") or d:IsA("ClickDetector") or d:IsA("ProximityPrompt") then
-			d:Destroy()
-		elseif d:IsA("BaseScript") then
-			if d:IsA("Script") and d.RunContext ~= Enum.RunContext.Client then
-				d:Destroy()
+	local parts, jointedParts = {}, {}
+	if clone:IsA("BasePart") then
+		table.insert(parts, clone)
+	else
+		for _, d in ipairs(clone:GetDescendants()) do
+			if d:IsA("BasePart") then
+				table.insert(parts, d)
+			elseif d:IsA("JointInstance") or d:IsA("WeldConstraint") then
+				if d.Part1 then jointedParts[d.Part1] = true end
+			elseif d:IsA("ParticleEmitter") or d:IsA("Beam") or d:IsA("Trail") or d:IsA("Light") or d:IsA("Fire") or d:IsA("Sparkles") or d:IsA("Smoke") or d:IsA("Highlight") then
+				d.Enabled = true
 			end
-		elseif d:IsA("BasePart") then
-			table.insert(parts, d)
-		elseif d:IsA("JointInstance") or d:IsA("WeldConstraint") then
-			if d.Part1 then jointedParts[d.Part1] = true end
-		elseif d:IsA("ParticleEmitter") or d:IsA("Beam") or d:IsA("Trail") or d:IsA("Light") or d:IsA("Fire") or d:IsA("Sparkles") or d:IsA("Smoke") or d:IsA("Highlight") then
-			d.Enabled = true
 		end
 	end
-	if #parts == 0 then clone:Destroy() return nil end
+
+	if #parts == 0 then
+		clone:Destroy()
+		return nil
+	end
 
 	local visCount = 0
 	for _, p in ipairs(parts) do
 		p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch, p.Massless = false, false, false, false, true
 		p.LocalTransparencyModifier = 0
-		if p.Transparency >= 0.95 and not isHelperPart(p, #parts) then p.Transparency = 0 end
-		if p.Transparency < 0.95 then visCount += 1 end
+		if p.Transparency >= 0.95 and not isHelperPart(p, #parts) then
+			p.Transparency = 0
+		end
+		if p.Transparency < 0.95 then
+			visCount += 1
+		end
 	end
-	if visCount == 0 then for _, p in ipairs(parts) do p.Transparency = 0 end end
+	if visCount == 0 then
+		for _, p in ipairs(parts) do
+			p.Transparency = 0
+		end
+	end
 
 	local srcHandle = getGripPart(clone) or parts[1]
 	local srcCF = srcHandle.CFrame
@@ -1314,16 +2185,12 @@ local function buildSkinModel(skinSource, targetAnchor)
 	local container = Instance.new("Model")
 	container.Name = "LocalAppliedSkin"
 
-	local proxy = Instance.new("Part")
-	proxy.Name = "GizmoProxy"
-	proxy.Anchored, proxy.CanCollide, proxy.CanQuery, proxy.CanTouch, proxy.Massless, proxy.Transparency = false, false, false, false, true, 1
-	proxy.Size = Vector3.new(1.5, 1.5, 2.5)
-	proxy.CFrame = targetAnchor.CFrame * userCF
-	proxy.Parent = container
-	local pw = Instance.new("WeldConstraint", proxy); pw.Part0, pw.Part1 = targetAnchor, proxy
-
-	for _, child in ipairs(clone:GetChildren()) do
-		child.Parent = container
+	if clone:IsA("BasePart") then
+		clone.Parent = container
+	else
+		for _, child in ipairs(clone:GetChildren()) do
+			child.Parent = container
+		end
 	end
 
 	for _, p in ipairs(parts) do
@@ -1335,8 +2202,10 @@ local function buildSkinModel(skinSource, targetAnchor)
 		end
 	end
 
-	clone:Destroy()
-	return container, proxy
+	if not clone:IsA("BasePart") then
+		clone:Destroy()
+	end
+	return container
 end
 
 local ARM_SET = {
@@ -1345,8 +2214,7 @@ local ARM_SET = {
 }
 
 local function applySkinToTarget(containerObj, src, isViewmodel)
-	if not containerObj or not src then return nil end
-
+	if not containerObj or not src then return false end
 	removeSkinFromContainer(containerObj)
 
 	local anchor = nil
@@ -1354,16 +2222,19 @@ local function applySkinToTarget(containerObj, src, isViewmodel)
 		anchor = containerObj:FindFirstChild("Handle") or containerObj:FindFirstChild("GunRoot")
 		if not anchor then
 			for _, d in ipairs(containerObj:GetDescendants()) do
-				if d:IsA("BasePart") and not ARM_SET[d.Name] and d.Transparency < 1 then anchor = d break end
+				if d:IsA("BasePart") and not ARM_SET[d.Name] and d.Transparency < 1 then
+					anchor = d
+					break
+				end
 			end
 		end
 	else
 		anchor = getGripPart(containerObj)
 	end
-	if not anchor then return nil end
+	if not anchor then return false end
 
-	local skinModel, proxy = buildSkinModel(src, anchor)
-	if not skinModel then return nil end
+	local skinModel = buildSkinModel(src, anchor)
+	if not skinModel then return false end
 
 	for _, d in ipairs(containerObj:GetDescendants()) do
 		if d:IsA("BasePart") and (not isViewmodel or not ARM_SET[d.Name]) then
@@ -1375,11 +2246,37 @@ local function applySkinToTarget(containerObj, src, isViewmodel)
 	end
 
 	skinModel.Parent = containerObj
-	return proxy
+	return true
+end
+
+local function refreshVisuals(force)
+	if not activeSkin or not activeSkin.templateClone then return end
+	if force then skinRevision += 1 end
+
+	local char = player.Character
+	local tool = char and char:FindFirstChildOfClass("Tool")
+	if tool then
+		local done = (lastAppliedTool == tool and lastAppliedSkinId == skinRevision and tool:FindFirstChild("LocalAppliedSkin"))
+		if not done and applySkinToTarget(tool, activeSkin.templateClone, false) then
+			lastAppliedTool = tool
+			lastAppliedSkinId = skinRevision
+		end
+	else
+		lastAppliedTool = nil
+	end
+
+	for _, c in ipairs(workspace.CurrentCamera:GetChildren()) do
+		if c:IsA("Model") then
+			local doneVM = (lastAppliedVM == c and lastAppliedSkinId == skinRevision and c:FindFirstChild("LocalAppliedSkin"))
+			if not doneVM and applySkinToTarget(c, activeSkin.templateClone, true) then
+				lastAppliedVM = c
+			end
+		end
+	end
 end
 
 -- ==========================================
--- 4. COMPACT UI BUILDER
+-- 4. UI BUILDER (WITH SCROLLBAR + SCROLL BUTTONS)
 -- ==========================================
 local function make(cls, props, parent)
 	local inst = Instance.new(cls)
@@ -1393,229 +2290,351 @@ local function round(parent, r)
 	make("UICorner", { CornerRadius = UDim.new(0, r or 6) }, parent)
 end
 
-local gui = make("ScreenGui", { Name = "LocalGunSkinChangerGui", ResetOnSpawn = false, DisplayOrder = 999 }, playerGui)
-local main = make("Frame", { Size = UDim2.new(0, 620, 0, 545), Position = UDim2.new(0.5, -310, 0.5, -272), BackgroundColor3 = Color3.fromRGB(24, 25, 32), Active = true }, gui)
+local gui = make("ScreenGui", { Name = "SafeShopWeaponScannerGui", ResetOnSpawn = false, DisplayOrder = 999 }, playerGui)
+local main = make("Frame", { Size = UDim2.new(0, 590, 0, 470), Position = UDim2.new(0.5, -295, 0.5, -235), BackgroundColor3 = Color3.fromRGB(22, 24, 32), Active = true }, gui)
 round(main, 10)
 
 local cursorUnlocker = make("TextButton", { Size = UDim2.new(1, 0, 1, 0), BackgroundTransparency = 1, Text = "", Modal = true, ZIndex = 0 }, main)
 
-local topBar = make("Frame", { Size = UDim2.new(1, 0, 0, 30), BackgroundColor3 = Color3.fromRGB(36, 38, 46) }, main)
+local topBar = make("Frame", { Size = UDim2.new(1, 0, 0, 32), BackgroundColor3 = Color3.fromRGB(34, 37, 46) }, main)
 round(topBar, 10)
-make("TextLabel", { Size = UDim2.new(1, -66, 1, 0), Position = UDim2.new(0, 10, 0, 0), BackgroundTransparency = 1, Text = "Local 3D Gun & Player Skin Changer", TextColor3 = Color3.fromRGB(240, 240, 245), TextSize = 13, Font = Enum.Font.GothamBold, TextXAlignment = Enum.TextXAlignment.Left }, topBar)
+make("TextLabel", { Size = UDim2.new(1, -70, 1, 0), Position = UDim2.new(0, 10, 0, 0), BackgroundTransparency = 1, Text = "Safe Shop & Weapon Scanner (Fast Texture Preload)", TextColor3 = Color3.fromRGB(240, 244, 252), TextSize = 13, Font = Enum.Font.GothamBold, TextXAlignment = Enum.TextXAlignment.Left }, topBar)
 
 local hideBtn = make("TextButton", { Size = UDim2.new(0, 22, 0, 22), Position = UDim2.new(1, -52, 0.5, -11), BackgroundColor3 = Color3.fromRGB(68, 68, 80), Text = "-", TextColor3 = Color3.new(1, 1, 1), TextSize = 15, Font = Enum.Font.GothamBold }, topBar); round(hideBtn)
 local closeBtn = make("TextButton", { Size = UDim2.new(0, 22, 0, 22), Position = UDim2.new(1, -26, 0.5, -11), BackgroundColor3 = Color3.fromRGB(205, 60, 60), Text = "X", TextColor3 = Color3.new(1, 1, 1), TextSize = 12, Font = Enum.Font.GothamBold }, topBar); round(closeBtn)
-local showPill = make("TextButton", { Size = UDim2.new(0, 140, 0, 28), Position = UDim2.new(0, 16, 0.5, -14), BackgroundColor3 = Color3.fromRGB(36, 38, 46), Text = "Open Skin Changer", TextColor3 = Color3.new(1, 1, 1), TextSize = 12, Font = Enum.Font.GothamBold, Visible = false }, gui); round(showPill, 8)
+local showPill = make("TextButton", { Size = UDim2.new(0, 150, 0, 28), Position = UDim2.new(0, 16, 0.5, -14), BackgroundColor3 = Color3.fromRGB(34, 37, 46), Text = "Open Shop Scanner", TextColor3 = Color3.new(1, 1, 1), TextSize = 12, Font = Enum.Font.GothamBold, Visible = false }, gui); round(showPill, 8)
 
-local rescanBtn = make("TextButton", { Size = UDim2.new(0.32, -8, 0, 26), Position = UDim2.new(0, 10, 0, 36), BackgroundColor3 = Color3.fromRGB(45, 135, 230), Text = "Rescan Guns", TextColor3 = Color3.new(1, 1, 1), TextSize = 11, Font = Enum.Font.GothamBold }, main); round(rescanBtn)
-local gizmoBtn = make("TextButton", { Size = UDim2.new(0.36, -8, 0, 26), Position = UDim2.new(0.32, 4, 0, 36), BackgroundColor3 = Color3.fromRGB(58, 95, 165), Text = "3D: Rings + Arrows", TextColor3 = Color3.new(1, 1, 1), TextSize = 11, Font = Enum.Font.GothamBold }, main); round(gizmoBtn)
-local resetGunBtn = make("TextButton", { Size = UDim2.new(0.32, -10, 0, 26), Position = UDim2.new(0.68, 0, 0, 36), BackgroundColor3 = Color3.fromRGB(75, 52, 58), Text = "Reset Gun", TextColor3 = Color3.fromRGB(245, 210, 210), TextSize = 11, Font = Enum.Font.GothamBold }, main); round(resetGunBtn)
+local scanBtn = make("TextButton", { Size = UDim2.new(0.45, -8, 0, 26), Position = UDim2.new(0, 10, 0, 38), BackgroundColor3 = Color3.fromRGB(45, 135, 230), Text = "Scan All Shop Locations", TextColor3 = Color3.new(1, 1, 1), TextSize = 11, Font = Enum.Font.GothamBold }, main); round(scanBtn)
+local searchBox = make("TextBox", { Size = UDim2.new(0.33, -6, 0, 26), Position = UDim2.new(0.45, 4, 0, 38), BackgroundColor3 = Color3.fromRGB(16, 18, 24), PlaceholderText = "Search weapon name...", PlaceholderColor3 = Color3.fromRGB(125, 130, 145), Text = "", TextColor3 = Color3.new(1, 1, 1), TextSize = 11, Font = Enum.Font.Gotham, ClearTextOnFocus = false }, main); round(searchBox)
+local resetGunBtn = make("TextButton", { Size = UDim2.new(0.22, -10, 0, 26), Position = UDim2.new(0.78, 0, 0, 38), BackgroundColor3 = Color3.fromRGB(78, 52, 58), Text = "Reset Gun", TextColor3 = Color3.fromRGB(245, 215, 215), TextSize = 11, Font = Enum.Font.GothamBold }, main); round(resetGunBtn)
 
-local function makeColumnScroll(xScale, wScale, xOff, titleText, titleColor)
-	make("TextLabel", { Size = UDim2.new(wScale, -10, 0, 18), Position = UDim2.new(xScale, xOff, 0, 68), BackgroundTransparency = 1, Text = titleText, TextColor3 = titleColor, TextSize = 11, Font = Enum.Font.GothamBold, TextXAlignment = Enum.TextXAlignment.Left }, main)
-	local sf = make("ScrollingFrame", { Size = UDim2.new(wScale, -10, 0, 352), Position = UDim2.new(xScale, xOff, 0, 88), BackgroundColor3 = Color3.fromRGB(18, 19, 24), ScrollBarThickness = 4, AutomaticCanvasSize = Enum.AutomaticSize.Y, CanvasSize = UDim2.new() }, main)
-	round(sf, 8)
-	make("UIListLayout", { Padding = UDim.new(0, 4) }, sf)
-	make("UIPadding", { PaddingTop = UDim.new(0, 5), PaddingLeft = UDim.new(0, 5), PaddingRight = UDim.new(0, 5) }, sf)
-	return sf
-end
+-- Left Column: Discovered Shop Weapons with Smooth Scrollbar + Scroll Up/Down Buttons
+make("TextLabel", { Size = UDim2.new(0.48, -10, 0, 18), Position = UDim2.new(0, 10, 0, 70), BackgroundTransparency = 1, Text = "1. Found Shop & Game Weapons:", TextColor3 = Color3.fromRGB(175, 185, 200), TextSize = 11, Font = Enum.Font.GothamBold, TextXAlignment = Enum.TextXAlignment.Left }, main)
 
-local gunsScroll = makeColumnScroll(0, 0.30, 10, "1. Shop & Game Guns:", Color3.fromRGB(175, 185, 200))
-local savedScroll = makeColumnScroll(0.70, 0.30, 0, "3. My Saved Guns (JSON):", Color3.fromRGB(110, 245, 165))
+local weaponsScroll = make("ScrollingFrame", {
+	Size = UDim2.new(0.48, -10, 0, 310),
+	Position = UDim2.new(0, 10, 0, 90),
+	BackgroundColor3 = Color3.fromRGB(16, 18, 23),
+	ScrollBarThickness = 8,
+	ScrollBarImageColor3 = Color3.fromRGB(95, 125, 185),
+	ScrollBarImageTransparency = 0.15,
+	ScrollingEnabled = true,
+	ElasticBehavior = Enum.ElasticBehavior.Always,
+	VerticalScrollBarInset = Enum.ScrollBarInset.ScrollBar,
+	AutomaticCanvasSize = Enum.AutomaticSize.Y,
+	CanvasSize = UDim2.new(0, 0, 0, 0)
+}, main)
+round(weaponsScroll, 8)
+make("UIListLayout", { Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }, weaponsScroll)
+make("UIPadding", { PaddingTop = UDim.new(0, 5), PaddingBottom = UDim.new(0, 5), PaddingLeft = UDim.new(0, 5), PaddingRight = UDim.new(0, 6) }, weaponsScroll)
 
-make("TextLabel", { Size = UDim2.new(0.40, -10, 0, 18), Position = UDim2.new(0.30, 4, 0, 68), BackgroundTransparency = 1, Text = "2. Turn, Move & Save:", TextColor3 = Color3.fromRGB(100, 195, 255), TextSize = 11, Font = Enum.Font.GothamBold, TextXAlignment = Enum.TextXAlignment.Left }, main)
-local center = make("Frame", { Size = UDim2.new(0.40, -10, 0, 352), Position = UDim2.new(0.30, 4, 0, 88), BackgroundColor3 = Color3.fromRGB(20, 22, 29) }, main); round(center, 8)
+-- Dedicated Scroll Up / Scroll Down Buttons below the list
+local scrollBtnsRow = make("Frame", { Size = UDim2.new(0.48, -10, 0, 24), Position = UDim2.new(0, 10, 0, 404), BackgroundTransparency = 1 }, main)
+local scrollUpBtn = make("TextButton", { Size = UDim2.new(0.5, -2, 1, 0), Position = UDim2.new(0, 0, 0, 0), BackgroundColor3 = Color3.fromRGB(38, 44, 58), Text = "â–² Scroll Up", TextColor3 = Color3.fromRGB(215, 225, 245), TextSize = 10, Font = Enum.Font.GothamBold }, scrollBtnsRow); round(scrollUpBtn, 5)
+local scrollDownBtn = make("TextButton", { Size = UDim2.new(0.5, -2, 1, 0), Position = UDim2.new(0.5, 2, 0, 0), BackgroundColor3 = Color3.fromRGB(38, 44, 58), Text = "â–¼ Scroll Down", TextColor3 = Color3.fromRGB(215, 225, 245), TextSize = 10, Font = Enum.Font.GothamBold }, scrollBtnsRow); round(scrollDownBtn, 5)
 
-local vp = make("ViewportFrame", { Size = UDim2.new(1, -10, 0, 146), Position = UDim2.new(0, 5, 0, 5), BackgroundColor3 = Color3.fromRGB(14, 16, 22), Ambient = Color3.fromRGB(220, 220, 230), LightColor = Color3.new(1, 1, 1), LightDirection = Vector3.new(-1, -1, -1) }, center); round(vp)
+scrollUpBtn.MouseButton1Click:Connect(function()
+	weaponsScroll.CanvasPosition = Vector2.new(0, math.max(0, weaponsScroll.CanvasPosition.Y - 150))
+end)
+scrollDownBtn.MouseButton1Click:Connect(function()
+	local maxY = math.max(0, weaponsScroll.AbsoluteCanvasSize.Y - weaponsScroll.AbsoluteWindowSize.Y)
+	weaponsScroll.CanvasPosition = Vector2.new(0, math.min(maxY, weaponsScroll.CanvasPosition.Y + 150))
+end)
+
+-- Right Column: 3D Preview, Equip, Turn/Move & JSON Save
+make("TextLabel", { Size = UDim2.new(0.52, -10, 0, 18), Position = UDim2.new(0.48, 4, 0, 70), BackgroundTransparency = 1, Text = "2. 3D Preview & Local Equip:", TextColor3 = Color3.fromRGB(100, 195, 255), TextSize = 11, Font = Enum.Font.GothamBold, TextXAlignment = Enum.TextXAlignment.Left }, main)
+local rightPanel = make("Frame", { Size = UDim2.new(0.52, -14, 0, 338), Position = UDim2.new(0.48, 4, 0, 90), BackgroundColor3 = Color3.fromRGB(18, 20, 27) }, main)
+round(rightPanel, 8)
+
+local vp = make("ViewportFrame", { Size = UDim2.new(1, -10, 0, 146), Position = UDim2.new(0, 5, 0, 5), BackgroundColor3 = Color3.fromRGB(13, 15, 20), Ambient = Color3.fromRGB(235, 235, 245), LightColor = Color3.new(1, 1, 1), LightDirection = Vector3.new(-1, -1, -1) }, rightPanel); round(vp, 6)
 local vpCam = make("Camera", {}, vp); vp.CurrentCamera = vpCam
 
--- Row 1: Turn Buttons (Rotates gun left, right, up, down)
-local turnRow = make("Frame", { Size = UDim2.new(1, -10, 0, 23), Position = UDim2.new(0, 5, 0, 155), BackgroundTransparency = 1 }, center)
+local selectedNameLbl = make("TextLabel", { Size = UDim2.new(1, -10, 0, 20), Position = UDim2.new(0, 5, 0, 154), BackgroundTransparency = 1, Text = "Selected: None", TextColor3 = Color3.fromRGB(175, 215, 250), TextSize = 11, Font = Enum.Font.GothamBold, TextTruncate = Enum.TextTruncate.AtEnd }, rightPanel)
+
+local equipBtn = make("TextButton", { Size = UDim2.new(1, -10, 0, 30), Position = UDim2.new(0, 5, 0, 177), BackgroundColor3 = Color3.fromRGB(130, 85, 220), Text = "Equip Weapon Locally", TextColor3 = Color3.new(1, 1, 1), TextSize = 12, Font = Enum.Font.GothamBold }, rightPanel); round(equipBtn, 6)
+
+local turnRow = make("Frame", { Size = UDim2.new(1, -10, 0, 22), Position = UDim2.new(0, 5, 0, 213), BackgroundTransparency = 1 }, rightPanel)
 local turnLeftBtn = make("TextButton", { Size = UDim2.new(0.25, -2, 1, 0), Position = UDim2.new(0, 0, 0, 0), BackgroundColor3 = Color3.fromRGB(48, 56, 74), Text = "Turn â—€", TextColor3 = Color3.new(1, 1, 1), TextSize = 10, Font = Enum.Font.GothamBold }, turnRow); round(turnLeftBtn, 4)
 local turnRightBtn = make("TextButton", { Size = UDim2.new(0.25, -2, 1, 0), Position = UDim2.new(0.25, 1, 0, 0), BackgroundColor3 = Color3.fromRGB(48, 56, 74), Text = "Turn â–¶", TextColor3 = Color3.new(1, 1, 1), TextSize = 10, Font = Enum.Font.GothamBold }, turnRow); round(turnRightBtn, 4)
 local turnUpBtn = make("TextButton", { Size = UDim2.new(0.25, -2, 1, 0), Position = UDim2.new(0.50, 2, 0, 0), BackgroundColor3 = Color3.fromRGB(48, 56, 74), Text = "Flip â–²", TextColor3 = Color3.new(1, 1, 1), TextSize = 10, Font = Enum.Font.GothamBold }, turnRow); round(turnUpBtn, 4)
 local turnDownBtn = make("TextButton", { Size = UDim2.new(0.25, -2, 1, 0), Position = UDim2.new(0.75, 2, 0, 0), BackgroundColor3 = Color3.fromRGB(48, 56, 74), Text = "Flip â–¼", TextColor3 = Color3.new(1, 1, 1), TextSize = 10, Font = Enum.Font.GothamBold }, turnRow); round(turnDownBtn, 4)
 
--- Row 2: Move Position Buttons (Slides gun left, right, up, down without turning)
-local moveRow = make("Frame", { Size = UDim2.new(1, -10, 0, 23), Position = UDim2.new(0, 5, 0, 181), BackgroundTransparency = 1 }, center)
+local moveRow = make("Frame", { Size = UDim2.new(1, -10, 0, 22), Position = UDim2.new(0, 5, 0, 239), BackgroundTransparency = 1 }, rightPanel)
 local moveLeftBtn = make("TextButton", { Size = UDim2.new(0.25, -2, 1, 0), Position = UDim2.new(0, 0, 0, 0), BackgroundColor3 = Color3.fromRGB(42, 72, 66), Text = "Move â—€", TextColor3 = Color3.new(1, 1, 1), TextSize = 10, Font = Enum.Font.GothamBold }, moveRow); round(moveLeftBtn, 4)
 local moveRightBtn = make("TextButton", { Size = UDim2.new(0.25, -2, 1, 0), Position = UDim2.new(0.25, 1, 0, 0), BackgroundColor3 = Color3.fromRGB(42, 72, 66), Text = "Move â–¶", TextColor3 = Color3.new(1, 1, 1), TextSize = 10, Font = Enum.Font.GothamBold }, moveRow); round(moveRightBtn, 4)
 local moveUpBtn = make("TextButton", { Size = UDim2.new(0.25, -2, 1, 0), Position = UDim2.new(0.50, 2, 0, 0), BackgroundColor3 = Color3.fromRGB(42, 72, 66), Text = "Move â–²", TextColor3 = Color3.new(1, 1, 1), TextSize = 10, Font = Enum.Font.GothamBold }, moveRow); round(moveUpBtn, 4)
 local moveDownBtn = make("TextButton", { Size = UDim2.new(0.25, -2, 1, 0), Position = UDim2.new(0.75, 2, 0, 0), BackgroundColor3 = Color3.fromRGB(42, 72, 66), Text = "Move â–¼", TextColor3 = Color3.new(1, 1, 1), TextSize = 10, Font = Enum.Font.GothamBold }, moveRow); round(moveDownBtn, 4)
 
-local readoutLbl = make("TextLabel", { Size = UDim2.new(1, -10, 0, 16), Position = UDim2.new(0, 5, 0, 208), BackgroundTransparency = 1, Text = "Pos: 0.0, 0.0, 0.0 | Rot: 0Â°, 0Â°, 0Â°", TextColor3 = Color3.fromRGB(165, 210, 245), TextSize = 10, Font = Enum.Font.GothamBold }, center)
-local resetPoseBtn = make("TextButton", { Size = UDim2.new(1, -10, 0, 22), Position = UDim2.new(0, 5, 0, 227), BackgroundColor3 = Color3.fromRGB(46, 50, 64), Text = "Reset Position & Rotation", TextColor3 = Color3.fromRGB(210, 220, 235), TextSize = 10, Font = Enum.Font.GothamBold }, center); round(resetPoseBtn, 5)
-local nameBox = make("TextBox", { Size = UDim2.new(1, -10, 0, 24), Position = UDim2.new(0, 5, 0, 253), BackgroundColor3 = Color3.fromRGB(30, 32, 42), PlaceholderText = "Custom skin name...", PlaceholderColor3 = Color3.fromRGB(125, 130, 145), Text = "", TextColor3 = Color3.new(1, 1, 1), TextSize = 11, Font = Enum.Font.Gotham, ClearTextOnFocus = false }, center); round(nameBox, 5)
-local saveBtn = make("TextButton", { Size = UDim2.new(1, -10, 0, 25), Position = UDim2.new(0, 5, 0, 281), BackgroundColor3 = Color3.fromRGB(40, 155, 95), Text = "Save Gun + Pose to JSON", TextColor3 = Color3.new(1, 1, 1), TextSize = 11, Font = Enum.Font.GothamBold }, center); round(saveBtn, 5)
-local equipBtn = make("TextButton", { Size = UDim2.new(1, -10, 0, 25), Position = UDim2.new(0, 5, 0, 310), BackgroundColor3 = Color3.fromRGB(45, 135, 230), Text = "Equip Skin Now", TextColor3 = Color3.new(1, 1, 1), TextSize = 11, Font = Enum.Font.GothamBold }, center); round(equipBtn, 5)
+local resetPoseBtn = make("TextButton", { Size = UDim2.new(1, -10, 0, 22), Position = UDim2.new(0, 5, 0, 266), BackgroundColor3 = Color3.fromRGB(46, 50, 64), Text = "Reset Position & Rotation", TextColor3 = Color3.fromRGB(210, 220, 235), TextSize = 10, Font = Enum.Font.GothamBold }, rightPanel); round(resetPoseBtn, 5)
+local saveJsonBtn = make("TextButton", { Size = UDim2.new(1, -10, 0, 26), Position = UDim2.new(0, 5, 0, 293), BackgroundColor3 = Color3.fromRGB(40, 155, 95), Text = "Save Weapon + Pose to JSON", TextColor3 = Color3.new(1, 1, 1), TextSize = 11, Font = Enum.Font.GothamBold }, rightPanel); round(saveJsonBtn, 5)
 
-local pBar = make("Frame", { Size = UDim2.new(1, -20, 0, 36), Position = UDim2.new(0, 10, 0, 448), BackgroundColor3 = Color3.fromRGB(28, 32, 42) }, main); round(pBar, 8)
-local cyclePBtn = make("TextButton", { Size = UDim2.new(0.42, -8, 0, 26), Position = UDim2.new(0, 6, 0.5, -13), BackgroundColor3 = Color3.fromRGB(46, 52, 68), Text = "Target: Pick Player", TextColor3 = Color3.new(1, 1, 1), TextSize = 11, Font = Enum.Font.GothamBold, TextTruncate = Enum.TextTruncate.AtEnd }, pBar); round(cyclePBtn)
-local takePBtn = make("TextButton", { Size = UDim2.new(0.32, -6, 0, 26), Position = UDim2.new(0.42, 4, 0.5, -13), BackgroundColor3 = Color3.fromRGB(130, 85, 220), Text = "Take Player Skin", TextColor3 = Color3.new(1, 1, 1), TextSize = 11, Font = Enum.Font.GothamBold }, pBar); round(takePBtn)
-local resetPBtn = make("TextButton", { Size = UDim2.new(0.26, -8, 0, 26), Position = UDim2.new(0.74, 2, 0.5, -13), BackgroundColor3 = Color3.fromRGB(70, 50, 58), Text = "Reset Avatar", TextColor3 = Color3.fromRGB(240, 210, 210), TextSize = 11, Font = Enum.Font.GothamBold }, pBar); round(resetPBtn)
-
-local statusBar = make("Frame", { Size = UDim2.new(1, -20, 0, 46), Position = UDim2.new(0, 10, 0, 490), BackgroundColor3 = Color3.fromRGB(30, 35, 44) }, main); round(statusBar, 8)
-local statusLbl = make("TextLabel", { Size = UDim2.new(1, -14, 1, -6), Position = UDim2.new(0, 7, 0, 3), BackgroundTransparency = 1, Text = "Use Turn â—€/â–¶/â–²/â–¼ to rotate and Move â—€/â–¶/â–²/â–¼ to slide left/right/up/down, then click Save Gun + Pose to JSON!", TextColor3 = Color3.fromRGB(215, 225, 240), TextSize = 11, Font = Enum.Font.GothamMedium, TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true }, statusBar)
+local statusBar = make("Frame", { Size = UDim2.new(1, -20, 0, 28), Position = UDim2.new(0, 10, 1, -34), BackgroundColor3 = Color3.fromRGB(16, 18, 24) }, main); round(statusBar, 6)
+local statusLbl = make("TextLabel", { Size = UDim2.new(1, -14, 1, 0), Position = UDim2.new(0, 7, 0, 0), BackgroundTransparency = 1, Text = "Ready â€” fast texture preloader & scrollable weapon list active!", TextColor3 = Color3.fromRGB(205, 220, 240), TextSize = 10, Font = Enum.Font.GothamMedium, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd }, statusBar)
 
 -- ==========================================
--- 5. 3D GIZMOS, TURN & MOVE CONTROLS, PREVIEW
+-- 5. 3D PREVIEW & YIELDING SHOP SCANNER
 -- ==========================================
-local refreshVisuals
-
-local function syncPreview()
-	readoutLbl.Text = string.format("Pos: %.1f, %.1f, %.1f | Rot: %dÂ°, %dÂ°, %dÂ°", posOffset.X, posOffset.Y, posOffset.Z, math.floor(rotOffsetDeg.X + 0.5), math.floor(rotOffsetDeg.Y + 0.5), math.floor(rotOffsetDeg.Z + 0.5))
-	if previewPivot and previewPivot.Parent then
-		previewPivot.CFrame = CFrame.new(posOffset * 0.6) * CFrame.Angles(math.rad(rotOffsetDeg.X), math.rad(rotOffsetDeg.Y), math.rad(rotOffsetDeg.Z))
+local function showIn3DPreview(templateObj)
+	if previewSpinConn then
+		previewSpinConn:Disconnect()
+		previewSpinConn = nil
 	end
-end
-
-local function turnGunBy(pitchDeg, yawDeg)
-	rotOffsetDeg = Vector3.new(
-		(rotOffsetDeg.X + pitchDeg) % 360,
-		(rotOffsetDeg.Y + yawDeg) % 360,
-		rotOffsetDeg.Z
-	)
-	syncPreview()
-	refreshVisuals(true)
-end
-
-local function moveGunBy(dx, dy)
-	posOffset = Vector3.new(
-		posOffset.X + dx,
-		posOffset.Y + dy,
-		posOffset.Z
-	)
-	syncPreview()
-	refreshVisuals(true)
-end
-
-turnLeftBtn.MouseButton1Click:Connect(function() turnGunBy(0, -45) end)
-turnRightBtn.MouseButton1Click:Connect(function() turnGunBy(0, 45) end)
-turnUpBtn.MouseButton1Click:Connect(function() turnGunBy(45, 0) end)
-turnDownBtn.MouseButton1Click:Connect(function() turnGunBy(-45, 0) end)
-
-moveLeftBtn.MouseButton1Click:Connect(function() moveGunBy(-0.15, 0) end)
-moveRightBtn.MouseButton1Click:Connect(function() moveGunBy(0.15, 0) end)
-moveUpBtn.MouseButton1Click:Connect(function() moveGunBy(0, 0.15) end)
-moveDownBtn.MouseButton1Click:Connect(function() moveGunBy(0, -0.15) end)
-
-local function attachGizmos(part, list, isVP)
-	if not part or not part.Parent or gizmoMode == "OFF" then return end
-	local sPos, sRot = posOffset, rotOffsetDeg
-	if gizmoMode == "BOTH" or gizmoMode == "ARROWS" then
-		local h = make("Handles", { Adornee = part, Style = Enum.HandlesStyle.Movement }, playerGui)
-		table.insert(list, h)
-		h.MouseButton1Down:Connect(function() sPos = posOffset end)
-		h.MouseDrag:Connect(function(face, dist)
-			posOffset = sPos + Vector3.FromNormalId(face) * (dist * (isVP and 0.65 or 1))
-			syncPreview(); refreshVisuals(true)
-		end)
+	for _, c in ipairs(vp:GetChildren()) do
+		if not c:IsA("Camera") then c:Destroy() end
 	end
-	if gizmoMode == "BOTH" or gizmoMode == "RINGS" then
-		local a = make("ArcHandles", { Adornee = part }, playerGui)
-		table.insert(list, a)
-		a.MouseButton1Down:Connect(function() sRot = rotOffsetDeg end)
-		a.MouseDrag:Connect(function(axis, ang)
-			local deg = math.deg(ang)
-			rotOffsetDeg = Vector3.new(
-				sRot.X + (axis == Enum.Axis.X and deg or 0),
-				sRot.Y + (axis == Enum.Axis.Y and deg or 0),
-				sRot.Z + (axis == Enum.Axis.Z and deg or 0)
-			)
-			syncPreview(); refreshVisuals(true)
-		end)
-	end
-end
+	if not templateObj then return end
 
-refreshVisuals = function(forceRebuild)
-	if not activeSkin then return end
-	if forceRebuild then skinRevision += 1 end
-
-	local inst = activeSkin.instance
-	if not inst or not inst.Parent then
-		inst = fromPath(activeSkin.sourcePath)
-		if not inst then
-			scanGuns()
-			inst = fromPath(activeSkin.sourcePath)
-		end
-		if inst then
-			activeSkin.instance = inst
-		else
-			return
-		end
-	end
-
-	local char = player.Character
-	local tool = char and char:FindFirstChildOfClass("Tool")
-	if tool then
-		local alreadyApplied = (lastAppliedTool == tool and lastAppliedSkinId == skinRevision and tool:FindFirstChild("LocalAppliedSkin"))
-		if not alreadyApplied then
-			local proxy = applySkinToTarget(tool, inst, false)
-			if proxy then
-				lastAppliedTool = tool
-				lastAppliedSkinId = skinRevision
-				clearList(handGizmos)
-				attachGizmos(proxy, handGizmos, false)
-			end
-		end
-	else
-		lastAppliedTool = nil
-		clearList(handGizmos)
-	end
-
-	for _, c in ipairs(workspace.CurrentCamera:GetChildren()) do
-		if c:IsA("Model") then
-			local vmApplied = (lastAppliedVM == c and lastAppliedSkinId == skinRevision and c:FindFirstChild("LocalAppliedSkin"))
-			if not vmApplied then
-				if applySkinToTarget(c, inst, true) then
-					lastAppliedVM = c
-				end
-			end
-		end
-	end
-end
-
-local function showPreview(src)
-	clearList(vpGizmos)
-	for _, c in ipairs(vp:GetChildren()) do if not c:IsA("Camera") then c:Destroy() end end
-	previewPivot = nil
-	if not src then return end
+	preloadWeaponTexturesFast(templateObj)
 
 	local wm = make("WorldModel", {}, vp)
-	src.Archivable = true
-	local ok, clone = pcall(function() return src:Clone() end)
-	if not ok or not clone then return end
+	local clone = forceDeepCloneClean(templateObj)
+	if not clone then return end
+
+	preloadWeaponTexturesFast(clone)
 
 	local parts = {}
-	for _, d in ipairs(clone:GetDescendants()) do
-		if d:IsA("BaseScript") or d:IsA("Sound") then d:Destroy()
-		elseif d:IsA("BasePart") then table.insert(parts, d)
-		elseif d:IsA("ParticleEmitter") or d:IsA("Beam") or d:IsA("Trail") or d:IsA("Light") then d.Enabled = true end
-	end
-	for _, p in ipairs(parts) do
-		if p.Transparency >= 0.95 and not isHelperPart(p, #parts) then p.Transparency = 0 end
+	if clone:IsA("BasePart") then
+		table.insert(parts, clone)
+	else
+		for _, d in ipairs(clone:GetDescendants()) do
+			if d:IsA("BasePart") then
+				table.insert(parts, d)
+			elseif d:IsA("ParticleEmitter") or d:IsA("Beam") or d:IsA("Trail") or d:IsA("Light") then
+				d.Enabled = true
+			end
+		end
 	end
 
-	local m = make("Model", {}, wm); clone.Parent = m
+	for _, p in ipairs(parts) do
+		p.Anchored = true
+		if p.Transparency >= 0.95 and not isHelperPart(p, #parts) then
+			p.Transparency = 0
+		end
+	end
+
+	local m = make("Model", {}, wm)
+	clone.Parent = m
+
 	local cf, sz = m:GetBoundingBox()
 	if sz.Magnitude < 0.05 then sz = Vector3.new(2, 2, 2) end
 	local maxD = math.max(sz.X, sz.Y, sz.Z)
 
-	local piv = make("Part", { Anchored = true, Transparency = 1, Size = Vector3.new(math.max(1.2, sz.X), math.max(1.2, sz.Y), math.max(1.8, sz.Z)) }, wm)
-	previewPivot = piv
-	m:PivotTo(CFrame.new(-cf.Position) * m:GetPivot())
-
+	local centerOffset = cf.Position
 	for _, p in ipairs(parts) do
-		local rel = piv.CFrame:ToObjectSpace(p.CFrame)
-		p.Anchored = false
-		make("WeldConstraint", { Part0 = piv, Part1 = p }, p)
-		p.CFrame = piv.CFrame * rel
+		p.CFrame = CFrame.new(p.Position - centerOffset) * (p.CFrame - p.Position)
 	end
 
-	syncPreview()
-	vpCam.CFrame = CFrame.lookAt(Vector3.new(maxD * 0.4, maxD * 0.35, maxD * 1.65 + 1), Vector3.zero)
-	attachGizmos(piv, vpGizmos, true)
+	vpCam.CFrame = CFrame.lookAt(Vector3.new(0, maxD * 0.18, maxD * 1.45 + 0.7), Vector3.zero)
+
+	local angle = 0
+	previewSpinConn = RunService.RenderStepped:Connect(function(dt)
+		if m and m.Parent then
+			angle += dt * 1.4
+			m:PivotTo(CFrame.Angles(0, angle, 0))
+		end
+	end)
 end
+
+local function populateWeaponsList()
+	for _, c in ipairs(weaponsScroll:GetChildren()) do
+		if c:IsA("TextButton") then c:Destroy() end
+	end
+	weaponsScroll.CanvasPosition = Vector2.zero
+
+	local query = searchBox.Text:lower():match("^%s*(.-)%s*$")
+	local shown = 0
+
+	for idx, entry in ipairs(discoveredWeapons) do
+		if query == "" or entry.name:lower():find(query, 1, true) or entry.locationTag:lower():find(query, 1, true) then
+			shown += 1
+			local btn = make("TextButton", {
+				LayoutOrder = idx,
+				Size = UDim2.new(1, -2, 0, 26),
+				BackgroundColor3 = Color3.fromRGB(30, 34, 44),
+				Text = "  [" .. entry.locationTag .. "] " .. entry.name,
+				TextColor3 = Color3.fromRGB(238, 242, 252),
+				TextSize = 11,
+				Font = Enum.Font.GothamBold,
+				TextXAlignment = Enum.TextXAlignment.Left,
+				TextTruncate = Enum.TextTruncate.AtEnd
+			}, weaponsScroll)
+			round(btn, 5)
+
+			btn.MouseButton1Click:Connect(function()
+				selectedWeapon = entry
+				selectedNameLbl.Text = "Selected: " .. entry.name .. " (" .. entry.locationTag .. ")"
+				preloadWeaponTexturesFast(entry.instance)
+				showIn3DPreview(entry.instance)
+				statusLbl.Text = "Preloaded textures & previewing '" .. entry.name .. "'!"
+			end)
+		end
+	end
+
+	statusLbl.Text = "Showing " .. tostring(shown) .. " of " .. tostring(#discoveredWeapons) .. " shop/game weapons (scroll list or use â–²/â–¼)."
+end
+
+local function runCrashFreeShopScan()
+	if isScanning then return end
+	isScanning = true
+	scanBtn.Text = "Scanning Safely..."
+	discoveredWeapons = {}
+
+	local seenPaths = {}
+	local seenNames = {}
+	local ourGui = playerGui:FindFirstChild("SafeShopWeaponScannerGui")
+
+	local scanTargets = {
+		{ root = ReplicatedStorage, tag = "Storage" },
+		{ root = workspace, tag = "World Shop" },
+		{ root = StarterPack, tag = "Starter" },
+		{ root = player:FindFirstChild("StarterGear"), tag = "Gear" },
+		{ root = player:FindFirstChild("Backpack"), tag = "Bag" }
+	}
+
+	task.spawn(function()
+		local stepCounter = 0
+
+		for _, d in ipairs(playerGui:GetDescendants()) do
+			stepCounter += 1
+			if stepCounter % 250 == 0 then task.wait() end
+
+			if (not ourGui or not d:IsDescendantOf(ourGui)) and d:IsA("ViewportFrame") then
+				for _, vpItem in ipairs(d:GetDescendants()) do
+					if (vpItem:IsA("Tool") or vpItem:IsA("Model")) and not vpItem:IsA("WorldModel") and vpItem.Name ~= "LocalAppliedSkin" then
+						local parentModel = vpItem.Parent and vpItem.Parent:IsA("Model") and not vpItem.Parent:IsA("WorldModel")
+						if not parentModel and isShopOrWeaponAsset(vpItem, vpItem.Name, true) then
+							local key = "VP_" .. vpItem.Name
+							if not seenNames[key] then
+								seenNames[key] = true
+								table.insert(discoveredWeapons, {
+									name = vpItem.Name,
+									locationTag = "UI Shop",
+									instance = vpItem,
+									path = getPath(vpItem)
+								})
+							end
+						end
+					end
+				end
+			end
+		end
+
+		for _, target in ipairs(scanTargets) do
+			if target.root then
+				local descendants = target.root:GetDescendants()
+				for _, d in ipairs(descendants) do
+					stepCounter += 1
+					if stepCounter % 250 == 0 then
+						task.wait()
+					end
+
+					if d:IsA("Tool") or d:IsA("Model") then
+						local fullPath = getPath(d)
+						if not seenPaths[fullPath] and isShopOrWeaponAsset(d, fullPath, false) then
+							seenPaths[fullPath] = true
+							table.insert(discoveredWeapons, {
+								name = d.Name,
+								locationTag = target.tag,
+								instance = d,
+								path = fullPath
+							})
+						end
+					end
+
+					if #discoveredWeapons >= 500 then
+						break
+					end
+				end
+			end
+			if #discoveredWeapons >= 500 then
+				break
+			end
+		end
+
+		table.sort(discoveredWeapons, function(a, b)
+			return a.name:lower() < b.name:lower()
+		end)
+
+		isScanning = false
+		scanBtn.Text = "Scan All Shop Locations"
+		populateWeaponsList()
+	end)
+end
+
+-- ==========================================
+-- 6. EQUIP, POSE CONTROLS, JSON SAVE & WINDOW
+-- ==========================================
+equipBtn.MouseButton1Click:Connect(function()
+	if not selectedWeapon or not selectedWeapon.instance then
+		statusLbl.Text = "Pick a weapon from the list first!"
+		return
+	end
+
+	preloadWeaponTexturesFast(selectedWeapon.instance)
+	local cleanClone = forceDeepCloneClean(selectedWeapon.instance)
+	if not cleanClone then
+		statusLbl.Text = "Could not clone '" .. selectedWeapon.name .. "'."
+		return
+	end
+
+	if activeSkin and activeSkin.templateClone then
+		activeSkin.templateClone:Destroy()
+	end
+
+	posOffset, rotOffsetDeg = Vector3.zero, Vector3.zero
+	activeSkin = {
+		name = selectedWeapon.name,
+		path = selectedWeapon.path,
+		templateClone = cleanClone
+	}
+
+	refreshVisuals(true)
+	statusLbl.Text = "Equipped '" .. activeSkin.name .. "' with preloaded textures (100% local)!"
+end)
+
+saveJsonBtn.MouseButton1Click:Connect(function()
+	local target = activeSkin or selectedWeapon
+	if not target then
+		statusLbl.Text = "Select or equip a weapon first before saving!"
+		return
+	end
+	table.insert(savedSkins, {
+		customName = target.name,
+		sourceName = target.name,
+		sourcePath = target.path or "",
+		pos = { posOffset.X, posOffset.Y, posOffset.Z },
+		rot = { rotOffsetDeg.X, rotOffsetDeg.Y, rotOffsetDeg.Z }
+	})
+	saveJson()
+	statusLbl.Text = "Saved '" .. target.name .. "' to " .. JSON_FILE .. "!"
+end)
+
+resetGunBtn.MouseButton1Click:Connect(function()
+	if activeSkin and activeSkin.templateClone then
+		activeSkin.templateClone:Destroy()
+	end
+	activeSkin = nil
+	clearAllSkins()
+	statusLbl.Text = "Reset back to your default weapon."
+end)
+
+resetPoseBtn.MouseButton1Click:Connect(function()
+	posOffset, rotOffsetDeg = Vector3.zero, Vector3.zero
+	refreshVisuals(true)
+end)
+
+turnLeftBtn.MouseButton1Click:Connect(function() rotOffsetDeg += Vector3.new(0, -45, 0); refreshVisuals(true) end)
+turnRightBtn.MouseButton1Click:Connect(function() rotOffsetDeg += Vector3.new(0, 45, 0); refreshVisuals(true) end)
+turnUpBtn.MouseButton1Click:Connect(function() rotOffsetDeg += Vector3.new(45, 0, 0); refreshVisuals(true) end)
+turnDownBtn.MouseButton1Click:Connect(function() rotOffsetDeg += Vector3.new(-45, 0, 0); refreshVisuals(true) end)
+
+moveLeftBtn.MouseButton1Click:Connect(function() posOffset += Vector3.new(-0.15, 0, 0); refreshVisuals(true) end)
+moveRightBtn.MouseButton1Click:Connect(function() posOffset += Vector3.new(0.15, 0, 0); refreshVisuals(true) end)
+moveUpBtn.MouseButton1Click:Connect(function() posOffset += Vector3.new(0, 0.15, 0); refreshVisuals(true) end)
+moveDownBtn.MouseButton1Click:Connect(function() posOffset += Vector3.new(0, -0.15, 0); refreshVisuals(true) end)
+
+scanBtn.MouseButton1Click:Connect(runCrashFreeShopScan)
+searchBox:GetPropertyChangedSignal("Text"):Connect(populateWeaponsList)
 
 RunService.RenderStepped:Connect(function()
 	if activeSkin then
@@ -1625,7 +2644,7 @@ RunService.RenderStepped:Connect(function()
 		local applied = tool and tool:FindFirstChild("LocalAppliedSkin")
 		if applied then
 			for _, d in ipairs(applied:GetDescendants()) do
-				if d:IsA("BasePart") and d.Name ~= "GizmoProxy" then
+				if d:IsA("BasePart") then
 					d.LocalTransparencyModifier = 0
 				end
 			end
@@ -1633,212 +2652,8 @@ RunService.RenderStepped:Connect(function()
 	end
 end)
 
--- ==========================================
--- 6. LISTS & PLAYER SKIN COPIER
--- ==========================================
-local function equipSkin(entry)
-	local inst = entry.instance or fromPath(entry.sourcePath)
-	if not inst then
-		scanGuns()
-		inst = fromPath(entry.sourcePath)
-	end
-	if not inst then
-		statusLbl.Text = "Model not found â€” click Rescan Guns."
-		return
-	end
+runCrashFreeShopScan()
 
-	posOffset = entry.pos and Vector3.new(entry.pos[1] or 0, entry.pos[2] or 0, entry.pos[3] or 0) or Vector3.zero
-	rotOffsetDeg = entry.rot and Vector3.new(entry.rot[1] or 0, entry.rot[2] or 0, entry.rot[3] or 0) or Vector3.zero
-	activeSkin = { customName = entry.customName or entry.name, instance = inst, sourcePath = entry.path or entry.sourcePath }
-
-	showPreview(inst)
-	refreshVisuals(true)
-	statusLbl.Text = "Equipped '" .. activeSkin.customName .. "' (all effects, particles & flex preserved)!"
-end
-
-local function refreshGunsUI()
-	for _, c in ipairs(gunsScroll:GetChildren()) do if c:IsA("TextButton") then c:Destroy() end end
-	for _, entry in ipairs(discoveredGuns) do
-		local b = make("TextButton", { Size = UDim2.new(1, -4, 0, 26), BackgroundColor3 = Color3.fromRGB(32, 35, 46), Text = "  " .. entry.name, TextColor3 = Color3.fromRGB(235, 240, 250), TextSize = 11, Font = Enum.Font.GothamBold, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd }, gunsScroll); round(b, 5)
-		b.MouseButton1Click:Connect(function()
-			selectedGun = entry; nameBox.Text = entry.name; showPreview(entry.instance)
-			statusLbl.Text = "Selected: " .. entry.name
-		end)
-	end
-end
-
-local function refreshSavedUI()
-	for _, c in ipairs(savedScroll:GetChildren()) do if c:IsA("Frame") then c:Destroy() end end
-	for idx, s in ipairs(savedSkins) do
-		local row = make("Frame", { Size = UDim2.new(1, -4, 0, 28), BackgroundColor3 = Color3.fromRGB(30, 42, 38) }, savedScroll); round(row)
-		local eq = make("TextButton", { Size = UDim2.new(1, -26, 1, 0), BackgroundTransparency = 1, Text = "  " .. s.customName, TextColor3 = Color3.fromRGB(165, 250, 200), TextSize = 11, Font = Enum.Font.GothamBold, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd }, row)
-		local del = make("TextButton", { Size = UDim2.new(0, 20, 0, 20), Position = UDim2.new(1, -23, 0.5, -10), BackgroundColor3 = Color3.fromRGB(185, 55, 55), Text = "X", TextColor3 = Color3.new(1, 1, 1), TextSize = 10, Font = Enum.Font.GothamBold }, row); round(del, 4)
-		eq.MouseButton1Click:Connect(function() equipSkin(s) end)
-		del.MouseButton1Click:Connect(function() table.remove(savedSkins, idx); saveJson(); refreshSavedUI() end)
-	end
-end
-
-local function copyPlayerSkin(target)
-	local myChar, tChar = player.Character, target and target.Character
-	local myHum = myChar and myChar:FindFirstChildOfClass("Humanoid")
-	if not myChar or not myHum or not tChar then return false end
-
-	if not avatarBackup then
-		local bk = { acc = {}, face = nil }
-		for _, c in ipairs(myChar:GetChildren()) do
-			if c:IsA("Accessory") then c.Archivable = true; table.insert(bk.acc, c:Clone())
-			elseif c:IsA("Shirt") then bk.shirt = c.ShirtTemplate
-			elseif c:IsA("Pants") then bk.pants = c.PantsTemplate
-			elseif c:IsA("ShirtGraphic") then bk.tshirt = c.Graphic
-			elseif c:IsA("BodyColors") then c.Archivable = true; bk.colors = c:Clone() end
-		end
-		local f = myChar:FindFirstChild("Head") and myChar.Head:FindFirstChildOfClass("Decal")
-		if f then bk.face = f.Texture end
-		avatarBackup = bk
-	end
-
-	for _, c in ipairs(myChar:GetChildren()) do
-		if c:IsA("Accessory") or c:IsA("Shirt") or c:IsA("Pants") or c:IsA("ShirtGraphic") or c:IsA("BodyColors") then c:Destroy() end
-	end
-
-	local tc = tChar:FindFirstChildOfClass("BodyColors"); if tc then tc.Archivable = true; tc:Clone().Parent = myChar end
-	local ts = tChar:FindFirstChildOfClass("Shirt"); if ts then make("Shirt", { ShirtTemplate = ts.ShirtTemplate }, myChar) end
-	local tp = tChar:FindFirstChildOfClass("Pants"); if tp then make("Pants", { PantsTemplate = tp.PantsTemplate }, myChar) end
-	local tg = tChar:FindFirstChildOfClass("ShirtGraphic"); if tg then make("ShirtGraphic", { Graphic = tg.Graphic }, myChar) end
-	local mh, th = myChar:FindFirstChild("Head"), tChar:FindFirstChild("Head")
-	if mh and th and mh:FindFirstChildOfClass("Decal") and th:FindFirstChildOfClass("Decal") then
-		mh:FindFirstChildOfClass("Decal").Texture = th:FindFirstChildOfClass("Decal").Texture
-	end
-	for _, c in ipairs(tChar:GetChildren()) do
-		if c:IsA("Accessory") then
-			c.Archivable = true
-			local cl = c:Clone()
-			for _, d in ipairs(cl:GetDescendants()) do
-				if d:IsA("BaseScript") or d:IsA("Sound") or d:IsA("TouchTransmitter") or d:IsA("ClickDetector") or d:IsA("ProximityPrompt") then d:Destroy()
-				elseif d:IsA("BasePart") then d.CanCollide, d.CanQuery, d.CanTouch, d.Massless = false, false, false, true end
-			end
-			pcall(function() myHum:AddAccessory(cl) end)
-		end
-	end
-	copiedUserId = target.UserId
-	return true
-end
-
-local function restoreAvatar()
-	copiedUserId = nil
-	local myChar = player.Character
-	local myHum = myChar and myChar:FindFirstChildOfClass("Humanoid")
-	if not avatarBackup or not myChar or not myHum then return end
-	for _, c in ipairs(myChar:GetChildren()) do
-		if c:IsA("Accessory") or c:IsA("Shirt") or c:IsA("Pants") or c:IsA("ShirtGraphic") or c:IsA("BodyColors") then c:Destroy() end
-	end
-	if avatarBackup.colors then avatarBackup.colors:Clone().Parent = myChar end
-	if avatarBackup.shirt then make("Shirt", { ShirtTemplate = avatarBackup.shirt }, myChar) end
-	if avatarBackup.pants then make("Pants", { PantsTemplate = avatarBackup.pants }, myChar) end
-	if avatarBackup.tshirt then make("ShirtGraphic", { Graphic = avatarBackup.tshirt }, myChar) end
-	local f = myChar:FindFirstChild("Head") and myChar.Head:FindFirstChildOfClass("Decal")
-	if f and avatarBackup.face then f.Texture = avatarBackup.face end
-	for _, a in ipairs(avatarBackup.acc) do pcall(function() myHum:AddAccessory(a:Clone()) end) end
-end
-
-local function updateTargetLabel()
-	local others = {}
-	for _, p in ipairs(Players:GetPlayers()) do if p ~= player then table.insert(others, p) end end
-	if #others == 0 then cyclePBtn.Text = "Target: None" return nil end
-	if targetPlayerIdx > #others then targetPlayerIdx = 1 end
-	cyclePBtn.Text = "Target: " .. others[targetPlayerIdx].DisplayName
-	return others[targetPlayerIdx]
-end
-
--- ==========================================
--- 7. EVENTS, RESPAWN HOOKS & WINDOW CONTROLS
--- ==========================================
-gizmoBtn.MouseButton1Click:Connect(function()
-	local modes = { BOTH = "RINGS", RINGS = "ARROWS", ARROWS = "OFF", OFF = "BOTH" }
-	local labels = { BOTH = "3D: Rings + Arrows", RINGS = "3D: Rings Only", ARROWS = "3D: Push Arrows", OFF = "3D: Gizmo OFF" }
-	gizmoMode = modes[gizmoMode]
-	gizmoBtn.Text = labels[gizmoMode]
-	clearList(vpGizmos)
-	if previewPivot then attachGizmos(previewPivot, vpGizmos, true) end
-	refreshVisuals(true)
-end)
-
-resetPoseBtn.MouseButton1Click:Connect(function()
-	posOffset, rotOffsetDeg = Vector3.zero, Vector3.zero
-	syncPreview(); refreshVisuals(true)
-end)
-
-rescanBtn.MouseButton1Click:Connect(function()
-	scanGuns(); refreshGunsUI()
-	statusLbl.Text = "Found " .. #discoveredGuns .. " gun models!"
-end)
-
-saveBtn.MouseButton1Click:Connect(function()
-	local t = selectedGun or activeSkin
-	if not t then statusLbl.Text = "Select a gun first!" return end
-	local nm = nameBox.Text:match("^%s*(.-)%s*$")
-	if nm == "" then nm = t.name or t.customName end
-	table.insert(savedSkins, {
-		customName = nm, sourcePath = t.path or t.sourcePath,
-		pos = { posOffset.X, posOffset.Y, posOffset.Z },
-		rot = { rotOffsetDeg.X, rotOffsetDeg.Y, rotOffsetDeg.Z }
-	})
-	saveJson(); refreshSavedUI()
-	statusLbl.Text = "Saved '" .. nm .. "' to " .. JSON_FILE .. "!"
-end)
-
-equipBtn.MouseButton1Click:Connect(function()
-	if not selectedGun then statusLbl.Text = "Select a gun first!" return end
-	local nm = nameBox.Text:match("^%s*(.-)%s*$")
-	equipSkin({ customName = nm ~= "" and nm or selectedGun.name, instance = selectedGun.instance, sourcePath = selectedGun.path, pos = { posOffset.X, posOffset.Y, posOffset.Z }, rot = { rotOffsetDeg.X, rotOffsetDeg.Y, rotOffsetDeg.Z } })
-end)
-
-resetGunBtn.MouseButton1Click:Connect(function()
-	activeSkin = nil
-	clearAllSkins()
-	statusLbl.Text = "Reset to default gun."
-end)
-
-cyclePBtn.MouseButton1Click:Connect(function()
-	targetPlayerIdx += 1
-	local t = updateTargetLabel()
-	if t and t.Character then showPreview(t.Character) end
-end)
-
-takePBtn.MouseButton1Click:Connect(function()
-	local t = updateTargetLabel()
-	if t and copyPlayerSkin(t) then statusLbl.Text = "Copied " .. t.DisplayName .. "'s skin!" end
-end)
-
-resetPBtn.MouseButton1Click:Connect(function()
-	restoreAvatar(); statusLbl.Text = "Restored original avatar."
-end)
-
-local function onRespawn(char)
-	avatarBackup = nil
-	lastAppliedTool, lastAppliedVM = nil, nil
-	task.spawn(function()
-		char:WaitForChild("Humanoid", 5)
-		task.wait(0.4)
-		if char.Parent then
-			if copiedUserId then
-				local tp = Players:GetPlayerByUserId(copiedUserId)
-				if tp then copyPlayerSkin(tp) end
-			end
-			if activeSkin then
-				refreshVisuals(true)
-			end
-		end
-	end)
-end
-
-if player.Character then onRespawn(player.Character) end
-player.CharacterAdded:Connect(onRespawn)
-Players.PlayerAdded:Connect(updateTargetLabel); Players.PlayerRemoving:Connect(updateTargetLabel)
-
-scanGuns(); refreshGunsUI(); refreshSavedUI(); updateTargetLabel()
-
--- Hide, Close & Drag
 local visible = true
 local function setVis(v)
 	visible = v
@@ -1849,9 +2664,18 @@ end
 hideBtn.MouseButton1Click:Connect(function() setVis(false) end)
 showPill.MouseButton1Click:Connect(function() setVis(true) end)
 closeBtn.MouseButton1Click:Connect(function()
-	activeSkin = nil; clearAllSkins(); clearList(vpGizmos); restoreAvatar(); gui:Destroy()
+	if previewSpinConn then previewSpinConn:Disconnect() end
+	if activeSkin and activeSkin.templateClone then activeSkin.templateClone:Destroy() end
+	activeSkin = nil
+	clearAllSkins()
+	gui:Destroy()
 end)
-UserInputService.InputBegan:Connect(function(i, gp) if not gp and i.KeyCode == Enum.KeyCode.RightShift then setVis(not visible) end end)
+
+UserInputService.InputBegan:Connect(function(i, gp)
+	if not gp and (i.KeyCode == Enum.KeyCode.RightShift or i.KeyCode == Enum.KeyCode.LeftShift) then
+		setVis(not visible)
+	end
+end)
 
 local dragging, dInput, dStart, sPos
 topBar.InputBegan:Connect(function(i)
