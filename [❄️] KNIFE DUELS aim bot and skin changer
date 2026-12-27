@@ -3,11 +3,11 @@ local pg=P.LocalPlayer:WaitForChild("PlayerGui")
 if pg:FindFirstChild("GenRivalHub") then pg.GenRivalHub:Destroy() end
 local sg=Instance.new("ScreenGui",pg) sg.Name="GenRivalHub" sg.ResetOnSpawn=false sg.IgnoreGuiInset=true sg.DisplayOrder=999
 local lf=Instance.new("Frame",sg) lf.Size=UDim2.new(1,0,1,0) lf.Position=UDim2.new(0,0,0,0) lf.BackgroundColor3=Color3.fromRGB(12,14,20) lf.BackgroundTransparency=0.1 lf.ZIndex=50 Instance.new("UICorner",lf).CornerRadius=UDim.new(0,14) local ls=Instance.new("UIStroke",lf) ls.Color=Color3.fromRGB(244,63,94) ls.Thickness=1.5
-local ll=Instance.new("TextLabel",lf) ll.Size=UDim2.new(1,0,1,0) ll.BackgroundTransparency=1 ll.Text="Loading [â„ï¸] KNIFE DUELS HUB..." ll.TextColor3=Color3.fromRGB(244,63,94) ll.Font=Enum.Font.GothamBold ll.TextSize=20 ll.ZIndex=51
-local root=Instance.new("Frame",sg) root.Size=UDim2.new(0,712,0,415) root.Position=UDim2.new(0.5,-356,0.5,-207) root.BackgroundTransparency=1 root.Active=true root.Draggable=true root.Visible=false
+local ll=Instance.new("TextLabel",lf) ll.Size=UDim2.new(1,0,1,0) ll.BackgroundTransparency=1 ll.Text="Loading KNIFE DUELS HUB..." ll.TextColor3=Color3.fromRGB(244,63,94) ll.Font=Enum.Font.GothamBold ll.TextSize=20 ll.ZIndex=51
+local root=Instance.new("Frame",sg) root.Size=UDim2.new(0,750,0,415) root.Position=UDim2.new(0.5,-375,0.5,-207) root.BackgroundTransparency=1 root.Active=true root.Draggable=true root.Visible=false
 local top=Instance.new("Frame",root) top.Size=UDim2.new(1,0,0,36) top.BackgroundColor3=Color3.fromRGB(18,22,31) top.BackgroundTransparency=0.28 top.ZIndex=4
 Instance.new("UICorner",top).CornerRadius=UDim.new(0,14) local ts=Instance.new("UIStroke",top) ts.Color=Color3.fromRGB(244,63,94) ts.Thickness=1
-local tl=Instance.new("TextLabel",top) tl.Size=UDim2.new(1,-100,1,0) tl.Position=UDim2.new(0,14,0,0) tl.BackgroundTransparency=1 tl.Text="[â„ï¸] KNIFE DUELS HUB" tl.TextColor3=Color3.fromRGB(245,248,255) tl.Font=Enum.Font.GothamSemibold tl.TextSize=13 tl.TextXAlignment=0 tl.ZIndex=5
+local tl=Instance.new("TextLabel",top) tl.Size=UDim2.new(1,-100,1,0) tl.Position=UDim2.new(0,14,0,0) tl.BackgroundTransparency=1 tl.Text="KNIFE DUELS HUB" tl.TextColor3=Color3.fromRGB(245,248,255) tl.Font=Enum.Font.GothamSemibold tl.TextSize=13 tl.TextXAlignment=0 tl.ZIndex=5
 local hb=Instance.new("TextButton",top) hb.Size=UDim2.new(0,44,0,24) hb.Position=UDim2.new(1,-78,0.5,-12) hb.BackgroundColor3=Color3.fromRGB(28,33,46) hb.Text="Hide" hb.TextColor3=Color3.fromRGB(215,222,240) hb.Font=Enum.Font.GothamSemibold hb.TextSize=11 hb.ZIndex=5 Instance.new("UICorner",hb).CornerRadius=UDim.new(0,14) hb.MouseButton1Click:Connect(function() root.Visible=false end)
 local xb=Instance.new("TextButton",top) xb.Size=UDim2.new(0,24,0,24) xb.Position=UDim2.new(1,-30,0.5,-12) xb.BackgroundColor3=Color3.fromRGB(28,33,46) xb.Text="X" xb.TextColor3=Color3.fromRGB(244,63,94) xb.Font=Enum.Font.GothamBold xb.TextSize=12 xb.ZIndex=5 Instance.new("UICorner",xb).CornerRadius=UDim.new(0,14)
 local body=Instance.new("Frame",root) body.Size=UDim2.new(1,0,1,-36) body.Position=UDim2.new(0,0,0,36) body.BackgroundColor3=Color3.fromRGB(13,16,22) body.BackgroundTransparency=0.28 body.ClipsDescendants=true body.ZIndex=2
@@ -47,7 +47,7 @@ local function addSld(p,lbl,mn,mx,df,code)
     table.insert(conns,UIS.InputEnded:Connect(function(i) if i.UserInputType==Enum.UserInputType.MouseButton1 then dr=false end end))
 end
 local t1=addTab("Combat")
-addBtn(t1,"hitbox aim bot wall hack",[[
+addBtn(t1,"aim bot hitbox wallhack",[[
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
@@ -785,6 +785,398 @@ if playerGui:FindFirstChild("CustomGunSkinLoaderGui") then
 end
 
 local PRESET_JSON = [=[[{"customName":"Knife","rot":[0,0,0],"sourcePath":"ReplicatedStorage.Assets.Viewmodels.Butterfly.Knife","pos":[0,0,0]},{"customName":"Knife","rot":[180,0,0],"sourcePath":"ReplicatedStorage.Assets.Viewmodels.Katana.Knife","pos":[0.30000001192092898,-5.9604645663569048e-9,0]},{"customName":"Knife","rot":[180,0,0],"sourcePath":"ReplicatedStorage.Assets.Viewmodels.Sickle.Knife","pos":[0.30000001192092898,-5.9604645663569048e-9,0]},{"customName":"Knife","rot":[0,0,0],"sourcePath":"ReplicatedStorage.Assets.Viewmodels.DualDaggers.Knife","pos":[0.30000001192092898,-5.9604645663569048e-9,0]},{"customName":"Knife","rot":[135,90,0],"sourcePath":"ReplicatedStorage.Assets.Viewmodels.Scythe.Knife","pos":[0.15000000596046449,0.14999999105930329,0]},{"customName":"Knife","rot":[135,90,0],"sourcePath":"ReplicatedStorage.Assets.Viewmodels.Stiletto.Knife","pos":[0.15000000596046449,0.14999999105930329,0]},{"customName":"Knife","rot":[135,90,0],"sourcePath":"ReplicatedStorage.Assets.Viewmodels.Pitchfork.Knife","pos":[0.15000000596046449,0.14999999105930329,0]},{"customName":"Knife","rot":[135,90,0],"sourcePath":"ReplicatedStorage.Assets.Viewmodels.Bowie.Knife","pos":[0.15000000596046449,0.14999999105930329,0]},{"customName":"Knife","rot":[135,90,0],"sourcePath":"ReplicatedStorage.Assets.Viewmodels.SkeletonSplit.Knife","pos":[0.45000001788139346,-0.45000001788139346,0]},{"customName":"Knife","rot":[135,90,0],"sourcePath":"ReplicatedStorage.Assets.Viewmodels.Butterfly.Knife","pos":[0.45000001788139346,-0.45000001788139346,0]},{"customName":"Knife","rot":[135,90,0],"sourcePath":"ReplicatedStorage.Assets.Viewmodels.BayonetV2.Knife","pos":[0.45000001788139346,-0.45000001788139346,0]},{"customName":"Knife","rot":[135,90,0],"sourcePath":"ReplicatedStorage.Assets.Viewmodels.Skeleton.Knife","pos":[0.45000001788139346,-0.45000001788139346,0]},{"customName":"Knife","rot":[135,90,0],"sourcePath":"ReplicatedStorage.Assets.Viewmodels.KarambitV2.Knife","pos":[0.45000001788139346,-0.45000001788139346,0]},{"customName":"Knife","rot":[135,90,0],"sourcePath":"ReplicatedStorage.Assets.Viewmodels.Karambit.Knife","pos":[0.45000001788139346,-0.45000001788139346,0]},{"customName":"Knife","rot":[135,90,0],"sourcePath":"ReplicatedStorage.Assets.Viewmodels.Kukri.Knife","pos":[0.45000001788139346,-0.45000001788139346,0]},{"customName":"LeftKnife","rot":[135,90,0],"sourcePath":"ReplicatedStorage.Assets.Viewmodels.DualDaggers.LeftKnife","pos":[0.30000001192092898,-0.75,0]}]]=]
+local skins = HttpService:JSONDecode(PRESET_JSON)
+
+local activeSkin = nil
+local posOffset, rotOffsetDeg = Vector3.zero, Vector3.zero
+local lastAppliedTool, lastAppliedVM, lastAppliedSkinId = nil, nil, 0
+local skinRevision = 0
+
+local function fromPath(path)
+	if type(path) ~= "string" or path == "" then return nil end
+	local curr = game
+	for seg in path:gmatch("[^%.]+") do
+		curr = curr:FindFirstChild(seg)
+		if not curr then return nil end
+	end
+	return curr ~= game and curr or nil
+end
+
+local function findGunByNameFallback(name)
+	if type(name) ~= "string" or name == "" then return nil end
+	local targetLower = name:lower()
+	for _, root in ipairs({ ReplicatedStorage, workspace, player:FindFirstChild("StarterGear"), player:FindFirstChild("Backpack") }) do
+		if root then
+			for _, d in ipairs(root:GetDescendants()) do
+				if (d:IsA("Tool") or d:IsA("Model")) and d.Name ~= "LocalAppliedSkin" and d.Name:lower() == targetLower then
+					return d
+				end
+			end
+		end
+	end
+	return nil
+end
+
+local function restoreContainerParts(container)
+	if not container then return end
+	for _, d in ipairs(container:GetDescendants()) do
+		if d:IsA("BasePart") and not d:FindFirstAncestor("LocalAppliedSkin") then
+			local orig = d:GetAttribute("OrigTrans")
+			if orig ~= nil then
+				d.Transparency = orig
+				d.LocalTransparencyModifier = 0
+			end
+		end
+	end
+end
+
+local function removeSkinFromContainer(container)
+	if not container then return end
+	for _, child in ipairs(container:GetChildren()) do
+		if child.Name == "LocalAppliedSkin" then
+			child:Destroy()
+		end
+	end
+	restoreContainerParts(container)
+end
+
+local function clearAllSkins()
+	lastAppliedTool, lastAppliedVM, lastAppliedSkinId = nil, nil, 0
+	if player.Character then
+		for _, t in ipairs(player.Character:GetChildren()) do
+			if t:IsA("Tool") then removeSkinFromContainer(t) end
+		end
+	end
+	for _, c in ipairs(workspace.CurrentCamera:GetChildren()) do
+		if c:IsA("Model") then removeSkinFromContainer(c) end
+	end
+end
+
+local function isHelperPart(part, total)
+	if total <= 1 then return false end
+	local n = part.Name:lower()
+	local helper = (n == "hitbox" or n == "muzzle" or n == "aimpart" or n == "aim" or n == "camera" or n == "root" or n == "humanoidrootpart")
+	local hasMesh = part:IsA("MeshPart") or part:FindFirstChildOfClass("SpecialMesh") or part:FindFirstChildOfClass("Decal") or part:FindFirstChildOfClass("Texture")
+	local hasEffect = part:FindFirstChildOfClass("ParticleEmitter") or part:FindFirstChildOfClass("Beam") or part:FindFirstChildOfClass("Trail") or part:FindFirstChildOfClass("Light")
+	if hasEffect then return true end
+	return helper and not hasMesh
+end
+
+local function getGripPart(obj)
+	return obj:FindFirstChild("Handle") or (obj:IsA("Model") and obj.PrimaryPart) or obj:FindFirstChildWhichIsA("BasePart", true)
+end
+
+local function buildSkinModel(skinSource, targetAnchor)
+	skinSource.Archivable = true
+	local ok, clone = pcall(function() return skinSource:Clone() end)
+	if not ok or not clone then return nil end
+
+	local parts, jointedParts = {}, {}
+	for _, d in ipairs(clone:GetDescendants()) do
+		if d:IsA("Sound") or d:IsA("TouchTransmitter") or d:IsA("ClickDetector") or d:IsA("ProximityPrompt") then
+			d:Destroy()
+		elseif d:IsA("BaseScript") then
+			if d:IsA("Script") and d.RunContext ~= Enum.RunContext.Client then d:Destroy() end
+		elseif d:IsA("BasePart") then
+			table.insert(parts, d)
+		elseif d:IsA("JointInstance") or d:IsA("WeldConstraint") then
+			if d.Part1 then jointedParts[d.Part1] = true end
+		elseif d:IsA("ParticleEmitter") or d:IsA("Beam") or d:IsA("Trail") or d:IsA("Light") or d:IsA("Fire") or d:IsA("Sparkles") or d:IsA("Smoke") or d:IsA("Highlight") then
+			d.Enabled = true
+		end
+	end
+	if #parts == 0 then clone:Destroy() return nil end
+
+	local visCount = 0
+	for _, p in ipairs(parts) do
+		p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch, p.Massless = false, false, false, false, true
+		p.LocalTransparencyModifier = 0
+		if p.Transparency >= 0.95 and not isHelperPart(p, #parts) then p.Transparency = 0 end
+		if p.Transparency < 0.95 then visCount += 1 end
+	end
+	if visCount == 0 then for _, p in ipairs(parts) do p.Transparency = 0 end end
+
+	local srcHandle = getGripPart(clone) or parts[1]
+	local srcCF = srcHandle.CFrame
+	local userCF = CFrame.new(posOffset) * CFrame.Angles(math.rad(rotOffsetDeg.X), math.rad(rotOffsetDeg.Y), math.rad(rotOffsetDeg.Z))
+
+	local container = Instance.new("Model")
+	container.Name = "LocalAppliedSkin"
+
+	for _, child in ipairs(clone:GetChildren()) do child.Parent = container end
+	for _, p in ipairs(parts) do
+		local rel = srcCF:ToObjectSpace(p.CFrame)
+		p.CFrame = targetAnchor.CFrame * userCF * rel
+		if p == srcHandle or not jointedParts[p] then
+			local w = Instance.new("WeldConstraint", p)
+			w.Part0, w.Part1 = targetAnchor, p
+		end
+	end
+
+	clone:Destroy()
+	return container
+end
+
+local ARM_SET = {
+	["Left Arm"] = true, ["Right Arm"] = true, LeftUpperArm = true, LeftLowerArm = true, LeftHand = true,
+	RightUpperArm = true, RightLowerArm = true, RightHand = true, LeftArm = true, RightArm = true, CameraBone = true, HumanoidRootPart = true
+}
+
+local function applySkinToTarget(containerObj, src, isViewmodel)
+	if not containerObj or not src then return false end
+	removeSkinFromContainer(containerObj)
+
+	local anchor = nil
+	if isViewmodel then
+		anchor = containerObj:FindFirstChild("Handle") or containerObj:FindFirstChild("GunRoot")
+		if not anchor then
+			for _, d in ipairs(containerObj:GetDescendants()) do
+				if d:IsA("BasePart") and not ARM_SET[d.Name] and d.Transparency < 1 then anchor = d break end
+			end
+		end
+	else
+		anchor = getGripPart(containerObj)
+	end
+	if not anchor then return false end
+
+	local skinModel = buildSkinModel(src, anchor)
+	if not skinModel then return false end
+
+	for _, d in ipairs(containerObj:GetDescendants()) do
+		if d:IsA("BasePart") and (not isViewmodel or not ARM_SET[d.Name]) then
+			if d:GetAttribute("OrigTrans") == nil then d:SetAttribute("OrigTrans", d.Transparency) end
+			d.Transparency = 1
+		end
+	end
+
+	skinModel.Parent = containerObj
+	return true
+end
+
+local function refreshVisuals(force)
+	if not activeSkin then return end
+	if force then skinRevision += 1 end
+
+	local inst = activeSkin.instance
+	if not inst or not inst.Parent then
+		inst = fromPath(activeSkin.sourcePath) or findGunByNameFallback(activeSkin.sourceName or activeSkin.customName)
+		if inst then activeSkin.instance = inst else return end
+	end
+
+	local char = player.Character
+	local tool = char and char:FindFirstChildOfClass("Tool")
+	if tool then
+		local done = (lastAppliedTool == tool and lastAppliedSkinId == skinRevision and tool:FindFirstChild("LocalAppliedSkin"))
+		if not done and applySkinToTarget(tool, inst, false) then
+			lastAppliedTool = tool
+			lastAppliedSkinId = skinRevision
+		end
+	else
+		lastAppliedTool = nil
+	end
+
+	for _, c in ipairs(workspace.CurrentCamera:GetChildren()) do
+		if c:IsA("Model") then
+			local doneVM = (lastAppliedVM == c and lastAppliedSkinId == skinRevision and c:FindFirstChild("LocalAppliedSkin"))
+			if not doneVM and applySkinToTarget(c, inst, true) then
+				lastAppliedVM = c
+			end
+		end
+	end
+end
+
+RunService.RenderStepped:Connect(function()
+	if not activeSkin then return end
+	refreshVisuals(false)
+	local char = player.Character
+	local tool = char and char:FindFirstChildOfClass("Tool")
+	local applied = tool and tool:FindFirstChild("LocalAppliedSkin")
+	if applied then
+		for _, d in ipairs(applied:GetDescendants()) do
+			if d:IsA("BasePart") then d.LocalTransparencyModifier = 0 end
+		end
+	end
+end)
+
+-- Custom Menu UI
+local gui = Instance.new("ScreenGui", playerGui)
+gui.Name = "CustomGunSkinLoaderGui"
+gui.ResetOnSpawn = false
+gui.DisplayOrder = 999
+
+local main = Instance.new("Frame", gui)
+main.Size = UDim2.new(0, 440, 0, 350)
+main.Position = UDim2.new(0.5, -220, 0.5, -175)
+main.BackgroundColor3 = Color3.fromRGB(24, 25, 32)
+main.BorderSizePixel = 0
+main.Active = true
+Instance.new("UICorner", main).CornerRadius = UDim.new(0, 10)
+
+local modal = Instance.new("TextButton", main)
+modal.Size = UDim2.new(1, 0, 1, 0)
+modal.BackgroundTransparency = 1
+modal.Text = ""
+modal.Modal = true
+modal.ZIndex = 0
+
+local top = Instance.new("Frame", main)
+top.Size = UDim2.new(1, 0, 0, 36)
+top.BackgroundColor3 = Color3.fromRGB(36, 38, 46)
+top.BorderSizePixel = 0
+Instance.new("UICorner", top).CornerRadius = UDim.new(0, 10)
+
+local logoId = "rbxassetid://0"
+local hasLogo = (logoId ~= "" and logoId ~= "rbxassetid://0")
+if hasLogo then
+	local img = Instance.new("ImageLabel", top)
+	img.Size = UDim2.new(0, 22, 0, 22)
+	img.Position = UDim2.new(0, 8, 0.5, -11)
+	img.BackgroundTransparency = 1
+	img.Image = logoId
+end
+
+local title = Instance.new("TextLabel", top)
+title.Size = UDim2.new(1, -100, 1, 0)
+title.Position = UDim2.new(0, hasLogo and 36 or 12, 0, 0)
+title.BackgroundTransparency = 1
+title.Text = "My Gun Skin Loader"
+title.TextColor3 = Color3.new(1, 1, 1)
+title.TextSize = 13
+title.Font = Enum.Font.GothamBold
+title.TextXAlignment = Enum.TextXAlignment.Left
+
+local hideBtn = Instance.new("TextButton", top)
+hideBtn.Size = UDim2.new(0, 22, 0, 22)
+hideBtn.Position = UDim2.new(1, -50, 0.5, -11)
+hideBtn.BackgroundColor3 = Color3.fromRGB(68, 68, 80)
+hideBtn.Text = "-"
+hideBtn.TextColor3 = Color3.new(1, 1, 1)
+hideBtn.TextSize = 14
+hideBtn.Font = Enum.Font.GothamBold
+hideBtn.BorderSizePixel = 0
+Instance.new("UICorner", hideBtn).CornerRadius = UDim.new(0, 6)
+
+local closeBtn = Instance.new("TextButton", top)
+closeBtn.Size = UDim2.new(0, 22, 0, 22)
+closeBtn.Position = UDim2.new(1, -25, 0.5, -11)
+closeBtn.BackgroundColor3 = Color3.fromRGB(205, 60, 60)
+closeBtn.Text = "X"
+closeBtn.TextColor3 = Color3.new(1, 1, 1)
+closeBtn.TextSize = 11
+closeBtn.Font = Enum.Font.GothamBold
+closeBtn.BorderSizePixel = 0
+Instance.new("UICorner", closeBtn).CornerRadius = UDim.new(0, 6)
+
+local showPill = Instance.new("TextButton", gui)
+showPill.Size = UDim2.new(0, 145, 0, 28)
+showPill.Position = UDim2.new(0, 16, 0.5, -14)
+showPill.BackgroundColor3 = Color3.fromRGB(36, 38, 46)
+showPill.Text = "Open Skin Menu"
+showPill.TextColor3 = Color3.new(1, 1, 1)
+showPill.TextSize = 12
+showPill.Font = Enum.Font.GothamBold
+showPill.BorderSizePixel = 0
+showPill.Visible = false
+Instance.new("UICorner", showPill).CornerRadius = UDim.new(0, 8)
+
+local resetBtn = Instance.new("TextButton", main)
+resetBtn.Size = UDim2.new(1, -20, 0, 28)
+resetBtn.Position = UDim2.new(0, 10, 0, 42)
+resetBtn.BackgroundColor3 = Color3.fromRGB(75, 52, 58)
+resetBtn.Text = "Reset Default Gun"
+resetBtn.TextColor3 = Color3.new(1, 1, 1)
+resetBtn.TextSize = 11
+resetBtn.Font = Enum.Font.GothamBold
+resetBtn.BorderSizePixel = 0
+Instance.new("UICorner", resetBtn).CornerRadius = UDim.new(0, 6)
+resetBtn.MouseButton1Click:Connect(function()
+	activeSkin = nil
+	clearAllSkins()
+end)
+
+local scroll = Instance.new("ScrollingFrame", main)
+scroll.Size = UDim2.new(1, -20, 1, -82)
+scroll.Position = UDim2.new(0, 10, 0, 76)
+scroll.BackgroundTransparency = 1
+scroll.ScrollBarThickness = 4
+scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+scroll.CanvasSize = UDim2.new()
+
+local grid = Instance.new("UIGridLayout", scroll)
+grid.CellSize = UDim2.new(0.5, -6, 0, 34)
+grid.CellPadding = UDim2.new(0, 6, 0, 6)
+
+for _, entry in ipairs(skins) do
+	local b = Instance.new("TextButton", scroll)
+	b.BackgroundColor3 = Color3.fromRGB(45, 135, 230)
+	b.Text = entry.customName or entry.sourceName or "Skin"
+	b.TextColor3 = Color3.new(1, 1, 1)
+	b.TextSize = 12
+	b.Font = Enum.Font.GothamBold
+	b.BorderSizePixel = 0
+	Instance.new("UICorner", b).CornerRadius = UDim.new(0, 6)
+
+	b.MouseButton1Click:Connect(function()
+		posOffset = entry.pos and Vector3.new(entry.pos[1] or 0, entry.pos[2] or 0, entry.pos[3] or 0) or Vector3.zero
+		rotOffsetDeg = entry.rot and Vector3.new(entry.rot[1] or 0, entry.rot[2] or 0, entry.rot[3] or 0) or Vector3.zero
+		local inst = fromPath(entry.sourcePath) or findGunByNameFallback(entry.sourceName or entry.customName)
+		activeSkin = {
+			customName = entry.customName or "Skin",
+			sourceName = entry.sourceName,
+			sourcePath = entry.sourcePath,
+			instance = inst
+		}
+		refreshVisuals(true)
+	end)
+end
+
+local function setVis(v)
+	main.Visible = v
+	modal.Modal = v
+	showPill.Visible = not v
+end
+
+hideBtn.MouseButton1Click:Connect(function() setVis(false) end)
+showPill.MouseButton1Click:Connect(function() setVis(true) end)
+closeBtn.MouseButton1Click:Connect(function() activeSkin = nil; clearAllSkins(); gui:Destroy() end)
+UserInputService.InputBegan:Connect(function(i, gp)
+	if not gp and (i.KeyCode == Enum.KeyCode.RightShift or i.KeyCode == Enum.KeyCode.LeftShift) then
+		setVis(not main.Visible)
+	end
+end)
+
+local dragging, dInput, dStart, sPos
+top.InputBegan:Connect(function(i)
+	if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
+		dragging, dStart, sPos = true, i.Position, main.Position
+		i.Changed:Connect(function() if i.UserInputState == Enum.UserInputState.End then dragging = false end end)
+	end
+end)
+top.InputChanged:Connect(function(i)
+	if i.UserInputType == Enum.UserInputType.MouseMovement or i.UserInputType == Enum.UserInputType.Touch then dInput = i end
+end)
+UserInputService.InputChanged:Connect(function(i)
+	if i == dInput and dragging then
+		local d = i.Position - dStart
+		main.Position = UDim2.new(sPos.X.Scale, sPos.X.Offset + d.X, sPos.Y.Scale, sPos.Y.Offset + d.Y)
+	end
+end)
+]==])
+addBtn(t1,"new skins",[==[
+-- Generated Custom Local Gun Skin Loader (My Gun Skin Loader)
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local HttpService = game:GetService("HttpService")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+if playerGui:FindFirstChild("CustomGunSkinLoaderGui") then
+	playerGui.CustomGunSkinLoaderGui:Destroy()
+end
+
+local PRESET_JSON = [=[[{"customName":"CandyCane","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.CandyCane","rot":[0,0,0],"sourceName":"CandyCane","pos":[0,0,0]},{"customName":"CandyCane","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.CandyCane","rot":[0,0,0],"sourceName":"CandyCane","pos":[0,0,0]},{"customName":"DopplerFestiveCandyCane","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.DopplerFestiveCandyCane","rot":[0,0,0],"sourceName":"DopplerFestiveCandyCane","pos":[0,0,0]},{"customName":"DopplerFestiveBayonet","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.DopplerFestiveBayonet","rot":[0,0,0],"sourceName":"DopplerFestiveBayonet","pos":[0,0,0]},{"customName":"DopplerFestiveBayonet","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.DopplerFestiveBayonet","rot":[0,0,0],"sourceName":"DopplerFestiveBayonet","pos":[0,0,0]},{"customName":"DopplerFestiveKatana","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.DopplerFestiveKatana","rot":[0,0,0],"sourceName":"DopplerFestiveKatana","pos":[0,0,0]},{"customName":"DopplerFestiveKukri","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.DopplerFestiveKukri","rot":[0,0,0],"sourceName":"DopplerFestiveKukri","pos":[0,0,0]},{"customName":"DopplerFestiveSkeleton","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.DopplerFestiveSkeleton","rot":[0,0,0],"sourceName":"DopplerFestiveSkeleton","pos":[0,0,0]},{"customName":"EquippedKnife","sourcePath":"Workspace.Arenas.Match_1798397293_4523.HughJassPoo.EquippedKnife","rot":[0,0,0],"sourceName":"EquippedKnife","pos":[0,0,0]},{"customName":"FrostbiteDaggers","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.FrostbiteDaggers","rot":[0,0,0],"sourceName":"FrostbiteDaggers","pos":[0,0,0]},{"customName":"NutcrackerButterfly","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.NutcrackerButterfly","rot":[0,0,0],"sourceName":"NutcrackerButterfly","pos":[0,0,0]},{"customName":"ReactorSkeleton","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.ReactorSkeleton","rot":[0,0,0],"sourceName":"ReactorSkeleton","pos":[0,0,0]},{"customName":"RuneSkeleton","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.RuneSkeleton","rot":[0,0,0],"sourceName":"RuneSkeleton","pos":[0,0,0]},{"customName":"Season1EternalBayonet","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.Season1EternalBayonet","rot":[0,0,0],"sourceName":"Season1EternalBayonet","pos":[0,0,0]},{"customName":"Season1MasterBayonet","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.Season1MasterBayonet","rot":[0,0,0],"sourceName":"Season1MasterBayonet","pos":[0,0,0]},{"customName":"Season2PlatinumSkeleton","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.Season2PlatinumSkeleton","rot":[0,0,0],"sourceName":"Season2PlatinumSkeleton","pos":[0,0,0]},{"customName":"Season2MasterSkeleton","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.Season2MasterSkeleton","rot":[0,0,0],"sourceName":"Season2MasterSkeleton","pos":[0,0,0]},{"customName":"Season2GrandmasterSkeleton","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.Season2GrandmasterSkeleton","rot":[0,0,0],"sourceName":"Season2GrandmasterSkeleton","pos":[0,0,0]},{"customName":"Season2EternalSkeleton","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.Season2EternalSkeleton","rot":[0,0,0],"sourceName":"Season2EternalSkeleton","pos":[0,0,0]},{"customName":"Season3GrandmasterKarambit","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.Season3GrandmasterKarambit","rot":[0,0,0],"sourceName":"Season3GrandmasterKarambit","pos":[0,0,0]},{"customName":"Season3MasterKarambit","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.Season3MasterKarambit","rot":[0,0,0],"sourceName":"Season3MasterKarambit","pos":[0,0,0]},{"customName":"Season4DiamondButterfly","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.Season4DiamondButterfly","rot":[0,0,0],"sourceName":"Season4DiamondButterfly","pos":[0,0,0]},{"customName":"Season4EternalButterfly","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.Season4EternalButterfly","rot":[0,0,0],"sourceName":"Season4EternalButterfly","pos":[0,0,0]},{"customName":"Season4GrandmasterButterfly","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.Season4GrandmasterButterfly","rot":[0,0,0],"sourceName":"Season4GrandmasterButterfly","pos":[0,0,0]},{"customName":"Season4PlatinumButterfly","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.Season4PlatinumButterfly","rot":[0,0,0],"sourceName":"Season4PlatinumButterfly","pos":[0,0,0]},{"customName":"SingularityKukri","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.SingularityKukri","rot":[0,0,0],"sourceName":"SingularityKukri","pos":[0,0,0]},{"customName":"SkeletonSplit","sourcePath":"ReplicatedStorage.Assets.KnifeTypes.SkeletonSplit","rot":[0,0,0],"sourceName":"SkeletonSplit","pos":[0,0,0]},{"customName":"VengeanceKarambit","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.VengeanceKarambit","rot":[0,0,0],"sourceName":"VengeanceKarambit","pos":[0,0,0]},{"customName":"VoltlineStiletto","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.VoltlineStiletto","rot":[0,0,0],"sourceName":"VoltlineStiletto","pos":[0,0,0]},{"customName":"WyrmglassKukri","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.WyrmglassKukri","rot":[0,0,0],"sourceName":"WyrmglassKukri","pos":[0,0,0]},{"customName":"WyrmglassSkeleton","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.WyrmglassSkeleton","rot":[0,0,0],"sourceName":"WyrmglassSkeleton","pos":[0,0,0]},{"customName":"WyrmglassStiletto","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.WyrmglassStiletto","rot":[0,0,0],"sourceName":"WyrmglassStiletto","pos":[0,0,0]},{"customName":"WyrmglassKatana","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.WyrmglassKatana","rot":[0,0,0],"sourceName":"WyrmglassKatana","pos":[0,0,0]},{"customName":"WyrmglassDualDaggers","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.WyrmglassDualDaggers","rot":[0,0,0],"sourceName":"WyrmglassDualDaggers","pos":[0,0,0]},{"customName":"WyrmglassBayonet","sourcePath":"ReplicatedStorage.Assets.KnifeVisuals.WyrmglassBayonet","rot":[0,0,0],"sourceName":"WyrmglassBayonet","pos":[0,0,0]}]]=]
 local skins = HttpService:JSONDecode(PRESET_JSON)
 
 local activeSkin = nil
