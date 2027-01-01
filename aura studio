@@ -4,8 +4,8 @@ if pg:FindFirstChild("NovaGenHub") then pg.NovaGenHub:Destroy() end
 local sg=Instance.new("ScreenGui",pg) sg.Name="NovaGenHub" sg.ResetOnSpawn=false sg.IgnoreGuiInset=true sg.DisplayOrder=999
 local conns={}
 local lf=Instance.new("Frame",sg) lf.Size=UDim2.new(1,0,1,0) lf.Position=UDim2.new(0,0,0,0) lf.BackgroundColor3=Color3.fromRGB(11,13,19) lf.ZIndex=90 Instance.new("UICorner",lf).CornerRadius=UDim.new(0,16) local ls=Instance.new("UIStroke",lf) ls.Color=Color3.fromRGB(139,92,246) ls.Thickness=1.5
-local ll=Instance.new("TextLabel",lf) ll.Size=UDim2.new(1,0,1,0) ll.BackgroundTransparency=1 ll.Text="LOADING Aura Studio" ll.TextColor3=Color3.fromRGB(139,92,246) ll.Font=Enum.Font.GothamBold ll.TextSize=20 ll.ZIndex=91
-local root=Instance.new("Frame",sg) root.Size=UDim2.new(0,820,0,432) root.Position=UDim2.new(0.5,-410,0.5,-216) root.BackgroundTransparency=1 root.Active=true root.Draggable=true root.Visible=false
+local ll=Instance.new("TextLabel",lf) ll.Size=UDim2.new(1,0,1,0) ll.BackgroundTransparency=1 ll.Text="LOADING arua studio" ll.TextColor3=Color3.fromRGB(139,92,246) ll.Font=Enum.Font.GothamBold ll.TextSize=20 ll.ZIndex=91
+local root=Instance.new("Frame",sg) root.Size=UDim2.new(0,791,0,432) root.Position=UDim2.new(0.5,-395,0.5,-216) root.BackgroundTransparency=1 root.Active=true root.Draggable=true root.Visible=false
 
 local stage=Instance.new("Frame",root) stage.Size=UDim2.new(1,0,1,-52) stage.BackgroundColor3=Color3.fromRGB(12,14,20) stage.BackgroundTransparency=0.14 stage.ClipsDescendants=true stage.ZIndex=2
 Instance.new("UICorner",stage).CornerRadius=UDim.new(0,16)
@@ -15,7 +15,7 @@ local bg=Instance.new("ImageLabel",stage) bg.Size=UDim2.new(1,0,1,0) bg.Backgrou
 local tint=Instance.new("Frame",stage) tint.Size=UDim2.new(1,0,1,0) tint.BackgroundColor3=Color3.fromRGB(12,14,20) tint.BackgroundTransparency=1 tint.BorderSizePixel=0 tint.ZIndex=1
 local top=Instance.new("Frame",stage) top.Size=UDim2.new(1,0,0,40) top.BackgroundTransparency=1 top.ZIndex=4
 local dot=Instance.new("Frame",top) dot.Size=UDim2.new(0,10,0,10) dot.Position=UDim2.new(0,16,0.5,-5) dot.BackgroundColor3=Color3.fromRGB(139,92,246) dot.ZIndex=5 Instance.new("UICorner",dot).CornerRadius=UDim.new(1,0)
-local ttl=Instance.new("TextLabel",top) ttl.Size=UDim2.new(1,-100,1,0) ttl.Position=UDim2.new(0,34,0,0) ttl.BackgroundTransparency=1 ttl.Text="Aura Studio" ttl.TextColor3=Color3.fromRGB(245,248,255) ttl.Font=Enum.Font.GothamBold ttl.TextSize=14 ttl.TextXAlignment=0 ttl.ZIndex=5
+local ttl=Instance.new("TextLabel",top) ttl.Size=UDim2.new(1,-100,1,0) ttl.Position=UDim2.new(0,34,0,0) ttl.BackgroundTransparency=1 ttl.Text="arua studio" ttl.TextColor3=Color3.fromRGB(245,248,255) ttl.Font=Enum.Font.GothamBold ttl.TextSize=14 ttl.TextXAlignment=0 ttl.ZIndex=5
 local hb=Instance.new("TextButton",top) hb.Size=UDim2.new(0,44,0,24) hb.Position=UDim2.new(1,-78,0.5,-12) hb.BackgroundColor3=Color3.fromRGB(26,30,42) hb.Text="Hide" hb.TextColor3=Color3.fromRGB(210,220,240) hb.Font=Enum.Font.GothamSemibold hb.TextSize=11 hb.ZIndex=5 Instance.new("UICorner",hb).CornerRadius=UDim.new(1,0) hb.MouseButton1Click:Connect(function() root.Visible=false end)
 local xb=Instance.new("TextButton",top) xb.Size=UDim2.new(0,24,0,24) xb.Position=UDim2.new(1,-30,0.5,-12) xb.BackgroundColor3=Color3.fromRGB(26,30,42) xb.Text="X" xb.TextColor3=Color3.fromRGB(244,63,94) xb.Font=Enum.Font.GothamBold xb.TextSize=11 xb.ZIndex=5 Instance.new("UICorner",xb).CornerRadius=UDim.new(1,0)
 
@@ -29,14 +29,14 @@ local dkList=Instance.new("UIListLayout",dkScroll) dkList.FillDirection=Enum.Fil
 
 local tabs,curPage={},nil
 local C1,C2=Color3.fromRGB(139,92,246),Color3.fromRGB(59,130,246)
-local TAB_STYLE,BTN_STYLE=1,1
+local TAB_STYLE,BTN_STYLE=1,2
 
 local function addTab(name)
     local b=Instance.new("TextButton",dkScroll) b.Size=UDim2.new(0,96,0,26) b.BackgroundColor3=TAB_STYLE==3 and Color3.fromRGB(18,22,32) or Color3.fromRGB(26,31,44) b.Text=name b.TextColor3=Color3.fromRGB(225,232,248) b.Font=Enum.Font.GothamSemibold b.TextSize=12 b.ZIndex=6 Instance.new("UICorner",b).CornerRadius=UDim.new(1,0)
     local ul=Instance.new("Frame",b) ul.Size=UDim2.new(0.7,0,0,2) ul.Position=UDim2.new(0.15,0,1,-2) ul.BackgroundColor3=C1 ul.BorderSizePixel=0 ul.Visible=false ul.ZIndex=7
     local pgFrame=Instance.new("ScrollingFrame",gridArea) pgFrame.Size=UDim2.new(1,0,1,0) pgFrame.CanvasSize=UDim2.new() pgFrame.AutomaticCanvasSize=Enum.AutomaticSize.Y pgFrame.ScrollingDirection=Enum.ScrollingDirection.Y pgFrame.ScrollBarThickness=4 pgFrame.ScrollBarImageColor3=C1 pgFrame.BackgroundTransparency=1 pgFrame.Visible=false pgFrame.ZIndex=5
     local pd=Instance.new("UIPadding",pgFrame) pd.PaddingRight=UDim.new(0,6) pd.PaddingBottom=UDim.new(0,6)
-    local g=Instance.new("UIGridLayout",pgFrame) g.CellSize=UDim2.new(0.485,0,0,66) g.CellPadding=UDim2.new(0.03,0,0,10)
+    local g=Instance.new("UIGridLayout",pgFrame) g.CellSize=UDim2.new(0.98,0,0,46) g.CellPadding=UDim2.new(0.03,0,0,10)
     local function sel()
         if curPage then curPage.Visible=false end pgFrame.Visible=true curPage=pgFrame
         for _,t in pairs(tabs) do t.B.BackgroundColor3=TAB_STYLE==3 and Color3.fromRGB(18,22,32) or Color3.fromRGB(26,31,44) t.U.Visible=false end
@@ -107,7 +107,7 @@ local function addKey(p,lbl,keyN,code)
     table.insert(conns,UIS.InputBegan:Connect(function(i,g) if lis and i.UserInputType==Enum.UserInputType.Keyboard then bk=i.KeyCode bgd.Text=bk.Name b.Text="Bind: "..bk.Name lis=false elseif not g and not lis and i.KeyCode==bk then if fn then pcall(fn) end end end))
 end
 local t1=addTab("Main")
-addBtn(t1,"start aura studio",[[
+addTog(t1,"startarura studio",false,[[
 -- ZOREX AURA STUDIO
 -- LocalScript: StarterPlayer > StarterPlayerScripts
 
@@ -135,9 +135,8 @@ local auraAssets = {}
 local selectedAura
 local equippedAura
 local equippedObjects = {}
-local hoverEnabled = false
+local refreshEquippedList
 local menuOpen = true
-local selectedPlayer = player
 
 local function make(class, props, parent)
     local obj = Instance.new(class)
@@ -352,10 +351,18 @@ local function createPage(name, order)
         PaddingRight = UDim.new(0, 10)
     }, page)
 
-    make("UIListLayout", {
+    local pageLayout = make("UIListLayout", {
         Padding = UDim.new(0, 7),
         SortOrder = Enum.SortOrder.LayoutOrder
     }, page)
+
+    local function updateCanvas()
+        page.CanvasSize = UDim2.new(0, 0, 0, pageLayout.AbsoluteContentSize.Y + 24)
+    end
+    pageLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(updateCanvas)
+    page.ChildAdded:Connect(function() task.defer(updateCanvas) end)
+    page.ChildRemoved:Connect(function() task.defer(updateCanvas) end)
+    task.defer(updateCanvas)
 
     pages[name] = page
     tabs[name] = tab
@@ -399,95 +406,134 @@ local function grid(page, cellHeight)
 end
 
 local scannerPage = createPage("Aura Scanner", 1)
-local playerPage = createPage("Take Player Aura", 2)
-local hoverPage = createPage("Hover to Get Aura", 3)
-local savePage = createPage("Save Aura", 4)
+local equippedPage = createPage("Equipped Aura", 2)
+local savePage = createPage("Save Aura", 3)
 
 local function characterOf(plr)
     return plr.Character
 end
 
 local function clearEquipped()
-    for _, obj in ipairs(equippedObjects) do
-        if obj and obj.Parent then obj:Destroy() end
+    for _, entry in ipairs(equippedObjects) do
+        for _, obj in ipairs(entry.instances or {}) do
+            if obj and obj.Parent then obj:Destroy() end
+        end
     end
     table.clear(equippedObjects)
     equippedAura = nil
+    if refreshEquippedList then refreshEquippedList() end
+end
+
+local function isSupportedEffect(obj)
+    return obj:IsA("Attachment")
+        or obj:IsA("ParticleEmitter") or obj:IsA("Trail") or obj:IsA("Beam")
+        or obj:IsA("Fire") or obj:IsA("Smoke") or obj:IsA("Sparkles")
+        or obj:IsA("Highlight") or obj:IsA("PointLight")
+        or obj:IsA("SpotLight") or obj:IsA("SurfaceLight")
 end
 
 local function equipAsset(asset)
     if not asset or not asset.Parent then
-        return false, "Aura asset is no longer available."
+        return false, "Aura effect is no longer available."
     end
 
     local char = player.Character
     if not char then return false, "Your character is not ready." end
-
     local root = char:FindFirstChild("HumanoidRootPart")
     if not root then return false, "Character root not found." end
 
-    clearEquipped()
-
-    local ok, clone = pcall(function()
-        return asset:Clone()
-    end)
-    if not ok or not clone then
-        return false, "Could not clone this aura."
+    local isCombined = asset:IsA("Folder") and asset.Name:match("^ZOREX_COMBINED_AURA") ~= nil
+    if not isSupportedEffect(asset) and not isCombined then
+        return false, "Only visual effects and saved combined auras are supported."
     end
 
-    clone.Name = "ZorexEquippedAura"
-
-    local function prepare(obj)
-        if obj:IsA("Script") or obj:IsA("LocalScript") then
-            obj:Destroy()
-        elseif obj:IsA("BasePart") then
-            obj.Anchored = false
-            obj.CanCollide = false
-            obj.CanTouch = false
-            obj.CanQuery = false
-            obj.Massless = true
+    local group = {name = asset.Name, source = asset, instances = {}}
+    if isCombined then
+        -- Clone all saved effect units first, then remap Trail/Beam attachment
+        -- references to the newly cloned attachments. Otherwise those effects
+        -- can still point at the source player's attachments and render nowhere.
+        local attachmentMap = {}
+        local effectMap = {}
+        for _, item in ipairs(asset:GetChildren()) do
+            if isSupportedEffect(item) then
+                local ok, clone = pcall(function() return item:Clone() end)
+                if ok and clone then
+                    clone.Name = item.Name
+                    local sourceNodes = {item}
+                    local cloneNodes = {clone}
+                    for _, d in ipairs(item:GetDescendants()) do table.insert(sourceNodes, d) end
+                    for _, d in ipairs(clone:GetDescendants()) do table.insert(cloneNodes, d) end
+                    for i, sourceNode in ipairs(sourceNodes) do
+                        local cloneNode = cloneNodes[i]
+                        if cloneNode then
+                            effectMap[sourceNode] = cloneNode
+                            if sourceNode:IsA("Attachment") and cloneNode:IsA("Attachment") then
+                                attachmentMap[sourceNode] = cloneNode
+                            end
+                        end
+                    end
+                    for _, d in ipairs(clone:GetDescendants()) do
+                        if d:IsA("Script") or d:IsA("LocalScript") or d:IsA("ModuleScript") then d:Destroy() end
+                    end
+                    clone.Parent = root
+                    table.insert(group.instances, clone)
+                end
+            end
         end
-    end
-
-    if clone:IsA("BasePart") then
-        prepare(clone)
-        clone.CFrame = root.CFrame
-        clone.Parent = char
-
-        local weld = Instance.new("WeldConstraint")
-        weld.Part0 = root
-        weld.Part1 = clone
-        weld.Parent = clone
-    elseif clone:IsA("Model") then
-        for _, obj in ipairs(clone:GetDescendants()) do
-            prepare(obj)
-        end
-        clone.Parent = char
-
-        local part = clone.PrimaryPart or clone:FindFirstChildWhichIsA("BasePart", true)
-        if part then
-            clone:PivotTo(root.CFrame)
-            for _, obj in ipairs(clone:GetDescendants()) do
-                if obj:IsA("BasePart") then
-                    local weld = Instance.new("WeldConstraint")
-                    weld.Part0 = root
-                    weld.Part1 = obj
-                    weld.Parent = obj
+        for sourceNode, cloneNode in pairs(effectMap) do
+            if cloneNode and cloneNode.Parent then
+                if cloneNode:IsA("Trail") or cloneNode:IsA("Beam") then
+                    local sourceA0, sourceA1 = sourceNode.Attachment0, sourceNode.Attachment1
+                    if sourceA0 and attachmentMap[sourceA0] then cloneNode.Attachment0 = attachmentMap[sourceA0] end
+                    if sourceA1 and attachmentMap[sourceA1] then cloneNode.Attachment1 = attachmentMap[sourceA1] end
                 end
             end
         end
     else
-        for _, obj in ipairs(clone:GetDescendants()) do
-            prepare(obj)
+        local ok, clone = pcall(function() return asset:Clone() end)
+        if not ok or not clone then return false, "Could not clone this effect." end
+        clone.Name = asset.Name
+        for _, d in ipairs(clone:GetDescendants()) do
+            if d:IsA("Script") or d:IsA("LocalScript") or d:IsA("ModuleScript") then d:Destroy() end
         end
+
+        -- Trails and Beams need valid Attachment0/Attachment1 references on the
+        -- character. A plain Clone() keeps references to the original source
+        -- attachments, so the effect can appear to equip but render nowhere.
+        if clone:IsA("Trail") or clone:IsA("Beam") then
+            local sourceA0, sourceA1 = asset.Attachment0, asset.Attachment1
+            local function cloneAnchor(sourceAttachment, suffix)
+                if not sourceAttachment then return nil end
+                local anchor = Instance.new("Attachment")
+                anchor.Name = "ZorexAuraAnchor_" .. suffix
+                anchor.CFrame = root.CFrame:ToObjectSpace(sourceAttachment.WorldCFrame)
+                anchor.Parent = root
+                table.insert(group.instances, anchor)
+                return anchor
+            end
+            local newA0 = cloneAnchor(sourceA0, "0")
+            local newA1 = cloneAnchor(sourceA1, "1")
+            if newA0 then clone.Attachment0 = newA0 end
+            if newA1 then clone.Attachment1 = newA1 end
+            if not newA0 or not newA1 then
+                clone:Destroy()
+                for _, obj in ipairs(group.instances) do
+                    if obj and obj.Parent then obj:Destroy() end
+                end
+                return false, "This Trail/Beam has no usable source attachments."
+            end
+        end
+
         clone.Parent = root
+        table.insert(group.instances, clone)
     end
 
-    table.insert(equippedObjects, clone)
+    if #group.instances == 0 then return false, "This saved aura contains no usable visual effects." end
+    table.insert(equippedObjects, group)
     selectedAura = asset
     equippedAura = asset
-
-    return true, "Equipped aura: " .. asset.Name
+    if refreshEquippedList then refreshEquippedList() end
+    return true, "Equipped " .. asset.Name .. ". Active aura groups: " .. #equippedObjects
 end
 
 local function saveAura(asset)
@@ -516,14 +562,16 @@ local function clearGrid(holder)
     end
 end
 
+local refreshAuras
+
 local function makeAuraCard(holder, asset, order, statusLabel)
     local card = button(holder, "", 90, PANEL)
     card.LayoutOrder = order
     card.Text = ""
 
-    local name = label(card, asset.Name, 48, WHITE, 12)
+    local name = label(card, asset.Name, 42, WHITE, 12)
     name.Position = UDim2.fromOffset(7, 4)
-    name.Size = UDim2.new(1, -14, 0, 48)
+    name.Size = UDim2.new(1, -14, 0, 42)
     name.TextTruncate = Enum.TextTruncate.AtEnd
 
     local hint = label(card, "CLICK TO EQUIP", 20, PURPLE, 10)
@@ -532,14 +580,12 @@ local function makeAuraCard(holder, asset, order, statusLabel)
     hint.TextXAlignment = Enum.TextXAlignment.Center
     hint.Font = Enum.Font.GothamBold
 
-    card.MouseEnter:Connect(function()
-        if hoverEnabled then
-            local _, msg = equipAsset(asset)
-            if statusLabel then statusLabel.Text = msg end
-        end
-    end)
-
     card.MouseButton1Click:Connect(function()
+        if not asset or not asset.Parent then
+            if statusLabel then statusLabel.Text = "This asset is no longer available. Scanning again..." end
+            refreshAuras()
+            return
+        end
         selectedAura = asset
         local _, msg = equipAsset(asset)
         if statusLabel then statusLabel.Text = msg end
@@ -558,115 +604,126 @@ end
 section(scannerPage, "AURA LIBRARY")
 
 local scanButton = button(scannerPage, "SCAN AVAILABLE AURAS", 40, PURPLE)
-local scannerStatus = status(scannerPage, "Scans accessible assets in ReplicatedStorage/Auras.")
+local scannerStatus = status(scannerPage, "Scans visual effects only (no models or parts) and refreshes automatically. Use the Equipped Aura tab to view and remove active effects.")
 local scannerGrid = grid(scannerPage, 90)
 
-local hoverStatus = status(hoverPage, "Hover over an aura card to equip it when enabled.")
-local hoverGrid = grid(hoverPage, 90)
+section(equippedPage, "YOUR EQUIPPED AURAS")
+local equippedStatus = status(equippedPage, "No effects equipped yet.")
+local equippedList = make("Frame", {
+    Name = "EquippedAuraList", BackgroundTransparency = 1,
+    Size = UDim2.new(1, 0, 0, 30), AutomaticSize = Enum.AutomaticSize.Y
+}, equippedPage)
+make("UIListLayout", {Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder}, equippedList)
 
-local function scanAuras()
-    table.clear(auraAssets)
-
-    local folder = RS:FindFirstChild("Auras")
-    if not folder then
-        return 0, "Create ReplicatedStorage > Auras first."
-    end
-
-    for _, obj in ipairs(folder:GetDescendants()) do
-        if obj:IsA("Model")
-            or obj:IsA("Folder")
-            or obj:IsA("BasePart")
-            or obj:IsA("Attachment") then
-            table.insert(auraAssets, obj)
+-- Confirmation dialog for removing a single equipped aura group.
+local pendingAuraRemoval = nil
+local removeConfirmOverlay = make("Frame", {
+    Name = "RemoveAuraConfirmation", Visible = false,
+    Size = UDim2.fromScale(1, 1), Position = UDim2.fromScale(0, 0),
+    BackgroundColor3 = Color3.fromRGB(0, 0, 0), BackgroundTransparency = 0.35,
+    BorderSizePixel = 0, ZIndex = 50
+}, main)
+local removeConfirmCard = make("Frame", {
+    AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+    Size = UDim2.fromOffset(330, 160), BackgroundColor3 = PANEL,
+    BorderSizePixel = 0, ZIndex = 51
+}, removeConfirmOverlay)
+corner(removeConfirmCard, 12)
+make("UIStroke", {Color = PURPLE, Thickness = 1.5}, removeConfirmCard)
+local removeConfirmTitle = make("TextLabel", {
+    Position = UDim2.fromOffset(16, 12), Size = UDim2.new(1, -32, 0, 28),
+    BackgroundTransparency = 1, Text = "REMOVE EQUIPPED AURA?", TextColor3 = WHITE,
+    Font = Enum.Font.GothamBold, TextSize = 14, TextXAlignment = Enum.TextXAlignment.Left,
+    ZIndex = 52
+}, removeConfirmCard)
+local removeConfirmMessage = make("TextLabel", {
+    Position = UDim2.fromOffset(16, 42), Size = UDim2.new(1, -32, 0, 42),
+    BackgroundTransparency = 1, Text = "This will remove only this aura. Other equipped auras will stay on.",
+    TextColor3 = MUTED, Font = Enum.Font.Gotham, TextSize = 12, TextWrapped = true,
+    TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 52
+}, removeConfirmCard)
+local cancelRemoveButton = make("TextButton", {
+    Position = UDim2.new(0, 16, 1, -44), Size = UDim2.new(0.5, -22, 0, 32),
+    BackgroundColor3 = Color3.fromRGB(55, 60, 76), BorderSizePixel = 0,
+    Text = "CANCEL", TextColor3 = WHITE, Font = Enum.Font.GothamBold,
+    TextSize = 12, ZIndex = 52
+}, removeConfirmCard)
+corner(cancelRemoveButton, 7)
+local confirmRemoveButton = make("TextButton", {
+    Position = UDim2.new(0.5, 6, 1, -44), Size = UDim2.new(0.5, -22, 0, 32),
+    BackgroundColor3 = RED, BorderSizePixel = 0,
+    Text = "REMOVE AURA", TextColor3 = WHITE, Font = Enum.Font.GothamBold,
+    TextSize = 12, ZIndex = 52
+}, removeConfirmCard)
+corner(confirmRemoveButton, 7)
+cancelRemoveButton.MouseButton1Click:Connect(function()
+    pendingAuraRemoval = nil
+    removeConfirmOverlay.Visible = false
+end)
+confirmRemoveButton.MouseButton1Click:Connect(function()
+    local target = pendingAuraRemoval
+    pendingAuraRemoval = nil
+    removeConfirmOverlay.Visible = false
+    if not target then return end
+    for index, current in ipairs(equippedObjects) do
+        if current == target then
+            for _, obj in ipairs(current.instances or {}) do
+                if obj and obj.Parent then obj:Destroy() end
+            end
+            table.remove(equippedObjects, index)
+            break
         end
     end
-
-    table.sort(auraAssets, function(a, b)
-        return a.Name:lower() < b.Name:lower()
-    end)
-
-    return #auraAssets, "Found " .. #auraAssets .. " aura assets."
-end
-
-local function refreshAuras()
-    local _, msg = scanAuras()
-    scannerStatus.Text = msg
-    hoverStatus.Text = msg
-    populateGrid(scannerGrid, scannerStatus)
-    populateGrid(hoverGrid, hoverStatus)
-end
-
-scanButton.MouseButton1Click:Connect(refreshAuras)
-
--- HOVER-TO-GET
-section(hoverPage, "HOVER-TO-GET")
-
-local hoverToggle = button(hoverPage, "ENABLE HOVER-TO-GET: OFF", 40, RED)
-hoverToggle.MouseButton1Click:Connect(function()
-    hoverEnabled = not hoverEnabled
-    hoverToggle.Text = hoverEnabled
-        and "HOVER-TO-GET: ON"
-        or "ENABLE HOVER-TO-GET: OFF"
-    hoverToggle.BackgroundColor3 = hoverEnabled and PURPLE or RED
-    hoverStatus.Text = hoverEnabled
-        and "ON: hover over an aura card to equip it."
-        or "OFF: hover-to-get is disabled."
+    equippedAura = (#equippedObjects > 0) and equippedObjects[#equippedObjects].source or nil
+    if refreshEquippedList then refreshEquippedList() end
 end)
 
--- TAKE PLAYER AURA: PLAYER LIST INCLUDES YOURSELF
-section(playerPage, "SELECT A PLAYER, INCLUDING YOURSELF")
-
-local playerSelect = button(playerPage, "SELECT PLAYER: YOURSELF", 40, PANEL)
-local playerList = make("Frame", {
-    BackgroundColor3 = PANEL,
-    Size = UDim2.new(1, 0, 0, 150),
-    Visible = false,
-    BorderSizePixel = 0,
-    ClipsDescendants = true
-}, playerPage)
-corner(playerList)
-
-make("UIListLayout", {
-    Padding = UDim.new(0, 3),
-    SortOrder = Enum.SortOrder.LayoutOrder
-}, playerList)
-
-local playerStatus = status(playerPage, "Select yourself or another player, then press TAKE PLAYER AURA.")
-local takeButton = button(playerPage, "TAKE PLAYER AURA", 40, PURPLE)
-
-local function refreshPlayerList()
-    for _, obj in ipairs(playerList:GetChildren()) do
-        if obj:IsA("TextButton") then obj:Destroy() end
+refreshEquippedList = function()
+    for _, child in ipairs(equippedList:GetChildren()) do
+        if not child:IsA("UIListLayout") then child:Destroy() end
     end
-
-    local allPlayers = Players:GetPlayers()
-    table.sort(allPlayers, function(a, b)
-        if a == player then return true end
-        if b == player then return false end
-        return a.Name:lower() < b.Name:lower()
-    end)
-
-    for index, target in ipairs(allPlayers) do
-        local display = target == player and (target.Name .. " (YOU)") or target.Name
-        local choice = button(playerList, display, 30, target == selectedPlayer and PURPLE or PANEL)
-        choice.LayoutOrder = index
-
-        choice.MouseButton1Click:Connect(function()
-            selectedPlayer = target
-            playerSelect.Text = "SELECT PLAYER: " .. display
-            playerList.Visible = false
-            playerStatus.Text = "Selected " .. target.Name .. ". Press TAKE PLAYER AURA."
+    equippedStatus.Text = (#equippedObjects == 0) and "No effects equipped yet." or ("" .. #equippedObjects .. " aura group(s) equipped. Press X to remove one.")
+    for index, entry in ipairs(equippedObjects) do
+        local row = make("Frame", {
+            Size = UDim2.new(1, 0, 0, 38), BackgroundColor3 = PANEL,
+            BorderSizePixel = 0, LayoutOrder = index
+        }, equippedList)
+        corner(row)
+        local name = make("TextLabel", {
+            Position = UDim2.fromOffset(8, 0), Size = UDim2.new(1, -54, 1, 0),
+            BackgroundTransparency = 1, Text = entry.name, TextColor3 = WHITE,
+            Font = Enum.Font.GothamSemibold, TextSize = 12,
+            TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd
+        }, row)
+        local remove = make("TextButton", {
+            AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -5, 0.5, 0),
+            Size = UDim2.fromOffset(30, 28), BackgroundColor3 = RED,
+            Text = "X", TextColor3 = WHITE, Font = Enum.Font.GothamBold,
+            TextSize = 12, BorderSizePixel = 0
+        }, row)
+        corner(remove)
+        remove.MouseButton1Click:Connect(function()
+            local current = equippedObjects[index]
+            if current then
+                pendingAuraRemoval = current
+                removeConfirmTitle.Text = "REMOVE " .. string.upper(current.name) .. "?"
+                removeConfirmMessage.Text = "This removes only â€œ" .. current.name .. "â€. Your other equipped auras will stay on. You can equip it again later."
+                removeConfirmOverlay.Visible = true
+            end
         end)
     end
 end
 
-playerSelect.MouseButton1Click:Connect(function()
-    refreshPlayerList()
-    playerList.Visible = not playerList.Visible
-end)
 
-local function isCopyableEffect(obj)
-    return obj:IsA("ParticleEmitter")
+local scanning = false
+local scanGeneration = 0
+local AUTO_SCAN_SECONDS = 8
+
+local function isAuraCandidate(obj)
+    -- Visual effects only: intentionally exclude Models, Folders, BaseParts,
+    -- and other geometry so they cannot be selected as auras.
+    return obj:IsA("Attachment")
+        or obj:IsA("ParticleEmitter")
         or obj:IsA("Trail")
         or obj:IsA("Beam")
         or obj:IsA("Fire")
@@ -678,54 +735,93 @@ local function isCopyableEffect(obj)
         or obj:IsA("SurfaceLight")
 end
 
-takeButton.MouseButton1Click:Connect(function()
-    local target = selectedPlayer or player
-    local char = target.Character
+local function scanAuras()
+    local found = {}
+    local seen = {}
 
-    if not char then
-        playerStatus.Text = "That player's character is not ready."
-        return
-    end
+    local roots = {
+        RS,
+        workspace,
+        game:GetService("Lighting"),
+        game:GetService("ReplicatedFirst"),
+        game:GetService("StarterGui"),
+        game:GetService("StarterPack"),
+        player:FindFirstChild("PlayerGui"),
+        player.Character
+    }
 
-    local copied = Instance.new("Folder")
-    copied.Name = "Copied_" .. target.Name .. "_Aura"
-    local count = 0
-
-    for _, obj in ipairs(char:GetDescendants()) do
-        if isCopyableEffect(obj) then
-            local ok, clone = pcall(function()
-                return obj:Clone()
-            end)
-
-            if ok and clone then
-                clone.Parent = copied
-                count += 1
+    for _, root in ipairs(roots) do
+        if root then
+            for _, obj in ipairs(root:GetDescendants()) do
+                if not seen[obj] and isAuraCandidate(obj) then
+                    seen[obj] = true
+                    table.insert(found, obj)
+                end
             end
         end
     end
 
-    if count == 0 then
-        copied:Destroy()
-        playerStatus.Text = "No accessible, copyable aura effects found on " .. target.Name .. "."
-        return
+    table.sort(found, function(a, b)
+        local an, bn = a.Name:lower(), b.Name:lower()
+        if an == bn then
+            return a:GetFullName() < b:GetFullName()
+        end
+        return an < bn
+    end)
+
+    table.clear(auraAssets)
+    for _, asset in ipairs(found) do
+        table.insert(auraAssets, asset)
     end
 
-    -- Attach the copied effects to your character for local preview/equipping.
-    local _, msg = saveAura(copied)
-    selectedAura = copied
+    local rootsScanned = 0
+    for _, root in ipairs(roots) do
+        if root then rootsScanned += 1 end
+    end
 
-    local ok, equipMsg = equipAsset(copied)
-    playerStatus.Text = "Copied " .. count .. " effects from "
-        .. target.Name .. ". " .. (ok and equipMsg or msg)
+    return #auraAssets, ("Found %d visual effects across %d accessible locations."):format(
+        #auraAssets, rootsScanned
+    )
+end
 
-    refreshSavedGrid()
-end)
+refreshAuras = function()
+    if scanning then return end
+    scanning = true
+    scanGeneration += 1
+    local myGeneration = scanGeneration
+    scannerStatus.Text = "Scanning accessible game assets..."
+    scanButton.Text = "SCANNING..."
+    scanButton.Active = false
+    scanButton.AutoButtonColor = false
 
-Players.PlayerAdded:Connect(refreshPlayerList)
-Players.PlayerRemoving:Connect(function(leaving)
-    if selectedPlayer == leaving then
-        selectedPlayer = player
-        playerSelect.Text = "SELECT PLAYER: YOURSELF"
+    task.spawn(function()
+        local ok, count, msg = pcall(scanAuras)
+        if myGeneration ~= scanGeneration then return end
+
+        if ok then
+            scannerStatus.Text = msg
+            populateGrid(scannerGrid, scannerStatus)
+        else
+            scannerStatus.Text = "Scan failed: " .. tostring(count)
+        end
+
+        scanButton.Text = "SCAN AVAILABLE AURAS"
+        scanButton.Active = true
+        scanButton.AutoButtonColor = true
+        scanning = false
+    end)
+end
+
+scanButton.MouseButton1Click:Connect(refreshAuras)
+
+-- Keep results current without requiring the Scan button to be pressed again.
+-- A short interval avoids hammering the game every frame.
+task.spawn(function()
+    while screen.Parent do
+        task.wait(AUTO_SCAN_SECONDS)
+        if screen.Parent and not scanning then
+            refreshAuras()
+        end
     end
 end)
 
@@ -965,13 +1061,50 @@ saveSelectedButton.MouseButton1Click:Connect(function()
 end)
 
 saveEquippedButton.MouseButton1Click:Connect(function()
-    if not equippedAura then
-        saveStatus.Text = "No aura is currently equipped."
+    if #equippedObjects == 0 then
+        saveStatus.Text = "Equip one or more effects first."
         return
     end
 
-    local _, msg = saveAura(equippedAura)
-    saveStatus.Text = msg
+    local combined = Instance.new("Folder")
+    combined.Name = "ZOREX_COMBINED_AURA_" .. tostring(#equippedObjects) .. "_EFFECTS"
+    local copiedCount = 0
+    for _, entry in ipairs(equippedObjects) do
+        for _, liveObject in ipairs(entry.instances or {}) do
+            if liveObject and liveObject.Parent then
+                local ok, clone = pcall(function() return liveObject:Clone() end)
+                if ok and clone then
+                    clone.Parent = combined
+                    copiedCount += 1
+                end
+            end
+        end
+    end
+
+    if copiedCount == 0 then
+        combined:Destroy()
+        saveStatus.Text = "Couldn't copy the currently equipped effects."
+        return
+    end
+
+    local presetName = "Combined Aura (" .. #equippedObjects .. " groups)"
+    combined.Name = "ZOREX_COMBINED_AURA_" .. presetName
+    -- Keep the saved preset under this LocalScript so it remains available
+    -- to the saved-aura UI without polluting the scanner results.
+    combined.Parent = script
+    local found = false
+    for _, entry in ipairs(savedAuras) do
+        if entry.name == presetName then
+            if entry.source and entry.source ~= combined and entry.source.Name:match("^ZOREX_COMBINED_AURA") then
+                entry.source:Destroy()
+            end
+            entry.source = combined
+            found = true
+            break
+        end
+    end
+    if not found then table.insert(savedAuras, {name = presetName, source = combined}) end
+    saveStatus.Text = "Saved " .. presetName .. " with " .. copiedCount .. " visual effects. You can equip it from Saved Auras."
     refreshSavedGrid()
 end)
 
@@ -1042,10 +1175,8 @@ end)
 local function refreshAll()
     local _, msg = scanAuras()
     scannerStatus.Text = msg
-    hoverStatus.Text = msg
     populateGrid(scannerGrid, scannerStatus)
-    populateGrid(hoverGrid, hoverStatus)
-end
+    end
 
 UIS.InputBegan:Connect(function(input, processed)
     if not processed and input.KeyCode == Enum.KeyCode.Z then
@@ -1057,6 +1188,8 @@ player.CharacterAdded:Connect(function()
     task.wait(1)
     table.clear(equippedObjects)
     equippedAura = nil
+    if refreshEquippedList then refreshEquippedList() end
+    if screen.Parent then refreshAuras() end
 end)
 
 refreshAll()
@@ -1067,7 +1200,7 @@ tabs["Aura Scanner"].BackgroundColor3 = PURPLE
 
 print("[ZOREX Aura Studio] Loaded.")
 ]])
-addBtn(t1,"make your menu optinal i recamend u make your own",[[
+addTog(t1,"make your menu i recamend u make your own",false,[[
 --// ZOREX JSON MENU GENERATOR
 --// One LocalScript | No preview panel
 --// JSON import -> Generate Menu -> Generate Code
