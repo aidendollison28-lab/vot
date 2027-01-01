@@ -1,0 +1,2143 @@
+local P,UIS,TS=game:GetService("Players"),game:GetService("UserInputService"),game:GetService("TweenService")
+local pg=P.LocalPlayer:WaitForChild("PlayerGui")
+if pg:FindFirstChild("NovaGenHub") then pg.NovaGenHub:Destroy() end
+local sg=Instance.new("ScreenGui",pg) sg.Name="NovaGenHub" sg.ResetOnSpawn=false sg.IgnoreGuiInset=true sg.DisplayOrder=999
+local conns={}
+local lf=Instance.new("Frame",sg) lf.Size=UDim2.new(1,0,1,0) lf.Position=UDim2.new(0,0,0,0) lf.BackgroundColor3=Color3.fromRGB(11,13,19) lf.ZIndex=90 Instance.new("UICorner",lf).CornerRadius=UDim.new(0,16) local ls=Instance.new("UIStroke",lf) ls.Color=Color3.fromRGB(139,92,246) ls.Thickness=1.5
+local ll=Instance.new("TextLabel",lf) ll.Size=UDim2.new(1,0,1,0) ll.BackgroundTransparency=1 ll.Text="LOADING Aura Studio" ll.TextColor3=Color3.fromRGB(139,92,246) ll.Font=Enum.Font.GothamBold ll.TextSize=20 ll.ZIndex=91
+local root=Instance.new("Frame",sg) root.Size=UDim2.new(0,820,0,432) root.Position=UDim2.new(0.5,-410,0.5,-216) root.BackgroundTransparency=1 root.Active=true root.Draggable=true root.Visible=false
+
+local stage=Instance.new("Frame",root) stage.Size=UDim2.new(1,0,1,-52) stage.BackgroundColor3=Color3.fromRGB(12,14,20) stage.BackgroundTransparency=0.14 stage.ClipsDescendants=true stage.ZIndex=2
+Instance.new("UICorner",stage).CornerRadius=UDim.new(0,16)
+local stStroke=Instance.new("UIStroke",stage) stStroke.Color=Color3.fromRGB(42,48,68) stStroke.Thickness=1.2
+
+local bg=Instance.new("ImageLabel",stage) bg.Size=UDim2.new(1,0,1,0) bg.BackgroundTransparency=1 bg.ScaleType=Enum.ScaleType.Crop bg.ZIndex=0
+local tint=Instance.new("Frame",stage) tint.Size=UDim2.new(1,0,1,0) tint.BackgroundColor3=Color3.fromRGB(12,14,20) tint.BackgroundTransparency=1 tint.BorderSizePixel=0 tint.ZIndex=1
+local top=Instance.new("Frame",stage) top.Size=UDim2.new(1,0,0,40) top.BackgroundTransparency=1 top.ZIndex=4
+local dot=Instance.new("Frame",top) dot.Size=UDim2.new(0,10,0,10) dot.Position=UDim2.new(0,16,0.5,-5) dot.BackgroundColor3=Color3.fromRGB(139,92,246) dot.ZIndex=5 Instance.new("UICorner",dot).CornerRadius=UDim.new(1,0)
+local ttl=Instance.new("TextLabel",top) ttl.Size=UDim2.new(1,-100,1,0) ttl.Position=UDim2.new(0,34,0,0) ttl.BackgroundTransparency=1 ttl.Text="Aura Studio" ttl.TextColor3=Color3.fromRGB(245,248,255) ttl.Font=Enum.Font.GothamBold ttl.TextSize=14 ttl.TextXAlignment=0 ttl.ZIndex=5
+local hb=Instance.new("TextButton",top) hb.Size=UDim2.new(0,44,0,24) hb.Position=UDim2.new(1,-78,0.5,-12) hb.BackgroundColor3=Color3.fromRGB(26,30,42) hb.Text="Hide" hb.TextColor3=Color3.fromRGB(210,220,240) hb.Font=Enum.Font.GothamSemibold hb.TextSize=11 hb.ZIndex=5 Instance.new("UICorner",hb).CornerRadius=UDim.new(1,0) hb.MouseButton1Click:Connect(function() root.Visible=false end)
+local xb=Instance.new("TextButton",top) xb.Size=UDim2.new(0,24,0,24) xb.Position=UDim2.new(1,-30,0.5,-12) xb.BackgroundColor3=Color3.fromRGB(26,30,42) xb.Text="X" xb.TextColor3=Color3.fromRGB(244,63,94) xb.Font=Enum.Font.GothamBold xb.TextSize=11 xb.ZIndex=5 Instance.new("UICorner",xb).CornerRadius=UDim.new(1,0)
+
+local gridArea=Instance.new("Frame",stage) gridArea.Size=UDim2.new(1,-24,1,-48) gridArea.Position=UDim2.new(0,12,0,40) gridArea.BackgroundTransparency=1 gridArea.ZIndex=4
+
+local dock=Instance.new("Frame",root) dock.Size=UDim2.new(0.92,0,0,44) dock.Position=UDim2.new(0.04,0,1,-44) dock.BackgroundColor3=Color3.fromRGB(16,19,28) dock.BackgroundTransparency=0.12 dock.ZIndex=4
+Instance.new("UICorner",dock).CornerRadius=UDim.new(1,0)
+local dkStroke=Instance.new("UIStroke",dock) dkStroke.Color=Color3.fromRGB(139,92,246) dkStroke.Thickness=1.2
+local dkScroll=Instance.new("ScrollingFrame",dock) dkScroll.Size=UDim2.new(1,-20,1,-6) dkScroll.Position=UDim2.new(0,10,0,3) dkScroll.BackgroundTransparency=1 dkScroll.CanvasSize=UDim2.new() dkScroll.AutomaticCanvasSize=Enum.AutomaticSize.X dkScroll.ScrollingDirection=Enum.ScrollingDirection.X dkScroll.ScrollBarThickness=3 dkScroll.ScrollBarImageColor3=Color3.fromRGB(139,92,246) dkScroll.ZIndex=5
+local dkList=Instance.new("UIListLayout",dkScroll) dkList.FillDirection=Enum.FillDirection.Horizontal dkList.HorizontalAlignment=Enum.HorizontalAlignment.Left dkList.VerticalAlignment=Enum.VerticalAlignment.Center dkList.Padding=UDim.new(0,6)
+
+local tabs,curPage={},nil
+local C1,C2=Color3.fromRGB(139,92,246),Color3.fromRGB(59,130,246)
+local TAB_STYLE,BTN_STYLE=1,1
+
+local function addTab(name)
+    local b=Instance.new("TextButton",dkScroll) b.Size=UDim2.new(0,96,0,26) b.BackgroundColor3=TAB_STYLE==3 and Color3.fromRGB(18,22,32) or Color3.fromRGB(26,31,44) b.Text=name b.TextColor3=Color3.fromRGB(225,232,248) b.Font=Enum.Font.GothamSemibold b.TextSize=12 b.ZIndex=6 Instance.new("UICorner",b).CornerRadius=UDim.new(1,0)
+    local ul=Instance.new("Frame",b) ul.Size=UDim2.new(0.7,0,0,2) ul.Position=UDim2.new(0.15,0,1,-2) ul.BackgroundColor3=C1 ul.BorderSizePixel=0 ul.Visible=false ul.ZIndex=7
+    local pgFrame=Instance.new("ScrollingFrame",gridArea) pgFrame.Size=UDim2.new(1,0,1,0) pgFrame.CanvasSize=UDim2.new() pgFrame.AutomaticCanvasSize=Enum.AutomaticSize.Y pgFrame.ScrollingDirection=Enum.ScrollingDirection.Y pgFrame.ScrollBarThickness=4 pgFrame.ScrollBarImageColor3=C1 pgFrame.BackgroundTransparency=1 pgFrame.Visible=false pgFrame.ZIndex=5
+    local pd=Instance.new("UIPadding",pgFrame) pd.PaddingRight=UDim.new(0,6) pd.PaddingBottom=UDim.new(0,6)
+    local g=Instance.new("UIGridLayout",pgFrame) g.CellSize=UDim2.new(0.485,0,0,66) g.CellPadding=UDim2.new(0.03,0,0,10)
+    local function sel()
+        if curPage then curPage.Visible=false end pgFrame.Visible=true curPage=pgFrame
+        for _,t in pairs(tabs) do t.B.BackgroundColor3=TAB_STYLE==3 and Color3.fromRGB(18,22,32) or Color3.fromRGB(26,31,44) t.U.Visible=false end
+        if TAB_STYLE==3 then b.BackgroundColor3=Color3.fromRGB(28,34,48) ul.Visible=true else b.BackgroundColor3=C1 end
+    end
+    b.MouseButton1Click:Connect(sel)
+    tabs[name]={B=b,U=ul,P=pgFrame} if not curPage then sel() end return pgFrame
+end
+
+local function mkTile(p,title,tag)
+    local f=Instance.new("Frame",p) f.BackgroundColor3=Color3.fromRGB(20,24,35) f.BackgroundTransparency=0.18 f.ZIndex=6 Instance.new("UICorner",f).CornerRadius=UDim.new(0,12)
+    local s=Instance.new("UIStroke",f) s.Color=BTN_STYLE==3 and C1 or Color3.fromRGB(44,52,74) s.Thickness=BTN_STYLE==3 and 1.3 or 1
+    local t=Instance.new("TextLabel",f)
+    if BTN_STYLE==2 then
+        t.Size=UDim2.new(0.55,0,1,0) t.Position=UDim2.new(0,12,0,0)
+    else
+        t.Size=UDim2.new(1,-60,0,22) t.Position=UDim2.new(0,12,0,8)
+    end
+    t.BackgroundTransparency=1 t.Text=title t.TextColor3=Color3.fromRGB(245,248,255) t.Font=Enum.Font.GothamBold t.TextSize=12 t.TextXAlignment=0 t.ZIndex=7
+    local bgd=Instance.new("TextLabel",f) bgd.Size=UDim2.new(0,48,0,18) bgd.Position=BTN_STYLE==2 and UDim2.new(0.56,0,0.5,-9) or UDim2.new(1,-56,0,10) bgd.BackgroundColor3=C1 bgd.BackgroundTransparency=0.82 bgd.Text=tag bgd.TextColor3=C1 bgd.Font=Enum.Font.GothamBold bgd.TextSize=9 bgd.ZIndex=7 Instance.new("UICorner",bgd).CornerRadius=UDim.new(1,0)
+    return f,t,bgd
+end
+
+local function addBtn(p,lbl,code)
+    local f=mkTile(p,lbl,"ACTION")
+    local b=Instance.new("TextButton",f)
+    b.Size=BTN_STYLE==2 and UDim2.new(0,92,0,26) or UDim2.new(1,-20,0,24)
+    b.Position=BTN_STYLE==2 and UDim2.new(1,-100,0.5,-13) or UDim2.new(0,10,1,-30)
+    b.BackgroundColor3=BTN_STYLE==3 and Color3.fromRGB(28,34,48) or C1 b.Text="Execute" b.TextColor3=Color3.new(1,1,1) b.Font=Enum.Font.GothamBold b.TextSize=11 b.ZIndex=7 Instance.new("UICorner",b).CornerRadius=UDim.new(0,7)
+    local fn=loadstring(code)
+    b.MouseButton1Click:Connect(function() if fn then pcall(fn) end end)
+end
+
+local function addTog(p,lbl,def,code)
+    local st=def
+    local f,_,bgd=mkTile(p,lbl,st and "ON" or "OFF")
+    local b=Instance.new("TextButton",f)
+    b.Size=BTN_STYLE==2 and UDim2.new(0,92,0,26) or UDim2.new(1,-20,0,24)
+    b.Position=BTN_STYLE==2 and UDim2.new(1,-100,0.5,-13) or UDim2.new(0,10,1,-30)
+    b.BackgroundColor3=st and C1 or Color3.fromRGB(34,40,56) b.Text=st and "Active" or "Disabled" b.TextColor3=Color3.new(1,1,1) b.Font=Enum.Font.GothamSemibold b.TextSize=11 b.ZIndex=7 Instance.new("UICorner",b).CornerRadius=UDim.new(0,7)
+    local fn=loadstring("local state=...\n"..code)
+    b.MouseButton1Click:Connect(function() st=not st bgd.Text=st and "ON" or "OFF" b.Text=st and "Active" or "Disabled" TS:Create(b,TweenInfo.new(0.15),{BackgroundColor3=st and C1 or Color3.fromRGB(34,40,56)}):Play() if fn then pcall(fn,st) end end)
+end
+
+local function addSld(p,lbl,mn,mx,df,code)
+    local f,_,bgd=mkTile(p,lbl,tostring(df))
+    local tr=Instance.new("TextButton",f)
+    tr.Size=BTN_STYLE==2 and UDim2.new(0.32,0,0,10) or UDim2.new(1,-20,0,10)
+    tr.Position=BTN_STYLE==2 and UDim2.new(0.66,0,0.5,-5) or UDim2.new(0,10,1,-22)
+    tr.BackgroundColor3=Color3.fromRGB(36,42,58) tr.Text="" tr.AutoButtonColor=false tr.ZIndex=7 Instance.new("UICorner",tr).CornerRadius=UDim.new(1,0)
+    local fl=Instance.new("Frame",tr) fl.Size=UDim2.new(math.clamp((df-mn)/math.max(1,mx-mn),0,1),0,1,0) fl.BackgroundColor3=C1 fl.BorderSizePixel=0 fl.ZIndex=8 Instance.new("UICorner",fl).CornerRadius=UDim.new(1,0)
+    local fn=loadstring("local value=...\n"..code) local dr=false
+    local function upd(x) local r=math.clamp((x-tr.AbsolutePosition.X)/math.max(1,tr.AbsoluteSize.X),0,1) fl.Size=UDim2.new(r,0,1,0) local v=math.floor(mn+r*(mx-mn)+0.5) bgd.Text=tostring(v) if fn then pcall(fn,v) end end
+    tr.MouseButton1Down:Connect(function() dr=true upd(UIS:GetMouseLocation().X) end)
+    table.insert(conns,UIS.InputChanged:Connect(function(i) if dr and i.UserInputType==Enum.UserInputType.MouseMovement then upd(i.Position.X) end end))
+    table.insert(conns,UIS.InputEnded:Connect(function(i) if i.UserInputType==Enum.UserInputType.MouseButton1 then dr=false end end))
+end
+
+local function addKey(p,lbl,keyN,code)
+    local bk=Enum.KeyCode[keyN] or Enum.KeyCode.E local lis=false
+    local f,_,bgd=mkTile(p,lbl,bk.Name)
+    local b=Instance.new("TextButton",f)
+    b.Size=BTN_STYLE==2 and UDim2.new(0,92,0,26) or UDim2.new(1,-20,0,24)
+    b.Position=BTN_STYLE==2 and UDim2.new(1,-100,0.5,-13) or UDim2.new(0,10,1,-30)
+    b.BackgroundColor3=Color3.fromRGB(34,40,56) b.Text="Bind: "..bk.Name b.TextColor3=Color3.new(1,1,1) b.Font=Enum.Font.GothamSemibold b.TextSize=11 b.ZIndex=7 Instance.new("UICorner",b).CornerRadius=UDim.new(0,7)
+    local fn=loadstring(code)
+    b.MouseButton1Click:Connect(function() lis=true b.Text="Press Key..." end)
+    table.insert(conns,UIS.InputBegan:Connect(function(i,g) if lis and i.UserInputType==Enum.UserInputType.Keyboard then bk=i.KeyCode bgd.Text=bk.Name b.Text="Bind: "..bk.Name lis=false elseif not g and not lis and i.KeyCode==bk then if fn then pcall(fn) end end end))
+end
+local t1=addTab("Main")
+addBtn(t1,"start aura studio",[[
+-- ZOREX AURA STUDIO
+-- LocalScript: StarterPlayer > StarterPlayerScripts
+
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local HttpService = game:GetService("HttpService")
+local UIS = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+local guiParent = player:WaitForChild("PlayerGui")
+
+local PURPLE = Color3.fromRGB(145, 75, 255)
+local DARK = Color3.fromRGB(13, 15, 22)
+local PANEL = Color3.fromRGB(25, 29, 41)
+local WHITE = Color3.fromRGB(245, 245, 255)
+local RED = Color3.fromRGB(220, 60, 75)
+local GREEN = Color3.fromRGB(65, 205, 130)
+local MUTED = Color3.fromRGB(165, 170, 190)
+
+local previous = guiParent:FindFirstChild("ZorexAuraStudio")
+if previous then previous:Destroy() end
+
+local savedAuras = {}
+local auraAssets = {}
+local selectedAura
+local equippedAura
+local equippedObjects = {}
+local hoverEnabled = false
+local menuOpen = true
+local selectedPlayer = player
+
+local function make(class, props, parent)
+    local obj = Instance.new(class)
+    for k, v in pairs(props or {}) do obj[k] = v end
+    obj.Parent = parent
+    return obj
+end
+
+local function corner(obj, radius)
+    make("UICorner", {CornerRadius = UDim.new(0, radius or 8)}, obj)
+end
+
+local function button(parent, text, height, color)
+    local b = make("TextButton", {
+        Size = UDim2.new(1, 0, 0, height or 38),
+        BackgroundColor3 = color or PANEL,
+        BorderSizePixel = 0,
+        Text = text,
+        TextColor3 = WHITE,
+        TextSize = 13,
+        Font = Enum.Font.GothamSemibold,
+        AutoButtonColor = true
+    }, parent)
+    corner(b)
+    return b
+end
+
+local function label(parent, text, height, color, size)
+    return make("TextLabel", {
+        Size = UDim2.new(1, 0, 0, height or 30),
+        BackgroundTransparency = 1,
+        Text = text,
+        TextColor3 = color or WHITE,
+        TextSize = size or 13,
+        Font = Enum.Font.Gotham,
+        TextWrapped = true,
+        TextXAlignment = Enum.TextXAlignment.Left
+    }, parent)
+end
+
+local screen = make("ScreenGui", {
+    Name = "ZorexAuraStudio",
+    ResetOnSpawn = false,
+    ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+}, guiParent)
+
+local main = make("Frame", {
+    Name = "Main",
+    AnchorPoint = Vector2.new(0.5, 0.5),
+    Position = UDim2.new(0.5, 0, 0.5, 0),
+    Size = UDim2.fromOffset(650, 460),
+    BackgroundColor3 = DARK,
+    BorderSizePixel = 0,
+    ClipsDescendants = true
+}, screen)
+corner(main, 12)
+
+make("UIStroke", {Color = PURPLE, Thickness = 1.5}, main)
+
+local header = make("Frame", {
+    Size = UDim2.new(1, 0, 0, 46),
+    BackgroundColor3 = Color3.fromRGB(19, 21, 31),
+    BorderSizePixel = 0
+}, main)
+
+local title = label(header, "ZOREX  /  AURA STUDIO", 46, PURPLE, 16)
+title.Position = UDim2.fromOffset(14, 0)
+title.Size = UDim2.new(1, -110, 1, 0)
+title.Font = Enum.Font.GothamBold
+
+local close = make("TextButton", {
+    Position = UDim2.new(1, -42, 0, 7),
+    Size = UDim2.fromOffset(32, 32),
+    BackgroundColor3 = RED,
+    Text = "X",
+    TextColor3 = WHITE,
+    Font = Enum.Font.GothamBold,
+    TextSize = 15,
+    BorderSizePixel = 0
+}, header)
+corner(close)
+
+local minimize = make("TextButton", {
+    Position = UDim2.new(1, -80, 0, 7),
+    Size = UDim2.fromOffset(32, 32),
+    BackgroundColor3 = PANEL,
+    Text = "â€”",
+    TextColor3 = WHITE,
+    Font = Enum.Font.GothamBold,
+    TextSize = 15,
+    BorderSizePixel = 0
+}, header)
+corner(minimize)
+
+local sidebar = make("Frame", {
+    Position = UDim2.new(0, 0, 0, 46),
+    Size = UDim2.new(0, 155, 1, -46),
+    BackgroundColor3 = Color3.fromRGB(17, 19, 28),
+    BorderSizePixel = 0
+}, main)
+
+local sideLayout = make("UIListLayout", {
+    Padding = UDim.new(0, 7),
+    SortOrder = Enum.SortOrder.LayoutOrder
+}, sidebar)
+
+make("UIPadding", {
+    PaddingTop = UDim.new(0, 12),
+    PaddingLeft = UDim.new(0, 9),
+    PaddingRight = UDim.new(0, 9)
+}, sidebar)
+
+local content = make("Frame", {
+    Position = UDim2.new(0, 155, 0, 46),
+    Size = UDim2.new(1, -155, 1, -46),
+    BackgroundColor3 = DARK,
+    BorderSizePixel = 0
+}, main)
+
+local reopen = make("TextButton", {
+    Name = "ReopenAuraStudio",
+    Position = UDim2.new(0, 15, 0.5, -20),
+    Size = UDim2.fromOffset(42, 42),
+    BackgroundColor3 = PURPLE,
+    Text = "Z",
+    TextColor3 = WHITE,
+    Font = Enum.Font.GothamBold,
+    TextSize = 18,
+    Visible = false,
+    BorderSizePixel = 0
+}, screen)
+corner(reopen)
+
+local function setOpen(open)
+    menuOpen = open
+    main.Visible = open
+    reopen.Visible = not open
+end
+
+close.MouseButton1Click:Connect(function()
+    setOpen(false)
+end)
+
+reopen.MouseButton1Click:Connect(function()
+    setOpen(true)
+end)
+
+minimize.MouseButton1Click:Connect(function()
+    local minimized = content.Visible
+    content.Visible = not minimized
+    sidebar.Visible = not minimized
+    main.Size = minimized
+        and UDim2.fromOffset(300, 46)
+        or UDim2.fromOffset(650, 460)
+    minimize.Text = minimized and "+" or "â€”"
+end)
+
+-- Drag window
+do
+    local dragging, startPos, startMouse
+
+    header.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 then
+            dragging = true
+            startMouse = input.Position
+            startPos = main.Position
+        end
+    end)
+
+    UIS.InputChanged:Connect(function(input)
+        if dragging and input.UserInputType == Enum.UserInputType.MouseMovement then
+            local delta = input.Position - startMouse
+            main.Position = UDim2.new(
+                startPos.X.Scale, startPos.X.Offset + delta.X,
+                startPos.Y.Scale, startPos.Y.Offset + delta.Y
+            )
+        end
+    end)
+
+    UIS.InputEnded:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 then
+            dragging = false
+        end
+    end)
+end
+
+local pages = {}
+local tabs = {}
+local grids = {}
+local statuses = {}
+
+local function createPage(name, order)
+    local tab = button(sidebar, name, 38, PANEL)
+    tab.LayoutOrder = order
+
+    local page = make("ScrollingFrame", {
+        Name = name .. "Page",
+        Size = UDim2.new(1, 0, 1, 0),
+        BackgroundTransparency = 1,
+        BorderSizePixel = 0,
+        ScrollBarThickness = 4,
+        ScrollBarImageColor3 = PURPLE,
+        AutomaticCanvasSize = Enum.AutomaticSize.Y,
+        CanvasSize = UDim2.new(),
+        Visible = false
+    }, content)
+
+    make("UIPadding", {
+        PaddingTop = UDim.new(0, 10),
+        PaddingBottom = UDim.new(0, 12),
+        PaddingLeft = UDim.new(0, 10),
+        PaddingRight = UDim.new(0, 10)
+    }, page)
+
+    make("UIListLayout", {
+        Padding = UDim.new(0, 7),
+        SortOrder = Enum.SortOrder.LayoutOrder
+    }, page)
+
+    pages[name] = page
+    tabs[name] = tab
+
+    tab.MouseButton1Click:Connect(function()
+        for n, p in pairs(pages) do
+            p.Visible = n == name
+            tabs[n].BackgroundColor3 = n == name and PURPLE or PANEL
+        end
+    end)
+
+    return page
+end
+
+local function section(page, text)
+    local l = label(page, text, 27, PURPLE, 15)
+    l.Font = Enum.Font.GothamBold
+    return l
+end
+
+local function status(page, text)
+    local l = label(page, text, 35, MUTED, 12)
+    l.TextYAlignment = Enum.TextYAlignment.Top
+    return l
+end
+
+local function grid(page, cellHeight)
+    local holder = make("Frame", {
+        BackgroundTransparency = 1,
+        Size = UDim2.new(1, 0, 0, cellHeight or 90),
+        AutomaticSize = Enum.AutomaticSize.Y
+    }, page)
+
+    make("UIGridLayout", {
+        CellSize = UDim2.new(0.5, -5, 0, cellHeight or 90),
+        CellPadding = UDim2.fromOffset(8, 8),
+        SortOrder = Enum.SortOrder.LayoutOrder
+    }, holder)
+
+    return holder
+end
+
+local scannerPage = createPage("Aura Scanner", 1)
+local playerPage = createPage("Take Player Aura", 2)
+local hoverPage = createPage("Hover to Get Aura", 3)
+local savePage = createPage("Save Aura", 4)
+
+local function characterOf(plr)
+    return plr.Character
+end
+
+local function clearEquipped()
+    for _, obj in ipairs(equippedObjects) do
+        if obj and obj.Parent then obj:Destroy() end
+    end
+    table.clear(equippedObjects)
+    equippedAura = nil
+end
+
+local function equipAsset(asset)
+    if not asset or not asset.Parent then
+        return false, "Aura asset is no longer available."
+    end
+
+    local char = player.Character
+    if not char then return false, "Your character is not ready." end
+
+    local root = char:FindFirstChild("HumanoidRootPart")
+    if not root then return false, "Character root not found." end
+
+    clearEquipped()
+
+    local ok, clone = pcall(function()
+        return asset:Clone()
+    end)
+    if not ok or not clone then
+        return false, "Could not clone this aura."
+    end
+
+    clone.Name = "ZorexEquippedAura"
+
+    local function prepare(obj)
+        if obj:IsA("Script") or obj:IsA("LocalScript") then
+            obj:Destroy()
+        elseif obj:IsA("BasePart") then
+            obj.Anchored = false
+            obj.CanCollide = false
+            obj.CanTouch = false
+            obj.CanQuery = false
+            obj.Massless = true
+        end
+    end
+
+    if clone:IsA("BasePart") then
+        prepare(clone)
+        clone.CFrame = root.CFrame
+        clone.Parent = char
+
+        local weld = Instance.new("WeldConstraint")
+        weld.Part0 = root
+        weld.Part1 = clone
+        weld.Parent = clone
+    elseif clone:IsA("Model") then
+        for _, obj in ipairs(clone:GetDescendants()) do
+            prepare(obj)
+        end
+        clone.Parent = char
+
+        local part = clone.PrimaryPart or clone:FindFirstChildWhichIsA("BasePart", true)
+        if part then
+            clone:PivotTo(root.CFrame)
+            for _, obj in ipairs(clone:GetDescendants()) do
+                if obj:IsA("BasePart") then
+                    local weld = Instance.new("WeldConstraint")
+                    weld.Part0 = root
+                    weld.Part1 = obj
+                    weld.Parent = obj
+                end
+            end
+        end
+    else
+        for _, obj in ipairs(clone:GetDescendants()) do
+            prepare(obj)
+        end
+        clone.Parent = root
+    end
+
+    table.insert(equippedObjects, clone)
+    selectedAura = asset
+    equippedAura = asset
+
+    return true, "Equipped aura: " .. asset.Name
+end
+
+local function saveAura(asset)
+    if not asset then return false, "Select an aura first." end
+
+    for _, entry in ipairs(savedAuras) do
+        if entry.name == asset.Name then
+            entry.source = asset
+            return true, "Updated saved aura: " .. asset.Name
+        end
+    end
+
+    table.insert(savedAuras, {
+        name = asset.Name,
+        source = asset
+    })
+
+    return true, "Saved aura: " .. asset.Name
+end
+
+local function clearGrid(holder)
+    for _, child in ipairs(holder:GetChildren()) do
+        if not child:IsA("UIGridLayout") then
+            child:Destroy()
+        end
+    end
+end
+
+local function makeAuraCard(holder, asset, order, statusLabel)
+    local card = button(holder, "", 90, PANEL)
+    card.LayoutOrder = order
+    card.Text = ""
+
+    local name = label(card, asset.Name, 48, WHITE, 12)
+    name.Position = UDim2.fromOffset(7, 4)
+    name.Size = UDim2.new(1, -14, 0, 48)
+    name.TextTruncate = Enum.TextTruncate.AtEnd
+
+    local hint = label(card, "CLICK TO EQUIP", 20, PURPLE, 10)
+    hint.Position = UDim2.new(0, 7, 1, -23)
+    hint.Size = UDim2.new(1, -14, 0, 20)
+    hint.TextXAlignment = Enum.TextXAlignment.Center
+    hint.Font = Enum.Font.GothamBold
+
+    card.MouseEnter:Connect(function()
+        if hoverEnabled then
+            local _, msg = equipAsset(asset)
+            if statusLabel then statusLabel.Text = msg end
+        end
+    end)
+
+    card.MouseButton1Click:Connect(function()
+        selectedAura = asset
+        local _, msg = equipAsset(asset)
+        if statusLabel then statusLabel.Text = msg end
+    end)
+end
+
+local function populateGrid(holder, statusLabel)
+    clearGrid(holder)
+    for i, asset in ipairs(auraAssets) do
+        makeAuraCard(holder, asset, i, statusLabel)
+    end
+    holder.Size = UDim2.new(1, 0, 0, math.max(90, math.ceil(#auraAssets / 2) * 98))
+end
+
+-- AURA SCANNER
+section(scannerPage, "AURA LIBRARY")
+
+local scanButton = button(scannerPage, "SCAN AVAILABLE AURAS", 40, PURPLE)
+local scannerStatus = status(scannerPage, "Scans accessible assets in ReplicatedStorage/Auras.")
+local scannerGrid = grid(scannerPage, 90)
+
+local hoverStatus = status(hoverPage, "Hover over an aura card to equip it when enabled.")
+local hoverGrid = grid(hoverPage, 90)
+
+local function scanAuras()
+    table.clear(auraAssets)
+
+    local folder = RS:FindFirstChild("Auras")
+    if not folder then
+        return 0, "Create ReplicatedStorage > Auras first."
+    end
+
+    for _, obj in ipairs(folder:GetDescendants()) do
+        if obj:IsA("Model")
+            or obj:IsA("Folder")
+            or obj:IsA("BasePart")
+            or obj:IsA("Attachment") then
+            table.insert(auraAssets, obj)
+        end
+    end
+
+    table.sort(auraAssets, function(a, b)
+        return a.Name:lower() < b.Name:lower()
+    end)
+
+    return #auraAssets, "Found " .. #auraAssets .. " aura assets."
+end
+
+local function refreshAuras()
+    local _, msg = scanAuras()
+    scannerStatus.Text = msg
+    hoverStatus.Text = msg
+    populateGrid(scannerGrid, scannerStatus)
+    populateGrid(hoverGrid, hoverStatus)
+end
+
+scanButton.MouseButton1Click:Connect(refreshAuras)
+
+-- HOVER-TO-GET
+section(hoverPage, "HOVER-TO-GET")
+
+local hoverToggle = button(hoverPage, "ENABLE HOVER-TO-GET: OFF", 40, RED)
+hoverToggle.MouseButton1Click:Connect(function()
+    hoverEnabled = not hoverEnabled
+    hoverToggle.Text = hoverEnabled
+        and "HOVER-TO-GET: ON"
+        or "ENABLE HOVER-TO-GET: OFF"
+    hoverToggle.BackgroundColor3 = hoverEnabled and PURPLE or RED
+    hoverStatus.Text = hoverEnabled
+        and "ON: hover over an aura card to equip it."
+        or "OFF: hover-to-get is disabled."
+end)
+
+-- TAKE PLAYER AURA: PLAYER LIST INCLUDES YOURSELF
+section(playerPage, "SELECT A PLAYER, INCLUDING YOURSELF")
+
+local playerSelect = button(playerPage, "SELECT PLAYER: YOURSELF", 40, PANEL)
+local playerList = make("Frame", {
+    BackgroundColor3 = PANEL,
+    Size = UDim2.new(1, 0, 0, 150),
+    Visible = false,
+    BorderSizePixel = 0,
+    ClipsDescendants = true
+}, playerPage)
+corner(playerList)
+
+make("UIListLayout", {
+    Padding = UDim.new(0, 3),
+    SortOrder = Enum.SortOrder.LayoutOrder
+}, playerList)
+
+local playerStatus = status(playerPage, "Select yourself or another player, then press TAKE PLAYER AURA.")
+local takeButton = button(playerPage, "TAKE PLAYER AURA", 40, PURPLE)
+
+local function refreshPlayerList()
+    for _, obj in ipairs(playerList:GetChildren()) do
+        if obj:IsA("TextButton") then obj:Destroy() end
+    end
+
+    local allPlayers = Players:GetPlayers()
+    table.sort(allPlayers, function(a, b)
+        if a == player then return true end
+        if b == player then return false end
+        return a.Name:lower() < b.Name:lower()
+    end)
+
+    for index, target in ipairs(allPlayers) do
+        local display = target == player and (target.Name .. " (YOU)") or target.Name
+        local choice = button(playerList, display, 30, target == selectedPlayer and PURPLE or PANEL)
+        choice.LayoutOrder = index
+
+        choice.MouseButton1Click:Connect(function()
+            selectedPlayer = target
+            playerSelect.Text = "SELECT PLAYER: " .. display
+            playerList.Visible = false
+            playerStatus.Text = "Selected " .. target.Name .. ". Press TAKE PLAYER AURA."
+        end)
+    end
+end
+
+playerSelect.MouseButton1Click:Connect(function()
+    refreshPlayerList()
+    playerList.Visible = not playerList.Visible
+end)
+
+local function isCopyableEffect(obj)
+    return obj:IsA("ParticleEmitter")
+        or obj:IsA("Trail")
+        or obj:IsA("Beam")
+        or obj:IsA("Fire")
+        or obj:IsA("Smoke")
+        or obj:IsA("Sparkles")
+        or obj:IsA("Highlight")
+        or obj:IsA("PointLight")
+        or obj:IsA("SpotLight")
+        or obj:IsA("SurfaceLight")
+end
+
+takeButton.MouseButton1Click:Connect(function()
+    local target = selectedPlayer or player
+    local char = target.Character
+
+    if not char then
+        playerStatus.Text = "That player's character is not ready."
+        return
+    end
+
+    local copied = Instance.new("Folder")
+    copied.Name = "Copied_" .. target.Name .. "_Aura"
+    local count = 0
+
+    for _, obj in ipairs(char:GetDescendants()) do
+        if isCopyableEffect(obj) then
+            local ok, clone = pcall(function()
+                return obj:Clone()
+            end)
+
+            if ok and clone then
+                clone.Parent = copied
+                count += 1
+            end
+        end
+    end
+
+    if count == 0 then
+        copied:Destroy()
+        playerStatus.Text = "No accessible, copyable aura effects found on " .. target.Name .. "."
+        return
+    end
+
+    -- Attach the copied effects to your character for local preview/equipping.
+    local _, msg = saveAura(copied)
+    selectedAura = copied
+
+    local ok, equipMsg = equipAsset(copied)
+    playerStatus.Text = "Copied " .. count .. " effects from "
+        .. target.Name .. ". " .. (ok and equipMsg or msg)
+
+    refreshSavedGrid()
+end)
+
+Players.PlayerAdded:Connect(refreshPlayerList)
+Players.PlayerRemoving:Connect(function(leaving)
+    if selectedPlayer == leaving then
+        selectedPlayer = player
+        playerSelect.Text = "SELECT PLAYER: YOURSELF"
+    end
+end)
+
+-- SAVE AURA PAGE
+section(savePage, "SAVE AURAS")
+
+local saveSelectedButton = button(savePage, "SAVE SELECTED AURA", 38, PURPLE)
+local saveEquippedButton = button(savePage, "SAVE EQUIPPED AURA", 38, PANEL)
+local saveJsonButton = button(savePage, "SAVE AURA TO JSON", 38, PURPLE)
+local exportButton = button(savePage, "EXPORT ALL SAVED AURAS", 38, PANEL)
+local importButton = button(savePage, "IMPORT JSON FROM TEXTBOX", 38, PANEL)
+
+local jsonBox = make("TextBox", {
+    Size = UDim2.new(1, 0, 0, 115),
+    BackgroundColor3 = Color3.fromRGB(8, 10, 15),
+    BorderSizePixel = 0,
+    Text = "",
+    PlaceholderText = "JSON appears here. Copy it to keep a backup.",
+    PlaceholderColor3 = MUTED,
+    TextColor3 = WHITE,
+    Font = Enum.Font.Code,
+    TextSize = 11,
+    TextWrapped = true,
+    TextXAlignment = Enum.TextXAlignment.Left,
+    TextYAlignment = Enum.TextYAlignment.Top,
+    ClearTextOnFocus = false,
+    MultiLine = true
+}, savePage)
+corner(jsonBox)
+
+local saveStatus = status(savePage, "Saved aura entries appear below.")
+
+-- Confirmation warning popup
+local confirmOverlay = make("Frame", {
+    Name = "DeleteConfirmation",
+    Size = UDim2.fromScale(1, 1),
+    BackgroundColor3 = Color3.new(0, 0, 0),
+    BackgroundTransparency = 0.25,
+    Visible = false,
+    ZIndex = 20
+}, screen)
+
+local confirmBox = make("Frame", {
+    AnchorPoint = Vector2.new(0.5, 0.5),
+    Position = UDim2.fromScale(0.5, 0.5),
+    Size = UDim2.fromOffset(350, 185),
+    BackgroundColor3 = PANEL,
+    BorderSizePixel = 0,
+    ZIndex = 21
+}, confirmOverlay)
+corner(confirmBox)
+make("UIStroke", {Color = RED, Thickness = 1.5}, confirmBox)
+
+local confirmTitle = make("TextLabel", {
+    Position = UDim2.fromOffset(12, 10),
+    Size = UDim2.new(1, -24, 0, 30),
+    BackgroundTransparency = 1,
+    Text = "DELETE SAVED AURA?",
+    TextColor3 = RED,
+    Font = Enum.Font.GothamBold,
+    TextSize = 16,
+    ZIndex = 22
+}, confirmBox)
+
+local confirmMessage = make("TextLabel", {
+    Position = UDim2.fromOffset(14, 43),
+    Size = UDim2.new(1, -28, 0, 55),
+    BackgroundTransparency = 1,
+    Text = "This removes the saved entry from the JSON export list. Continue?",
+    TextColor3 = WHITE,
+    Font = Enum.Font.Gotham,
+    TextSize = 12,
+    TextWrapped = true,
+    ZIndex = 22
+}, confirmBox)
+
+local yesDelete = make("TextButton", {
+    Position = UDim2.new(0, 12, 1, -43),
+    Size = UDim2.new(0.5, -18, 0, 32),
+    BackgroundColor3 = RED,
+    Text = "DELETE",
+    TextColor3 = WHITE,
+    Font = Enum.Font.GothamBold,
+    TextSize = 12,
+    BorderSizePixel = 0,
+    ZIndex = 22
+}, confirmBox)
+corner(yesDelete)
+
+local cancelDelete = make("TextButton", {
+    Position = UDim2.new(0.5, 6, 1, -43),
+    Size = UDim2.new(0.5, -18, 0, 32),
+    BackgroundColor3 = PANEL,
+    Text = "CANCEL",
+    TextColor3 = WHITE,
+    Font = Enum.Font.GothamBold,
+    TextSize = 12,
+    BorderSizePixel = 0,
+    ZIndex = 22
+}, confirmBox)
+corner(cancelDelete)
+
+local pendingDeleteIndex = nil
+
+local function exportJson()
+    local data = {version = 1, auras = {}}
+
+    for _, entry in ipairs(savedAuras) do
+        table.insert(data.auras, {name = entry.name})
+    end
+
+    local ok, encoded = pcall(function()
+        return HttpService:JSONEncode(data)
+    end)
+
+    if not ok then
+        saveStatus.Text = "Could not encode JSON: " .. tostring(encoded)
+        return
+    end
+
+    jsonBox.Text = encoded
+    saveStatus.Text = "JSON generated. Copy the text to save your backup."
+end
+
+local function refreshSavedGrid()
+    local old = savePage:FindFirstChild("SavedAuraGrid")
+    if old then old:Destroy() end
+
+    local holder = make("Frame", {
+        Name = "SavedAuraGrid",
+        BackgroundTransparency = 1,
+        Size = UDim2.new(1, 0, 0, 30),
+        AutomaticSize = Enum.AutomaticSize.Y
+    }, savePage)
+
+    make("UIListLayout", {
+        Padding = UDim.new(0, 6),
+        SortOrder = Enum.SortOrder.LayoutOrder
+    }, holder)
+
+    for index, entry in ipairs(savedAuras) do
+        local row = make("Frame", {
+            Size = UDim2.new(1, 0, 0, 42),
+            BackgroundColor3 = PANEL,
+            BorderSizePixel = 0,
+            LayoutOrder = index
+        }, holder)
+        corner(row)
+
+        local name = make("TextLabel", {
+            Position = UDim2.fromOffset(9, 0),
+            Size = UDim2.new(1, -60, 1, 0),
+            BackgroundTransparency = 1,
+            Text = entry.name,
+            TextColor3 = WHITE,
+            Font = Enum.Font.GothamSemibold,
+            TextSize = 12,
+            TextXAlignment = Enum.TextXAlignment.Left,
+            TextTruncate = Enum.TextTruncate.AtEnd
+        }, row)
+
+        local equip = make("TextButton", {
+            AnchorPoint = Vector2.new(1, 0.5),
+            Position = UDim2.new(1, -39, 0.5, 0),
+            Size = UDim2.fromOffset(30, 28),
+            BackgroundColor3 = PURPLE,
+            Text = "âœ“",
+            TextColor3 = WHITE,
+            Font = Enum.Font.GothamBold,
+            TextSize = 14,
+            BorderSizePixel = 0
+        }, row)
+        corner(equip)
+
+        equip.MouseButton1Click:Connect(function()
+            if entry.source and entry.source.Parent then
+                selectedAura = entry.source
+                local _, msg = equipAsset(entry.source)
+                saveStatus.Text = msg
+            else
+                saveStatus.Text = "No live asset is linked to this saved entry. Rescan the aura library."
+            end
+        end)
+
+        -- X button: ask for confirmation before deleting this saved entry.
+        local delete = make("TextButton", {
+            AnchorPoint = Vector2.new(1, 0.5),
+            Position = UDim2.new(1, -5, 0.5, 0),
+            Size = UDim2.fromOffset(28, 28),
+            BackgroundColor3 = RED,
+            Text = "X",
+            TextColor3 = WHITE,
+            Font = Enum.Font.GothamBold,
+            TextSize = 12,
+            BorderSizePixel = 0
+        }, row)
+        corner(delete)
+
+        delete.MouseButton1Click:Connect(function()
+            pendingDeleteIndex = index
+            confirmMessage.Text =
+                'Permanently remove "' .. entry.name ..
+                '" from this session\'s saved list and future JSON exports?'
+            confirmOverlay.Visible = true
+        end)
+    end
+end
+
+yesDelete.MouseButton1Click:Connect(function()
+    if pendingDeleteIndex and savedAuras[pendingDeleteIndex] then
+        local deletedName = savedAuras[pendingDeleteIndex].name
+        table.remove(savedAuras, pendingDeleteIndex)
+
+        saveStatus.Text = deletedName .. " removed from the saved list."
+        refreshSavedGrid()
+        exportJson()
+    end
+
+    pendingDeleteIndex = nil
+    confirmOverlay.Visible = false
+end)
+
+cancelDelete.MouseButton1Click:Connect(function()
+    pendingDeleteIndex = nil
+    confirmOverlay.Visible = false
+end)
+
+saveSelectedButton.MouseButton1Click:Connect(function()
+    if not selectedAura then
+        saveStatus.Text = "Select an aura first."
+        return
+    end
+
+    local _, msg = saveAura(selectedAura)
+    saveStatus.Text = msg
+    refreshSavedGrid()
+end)
+
+saveEquippedButton.MouseButton1Click:Connect(function()
+    if not equippedAura then
+        saveStatus.Text = "No aura is currently equipped."
+        return
+    end
+
+    local _, msg = saveAura(equippedAura)
+    saveStatus.Text = msg
+    refreshSavedGrid()
+end)
+
+saveJsonButton.MouseButton1Click:Connect(function()
+    if selectedAura then
+        saveAura(selectedAura)
+    elseif equippedAura then
+        saveAura(equippedAura)
+    end
+
+    if #savedAuras == 0 then
+        saveStatus.Text = "Select or equip an aura before saving JSON."
+        return
+    end
+
+    exportJson()
+    refreshSavedGrid()
+end)
+
+exportButton.MouseButton1Click:Connect(exportJson)
+
+importButton.MouseButton1Click:Connect(function()
+    local ok, data = pcall(function()
+        return HttpService:JSONDecode(jsonBox.Text)
+    end)
+
+    if not ok or type(data) ~= "table" or type(data.auras) ~= "table" then
+        saveStatus.Text = "Invalid JSON. Paste an exported aura JSON first."
+        return
+    end
+
+    local count = 0
+
+    for _, item in ipairs(data.auras) do
+        if type(item) == "table" and type(item.name) == "string" then
+            local source
+
+            for _, asset in ipairs(auraAssets) do
+                if asset.Name == item.name then
+                    source = asset
+                    break
+                end
+            end
+
+            local exists = false
+            for _, entry in ipairs(savedAuras) do
+                if entry.name == item.name then
+                    exists = true
+                    if source then entry.source = source end
+                    break
+                end
+            end
+
+            if not exists then
+                table.insert(savedAuras, {
+                    name = item.name,
+                    source = source
+                })
+                count += 1
+            end
+        end
+    end
+
+    saveStatus.Text = "Imported " .. count .. " saved entries."
+    refreshSavedGrid()
+end)
+
+local function refreshAll()
+    local _, msg = scanAuras()
+    scannerStatus.Text = msg
+    hoverStatus.Text = msg
+    populateGrid(scannerGrid, scannerStatus)
+    populateGrid(hoverGrid, hoverStatus)
+end
+
+UIS.InputBegan:Connect(function(input, processed)
+    if not processed and input.KeyCode == Enum.KeyCode.Z then
+        setOpen(not menuOpen)
+    end
+end)
+
+player.CharacterAdded:Connect(function()
+    task.wait(1)
+    table.clear(equippedObjects)
+    equippedAura = nil
+end)
+
+refreshAll()
+refreshSavedGrid()
+
+pages["Aura Scanner"].Visible = true
+tabs["Aura Scanner"].BackgroundColor3 = PURPLE
+
+print("[ZOREX Aura Studio] Loaded.")
+]])
+addBtn(t1,"make your menu optinal i recamend u make your own",[[
+--// ZOREX JSON MENU GENERATOR
+--// One LocalScript | No preview panel
+--// JSON import -> Generate Menu -> Generate Code
+--// Generated code is a standalone LocalScript with embedded JSON.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local HttpService = game:GetService("HttpService")
+local UserInputService = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local previous = playerGui:FindFirstChild("ZorexJSONGenerator")
+if previous then previous:Destroy() end
+
+local auraFolder = ReplicatedStorage:FindFirstChild("Auras")
+if not auraFolder then
+    auraFolder = Instance.new("Folder")
+    auraFolder.Name = "Auras"
+    auraFolder.Parent = ReplicatedStorage
+end
+
+local importedEntries = {}
+local generatedEntries = {}
+local savedEntries = {}
+local equippedObject
+local menuOpen = true
+
+local theme = {
+    background = Color3.fromRGB(13, 15, 22),
+    panel = Color3.fromRGB(25, 28, 40),
+    accent = Color3.fromRGB(153, 83, 255),
+    text = Color3.fromRGB(245, 245, 255),
+    muted = Color3.fromRGB(175, 177, 194),
+}
+
+local function statusText(message)
+    print("[ZOREX] " .. message)
+end
+
+local function getAssetNames()
+    local names = {}
+    local seen = {}
+
+    local function add(name)
+        if typeof(name) == "string"
+            and name ~= ""
+            and not seen[name] then
+            seen[name] = true
+            table.insert(names, name)
+        end
+    end
+
+    for _, object in ipairs(auraFolder:GetChildren()) do
+        add(object.Name)
+    end
+
+    for _, entry in ipairs(importedEntries) do
+        add(entry.name)
+    end
+
+    table.sort(names, function(a, b)
+        return a:lower() < b:lower()
+    end)
+
+    return names
+end
+
+local function normalizeEntry(value)
+    if typeof(value) == "string" then
+        return {
+            name = value,
+            type = "Aura",
+            assetName = value,
+        }
+    end
+
+    if typeof(value) ~= "table" then
+        return nil
+    end
+
+    local name = value.name or value.Name or value.title
+
+    if typeof(name) ~= "string" or name == "" then
+        return nil
+    end
+
+    local entryType = value.type or value.Type or "Aura"
+    local assetName = value.assetName or value.AssetName or name
+
+    return {
+        name = name,
+        type = tostring(entryType),
+        assetName = tostring(assetName),
+        id = value.id or value.Id,
+        description = value.description or value.Description or "",
+    }
+end
+
+local function addUnique(list, entry)
+    for _, existing in ipairs(list) do
+        if existing.name == entry.name
+            and existing.type == entry.type then
+            existing.assetName = entry.assetName
+            existing.id = entry.id
+            existing.description = entry.description
+            return
+        end
+    end
+
+    table.insert(list, entry)
+end
+
+local function importJSON(jsonText)
+    local ok, decoded = pcall(function()
+        return HttpService:JSONDecode(jsonText)
+    end)
+
+    if not ok then
+        return false, "Invalid JSON: " .. tostring(decoded)
+    end
+
+    local entries
+
+    if typeof(decoded) == "table" then
+        entries = decoded.entries or decoded.skins or decoded.auras or decoded
+    end
+
+    if typeof(entries) ~= "table" then
+        return false, "JSON must contain an array of entries."
+    end
+
+    local count = 0
+
+    for _, value in pairs(entries) do
+        local entry = normalizeEntry(value)
+
+        if entry then
+            addUnique(importedEntries, entry)
+            count += 1
+        end
+    end
+
+    return true, "Imported " .. count .. " entry/entries."
+end
+
+local function buildCombinedEntries()
+    local result = {}
+    local seen = {}
+
+    local function add(entry)
+        local key = entry.type .. "\0" .. entry.name
+
+        if not seen[key] then
+            seen[key] = true
+            table.insert(result, entry)
+        end
+    end
+
+    -- Preserve imported entries and their type/name metadata.
+    for _, entry in ipairs(importedEntries) do
+        add(entry)
+    end
+
+    -- Add every discovered aura asset.
+    for _, object in ipairs(auraFolder:GetChildren()) do
+        add({
+            name = object.Name,
+            type = "Aura",
+            assetName = object.Name,
+        })
+    end
+
+    table.sort(result, function(a, b)
+        if a.type == b.type then
+            return a.name:lower() < b.name:lower()
+        end
+
+        return a.type:lower() < b.type:lower()
+    end)
+
+    return result
+end
+
+local function equipAsset(assetName)
+    local character = player.Character
+    if not character then
+        return false, "Character is not loaded."
+    end
+
+    local root = character:FindFirstChild("HumanoidRootPart")
+    if not root then
+        return false, "HumanoidRootPart not found."
+    end
+
+    local asset = auraFolder:FindFirstChild(assetName)
+    if not asset then
+        return false, "Asset not found in ReplicatedStorage.Auras: " .. assetName
+    end
+
+    if equippedObject then
+        equippedObject:Destroy()
+        equippedObject = nil
+    end
+
+    for _, object in ipairs(character:GetChildren()) do
+        if object.Name == "ZorexEquippedAura" then
+            object:Destroy()
+        end
+    end
+
+    local clone = asset:Clone()
+    clone.Name = "ZorexEquippedAura"
+
+    if clone:IsA("Model") then
+        local part = clone.PrimaryPart
+            or clone:FindFirstChildWhichIsA("BasePart", true)
+
+        clone.Parent = character
+
+        if not part then
+            clone:Destroy()
+            return false, "The aura model contains no BasePart."
+        end
+
+        clone.PrimaryPart = part
+
+        for _, object in ipairs(clone:GetDescendants()) do
+            if object:IsA("BasePart") then
+                object.Anchored = false
+                object.CanCollide = false
+                object.Massless = true
+            end
+        end
+
+        clone:PivotTo(root.CFrame)
+
+        local weld = Instance.new("WeldConstraint")
+        weld.Part0 = root
+        weld.Part1 = part
+        weld.Parent = part
+
+    elseif clone:IsA("BasePart") then
+        clone.Anchored = false
+        clone.CanCollide = false
+        clone.Massless = true
+        clone.CFrame = root.CFrame
+        clone.Parent = character
+
+        local weld = Instance.new("WeldConstraint")
+        weld.Part0 = root
+        weld.Part1 = clone
+        weld.Parent = clone
+
+    elseif clone:IsA("Folder") then
+        clone.Parent = character
+
+    else
+        clone.Parent = root
+    end
+
+    equippedObject = clone
+    return true, "Equipped " .. assetName
+end
+
+--// UI HELPERS
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "ZorexJSONGenerator"
+gui.ResetOnSpawn = false
+gui.IgnoreGuiInset = true
+gui.Parent = playerGui
+
+local function create(className, properties, parent)
+    local object = Instance.new(className)
+
+    for property, value in pairs(properties) do
+        object[property] = value
+    end
+
+    object.Parent = parent
+    return object
+end
+
+local main = create("Frame", {
+    Name = "Main",
+    Size = UDim2.fromOffset(720, 540),
+    Position = UDim2.new(0.5, -360, 0.5, -270),
+    BackgroundColor3 = theme.background,
+    BorderSizePixel = 0,
+}, gui)
+
+create("UICorner", {
+    CornerRadius = UDim.new(0, 12),
+}, main)
+
+local outline = create("UIStroke", {
+    Color = theme.accent,
+    Thickness = 1.5,
+}, main)
+
+local top = create("Frame", {
+    Size = UDim2.new(1, 0, 0, 45),
+    BackgroundColor3 = theme.panel,
+    BorderSizePixel = 0,
+}, main)
+
+create("UICorner", {
+    CornerRadius = UDim.new(0, 12),
+}, top)
+
+create("TextLabel", {
+    Position = UDim2.fromOffset(15, 0),
+    Size = UDim2.new(1, -130, 1, 0),
+    BackgroundTransparency = 1,
+    Text = "ZOREX  |  JSON MENU GENERATOR",
+    TextColor3 = theme.text,
+    Font = Enum.Font.GothamBold,
+    TextSize = 16,
+    TextXAlignment = Enum.TextXAlignment.Left,
+}, top)
+
+local function makeButton(parent, text, size, position, callback)
+    local button = create("TextButton", {
+        Size = size,
+        Position = position,
+        BackgroundColor3 = theme.panel,
+        BorderSizePixel = 0,
+        Text = text,
+        TextColor3 = theme.text,
+        Font = Enum.Font.GothamSemibold,
+        TextSize = 12,
+        AutoButtonColor = true,
+    }, parent)
+
+    create("UICorner", {
+        CornerRadius = UDim.new(0, 6),
+    }, button)
+
+    button.Activated:Connect(callback)
+    return button
+end
+
+local function makeLabel(parent, text, size, position)
+    return create("TextLabel", {
+        Size = size,
+        Position = position,
+        BackgroundTransparency = 1,
+        Text = text,
+        TextColor3 = theme.text,
+        Font = Enum.Font.Gotham,
+        TextSize = 12,
+        TextWrapped = true,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        TextYAlignment = Enum.TextYAlignment.Center,
+    }, parent)
+end
+
+local function makeTextBox(parent, placeholder, size, position)
+    local box = create("TextBox", {
+        Size = size,
+        Position = position,
+        BackgroundColor3 = Color3.fromRGB(7, 9, 14),
+        BorderSizePixel = 0,
+        TextColor3 = Color3.fromRGB(225, 255, 225),
+        PlaceholderColor3 = theme.muted,
+        PlaceholderText = placeholder,
+        Text = "",
+        ClearTextOnFocus = false,
+        TextWrapped = false,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        TextYAlignment = Enum.TextYAlignment.Top,
+        Font = Enum.Font.Code,
+        TextSize = 12,
+        MultiLine = true,
+        TextEditable = true,
+    }, parent)
+
+    create("UICorner", {
+        CornerRadius = UDim.new(0, 6),
+    }, box)
+
+    return box
+end
+
+local body = create("Frame", {
+    Position = UDim2.fromOffset(10, 55),
+    Size = UDim2.new(1, -20, 1, -95),
+    BackgroundTransparency = 1,
+}, main)
+
+local status = makeLabel(
+    main,
+    "Ready | RightShift hides/shows the menu",
+    UDim2.new(1, -20, 0, 24),
+    UDim2.new(0, 10, 1, -29)
+)
+
+local function setStatus(message)
+    status.Text = message
+end
+
+--// DRAG MENU
+
+local dragging = false
+local dragStart
+local dragOrigin
+
+top.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = true
+        dragStart = input.Position
+        dragOrigin = main.Position
+    end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+    if dragging and input.UserInputType == Enum.UserInputType.MouseMovement then
+        local delta = input.Position - dragStart
+
+        main.Position = UDim2.new(
+            dragOrigin.X.Scale,
+            dragOrigin.X.Offset + delta.X,
+            dragOrigin.Y.Scale,
+            dragOrigin.Y.Offset + delta.Y
+        )
+    end
+end)
+
+UserInputService.InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = false
+    end
+end)
+
+local openButton = makeButton(
+    top, "_", UDim2.fromOffset(35, 28),
+    UDim2.new(1, -82, 0, 8),
+    function()
+        main.Visible = false
+    end
+)
+
+local closeButton = makeButton(
+    top, "X", UDim2.fromOffset(35, 28),
+    UDim2.new(1, -42, 0, 8),
+    function()
+        main.Visible = false
+    end
+)
+closeButton.BackgroundColor3 = Color3.fromRGB(115, 40, 55)
+
+--// NAVIGATION
+
+local nav = create("Frame", {
+    Size = UDim2.new(0, 145, 1, 0),
+    BackgroundColor3 = theme.panel,
+    BorderSizePixel = 0,
+}, body)
+
+create("UICorner", {
+    CornerRadius = UDim.new(0, 8),
+}, nav)
+
+local pagesHolder = create("Frame", {
+    Position = UDim2.fromOffset(155, 0),
+    Size = UDim2.new(1, -155, 1, 0),
+    BackgroundTransparency = 1,
+}, body)
+
+local pages = {}
+local tabs = {}
+
+local function newPage(name)
+    local page = create("Frame", {
+        Name = name,
+        Size = UDim2.fromScale(1, 1),
+        BackgroundTransparency = 1,
+        Visible = false,
+    }, pagesHolder)
+
+    pages[name] = page
+    return page
+end
+
+local function showPage(name)
+    for pageName, page in pairs(pages) do
+        page.Visible = pageName == name
+    end
+
+    for tabName, tab in pairs(tabs) do
+        tab.BackgroundColor3 =
+            tabName == name and theme.accent or theme.background
+    end
+end
+
+local function newTab(name, order)
+    tabs[name] = makeButton(
+        nav,
+        name,
+        UDim2.new(1, -12, 0, 37),
+        UDim2.fromOffset(6, 8 + (order - 1) * 44),
+        function()
+            showPage(name)
+        end
+    )
+
+    tabs[name].BackgroundColor3 = theme.background
+end
+
+local auraPage = newPage("Auras")
+local jsonPage = newPage("JSON / Code")
+local savedPage = newPage("Saved")
+
+newTab("Auras", 1)
+newTab("JSON / Code", 2)
+newTab("Saved", 3)
+
+--// AURA MENU
+
+local auraSearch = create("TextBox", {
+    Size = UDim2.new(1, 0, 0, 34),
+    BackgroundColor3 = theme.panel,
+    BorderSizePixel = 0,
+    Text = "",
+    PlaceholderText = "Search imported and discovered auras...",
+    PlaceholderColor3 = theme.muted,
+    TextColor3 = theme.text,
+    Font = Enum.Font.Gotham,
+    TextSize = 12,
+    ClearTextOnFocus = false,
+}, auraPage)
+
+create("UICorner", {
+    CornerRadius = UDim.new(0, 6),
+}, auraSearch)
+
+local auraScroll = create("ScrollingFrame", {
+    Position = UDim2.fromOffset(0, 42),
+    Size = UDim2.new(1, 0, 1, -80),
+    BackgroundColor3 = theme.panel,
+    BorderSizePixel = 0,
+    ScrollBarThickness = 5,
+    AutomaticCanvasSize = Enum.AutomaticSize.Y,
+    CanvasSize = UDim2.new(),
+}, auraPage)
+
+create("UICorner", {
+    CornerRadius = UDim.new(0, 8),
+}, auraScroll)
+
+local auraLayout = create("UIListLayout", {
+    Padding = UDim.new(0, 6),
+    SortOrder = Enum.SortOrder.LayoutOrder,
+}, auraScroll)
+
+create("UIPadding", {
+    PaddingTop = UDim.new(0, 7),
+    PaddingLeft = UDim.new(0, 7),
+    PaddingRight = UDim.new(0, 7),
+    PaddingBottom = UDim.new(0, 7),
+}, auraScroll)
+
+local function rebuildAuraList()
+    for _, child in ipairs(auraScroll:GetChildren()) do
+        if child:IsA("Frame") then
+            child:Destroy()
+        end
+    end
+
+    local filter = auraSearch.Text:lower()
+    local entries = buildCombinedEntries()
+    local order = 0
+
+    for _, entry in ipairs(entries) do
+        if filter == "" or entry.name:lower():find(filter, 1, true) then
+            order += 1
+
+            local row = create("Frame", {
+                Size = UDim2.new(1, -4, 0, 45),
+                BackgroundColor3 = theme.background,
+                BorderSizePixel = 0,
+                LayoutOrder = order,
+            }, auraScroll)
+
+            create("UICorner", {
+                CornerRadius = UDim.new(0, 6),
+            }, row)
+
+            local text = makeLabel(
+                row,
+                entry.name .. "  [" .. entry.type .. "]",
+                UDim2.new(1, -180, 1, 0),
+                UDim2.fromOffset(9, 0)
+            )
+
+            text.TextTruncate = Enum.TextTruncate.AtEnd
+
+            makeButton(
+                row, "EQUIP",
+                UDim2.fromOffset(65, 29),
+                UDim2.new(1, -158, 0.5, -14),
+                function()
+                    local ok, message = equipAsset(entry.assetName)
+                    setStatus(message)
+                    if ok then
+                        statusText(message)
+                    end
+                end
+            )
+
+            makeButton(
+                row, "SAVE",
+                UDim2.fromOffset(52, 29),
+                UDim2.new(1, -85, 0.5, -14),
+                function()
+                    local found = false
+
+                    for _, saved in ipairs(savedEntries) do
+                        if saved.name == entry.name and saved.type == entry.type then
+                            found = true
+                            break
+                        end
+                    end
+
+                    if not found then
+                        table.insert(savedEntries, entry)
+                    end
+
+                    setStatus("Saved: " .. entry.name)
+                end
+            )
+        end
+    end
+
+    if order == 0 then
+        makeLabel(
+            auraScroll,
+            "No matching entries. Import JSON or add assets to ReplicatedStorage.Auras.",
+            UDim2.new(1, -12, 0, 48),
+            UDim2.new()
+        )
+    end
+end
+
+auraSearch:GetPropertyChangedSignal("Text"):Connect(rebuildAuraList)
+
+makeButton(
+    auraPage, "UNEQUIP",
+    UDim2.new(1, 0, 0, 30),
+    UDim2.new(0, 0, 1, -30),
+    function()
+        clearEquipped()
+        setStatus("Aura unequipped.")
+    end
+)
+
+--// JSON INPUT AND GENERATED SOURCE OUTPUT
+
+makeLabel(
+    jsonPage,
+    "PASTE YOUR JSON",
+    UDim2.new(1, 0, 0, 22),
+    UDim2.new()
+)
+
+local jsonInput = makeTextBox(
+    jsonPage,
+    'Example: ["Blue Aura", {"name":"Fire","type":"Skin"}]',
+    UDim2.new(1, 0, 0, 88),
+    UDim2.fromOffset(0, 24)
+)
+
+local output = makeTextBox(
+    jsonPage,
+    "Generated Lua code or JSON will appear here.",
+    UDim2.new(1, 0, 1, -190),
+    UDim2.fromOffset(0, 157)
+)
+
+local function generateStandaloneCode()
+    local combined = buildCombinedEntries()
+
+    -- The generated LocalScript receives the imported entries as embedded JSON.
+    local configJSON = HttpService:JSONEncode(combined)
+
+    local template = [==[
+--// ZOREX GENERATED AURA MENU
+--// Generated from imported JSON and discovered aura names.
+--// Put this LocalScript in StarterPlayer > StarterPlayerScripts.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local HttpService = game:GetService("HttpService")
+
+local Player = Players.LocalPlayer
+local PlayerGui = Player:WaitForChild("PlayerGui")
+local CONFIG_JSON = __ZOREX_CONFIG__
+local Config = HttpService:JSONDecode(CONFIG_JSON)
+
+local Folder = ReplicatedStorage:WaitForChild("Auras")
+local Existing = PlayerGui:FindFirstChild("ZorexGeneratedAuraMenu")
+if Existing then Existing:Destroy() end
+
+local Gui = Instance.new("ScreenGui")
+Gui.Name = "ZorexGeneratedAuraMenu"
+Gui.ResetOnSpawn = false
+Gui.Parent = PlayerGui
+
+local Main = Instance.new("Frame")
+Main.Size = UDim2.fromOffset(400, 440)
+Main.Position = UDim2.new(0.5, -200, 0.5, -220)
+Main.BackgroundColor3 = Color3.fromRGB(14, 15, 22)
+Main.BorderSizePixel = 0
+Main.Parent = Gui
+Instance.new("UICorner", Main).CornerRadius = UDim.new(0, 10)
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, -50, 0, 42)
+Title.Position = UDim2.fromOffset(12, 0)
+Title.BackgroundTransparency = 1
+Title.Text = "ZOREX GENERATED MENU"
+Title.TextColor3 = Color3.new(1, 1, 1)
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 15
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.Parent = Main
+
+local Close = Instance.new("TextButton")
+Close.Size = UDim2.fromOffset(32, 28)
+Close.Position = UDim2.new(1, -40, 0, 7)
+Close.Text = "X"
+Close.Parent = Main
+Close.Activated:Connect(function() Gui.Enabled = false end)
+
+local Scroll = Instance.new("ScrollingFrame")
+Scroll.Position = UDim2.fromOffset(10, 48)
+Scroll.Size = UDim2.new(1, -20, 1, -58)
+Scroll.BackgroundColor3 = Color3.fromRGB(24, 26, 37)
+Scroll.BorderSizePixel = 0
+Scroll.ScrollBarThickness = 5
+Scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+Scroll.CanvasSize = UDim2.new()
+Scroll.Parent = Main
+
+local Layout = Instance.new("UIListLayout")
+Layout.Padding = UDim.new(0, 5)
+Layout.Parent = Scroll
+
+local Padding = Instance.new("UIPadding")
+Padding.PaddingTop = UDim.new(0, 6)
+Padding.PaddingLeft = UDim.new(0, 6)
+Padding.PaddingRight = UDim.new(0, 6)
+Padding.Parent = Scroll
+
+local function Equip(name)
+    local asset = Folder:FindFirstChild(name)
+    if not asset then
+        warn("[ZOREX] Missing aura asset:", name)
+        return
+    end
+
+    local character = Player.Character
+    if not character then return end
+
+    local root = character:FindFirstChild("HumanoidRootPart")
+    if not root then return end
+
+    for _, obj in ipairs(character:GetChildren()) do
+        if obj.Name == "ZorexGeneratedEquippedAura" then
+            obj:Destroy()
+        end
+    end
+
+    local clone = asset:Clone()
+    clone.Name = "ZorexGeneratedEquippedAura"
+
+    if clone:IsA("Model") then
+        local part = clone.PrimaryPart or clone:FindFirstChildWhichIsA("BasePart", true)
+        clone.Parent = character
+
+        if not part then
+            clone:Destroy()
+            warn("[ZOREX] Aura model has no BasePart:", name)
+            return
+        end
+
+        clone.PrimaryPart = part
+
+        for _, obj in ipairs(clone:GetDescendants()) do
+            if obj:IsA("BasePart") then
+                obj.Anchored = false
+                obj.CanCollide = false
+                obj.Massless = true
+            end
+        end
+
+        clone:PivotTo(root.CFrame)
+
+        local weld = Instance.new("WeldConstraint")
+        weld.Part0 = root
+        weld.Part1 = part
+        weld.Parent = part
+
+    elseif clone:IsA("BasePart") then
+        clone.Anchored = false
+        clone.CanCollide = false
+        clone.Massless = true
+        clone.CFrame = root.CFrame
+        clone.Parent = character
+
+        local weld = Instance.new("WeldConstraint")
+        weld.Part0 = root
+        weld.Part1 = clone
+        weld.Parent = clone
+
+    else
+        clone.Parent = root
+    end
+end
+
+local entries = {}
+local seen = {}
+
+local function Add(entry)
+    if typeof(entry) ~= "table" or typeof(entry.name) ~= "string" then
+        return
+    end
+
+    local key = tostring(entry.type or "Aura") .. "\0" .. entry.name
+    if seen[key] then return end
+    seen[key] = true
+    table.insert(entries, entry)
+end
+
+for _, entry in ipairs(Config) do
+    Add(entry)
+end
+
+-- Add assets discovered when this generated menu runs.
+for _, asset in ipairs(Folder:GetChildren()) do
+    Add({
+        name = asset.Name,
+        type = "Aura",
+        assetName = asset.Name,
+    })
+end
+
+table.sort(entries, function(a, b)
+    return a.name:lower() < b.name:lower()
+end)
+
+for index, entry in ipairs(entries) do
+    local row = Instance.new("Frame")
+    row.Size = UDim2.new(1, -4, 0, 42)
+    row.BackgroundColor3 = Color3.fromRGB(14, 15, 22)
+    row.BorderSizePixel = 0
+    row.LayoutOrder = index
+    row.Parent = Scroll
+    Instance.new("UICorner", row).CornerRadius = UDim.new(0, 6)
+
+    local label = Instance.new("TextLabel")
+    label.Position = UDim2.fromOffset(8, 0)
+    label.Size = UDim2.new(1, -100, 1, 0)
+    label.BackgroundTransparency = 1
+    label.Text = entry.name .. " [" .. tostring(entry.type or "Aura") .. "]"
+    label.TextColor3 = Color3.new(1, 1, 1)
+    label.Font = Enum.Font.Gotham
+    label.TextSize = 11
+    label.TextXAlignment = Enum.TextXAlignment.Left
+    label.TextTruncate = Enum.TextTruncate.AtEnd
+    label.Parent = row
+
+    local button = Instance.new("TextButton")
+    button.Size = UDim2.fromOffset(78, 28)
+    button.Position = UDim2.new(1, -84, 0.5, -14)
+    button.BackgroundColor3 = Color3.fromRGB(153, 83, 255)
+    button.Text = "EQUIP"
+    button.TextColor3 = Color3.new(1, 1, 1)
+    button.Font = Enum.Font.GothamBold
+    button.TextSize = 11
+    button.Parent = row
+    button.Activated:Connect(function()
+        Equip(entry.assetName or entry.name)
+    end)
+end
+
+-- RightShift toggles the generated menu.
+game:GetService("UserInputService").InputBegan:Connect(function(input, processed)
+    if not processed and input.KeyCode == Enum.KeyCode.RightShift then
+        Gui.Enabled = not Gui.Enabled
+    end
+end)
+]==]
+
+    return template:gsub("__ZOREX_CONFIG__", function()
+        return string.format("%q", configJSON)
+    end)
+end
+
+makeButton(
+    jsonPage,
+    "IMPORT JSON",
+    UDim2.new(0.32, -4, 0, 30),
+    UDim2.fromOffset(0, 119),
+    function()
+        local ok, message = importJSON(jsonInput.Text)
+
+        setStatus(message)
+
+        if ok then
+            rebuildAuraList()
+        end
+    end
+)
+
+makeButton(
+    jsonPage,
+    "GENERATE MENU",
+    UDim2.new(0.32, -4, 0, 30),
+    UDim2.new(0.34, 0, 0, 119),
+    function()
+        generatedEntries = buildCombinedEntries()
+        rebuildAuraList()
+        showPage("Auras")
+        setStatus("Menu generated with " .. #generatedEntries .. " entries.")
+    end
+)
+
+makeButton(
+    jsonPage,
+    "GENERATE CODE",
+    UDim2.new(0.32, -4, 0, 30),
+    UDim2.new(0.68, 0, 0, 119),
+    function()
+        local ok, code = pcall(generateStandaloneCode)
+
+        if not ok then
+            setStatus("Code generation failed: " .. tostring(code))
+            return
+        end
+
+        output.Text = code
+        output.CursorPosition = 1
+        output.SelectionStart = 1
+        setStatus("Full Lua source generated. Click output, Ctrl+A, Ctrl+C.")
+    end
+)
+
+makeButton(
+    jsonPage,
+    "GENERATE JSON",
+    UDim2.new(0.49, -3, 0, 28),
+    UDim2.new(0, 0, 1, -29),
+    function()
+        local ok, json = pcall(function()
+            return HttpService:JSONEncode(buildCombinedEntries())
+        end)
+
+        if ok then
+            output.Text = json
+            output.CursorPosition = 1
+            output.SelectionStart = 1
+            setStatus("JSON generated. Click output, Ctrl+A, Ctrl+C.")
+        else
+            setStatus("JSON generation failed.")
+        end
+    end
+)
+
+makeButton(
+    jsonPage,
+    "CLEAR OUTPUT",
+    UDim2.new(0.49, -3, 0, 28),
+    UDim2.new(0.51, 0, 1, -29),
+    function()
+        output.Text = ""
+        setStatus("Output cleared.")
+    end
+)
+
+--// SAVED AURAS
+
+local savedScroll = create("ScrollingFrame", {
+    Size = UDim2.fromScale(1, 1),
+    BackgroundColor3 = theme.panel,
+    BorderSizePixel = 0,
+    ScrollBarThickness = 5,
+    AutomaticCanvasSize = Enum.AutomaticSize.Y,
+    CanvasSize = UDim2.new(),
+}, savedPage)
+
+create("UICorner", {
+    CornerRadius = UDim.new(0, 8),
+}, savedScroll)
+
+local savedLayout = create("UIListLayout", {
+    Padding = UDim.new(0, 6),
+}, savedScroll)
+
+local function rebuildSaved()
+    for _, child in ipairs(savedScroll:GetChildren()) do
+        if child:IsA("Frame") then
+            child:Destroy()
+        end
+    end
+
+    for index, entry in ipairs(savedEntries) do
+        local row = create("Frame", {
+            Size = UDim2.new(1, -8, 0, 40),
+            BackgroundColor3 = theme.background,
+            BorderSizePixel = 0,
+            LayoutOrder = index,
+        }, savedScroll)
+
+        create("UICorner", {
+            CornerRadius = UDim.new(0, 6),
+        }, row)
+
+        makeLabel(
+            row,
+            entry.name,
+            UDim2.new(1, -95, 1, 0),
+            UDim2.fromOffset(8, 0)
+        )
+
+        makeButton(
+            row, "REMOVE",
+            UDim2.fromOffset(75, 27),
+            UDim2.new(1, -82, 0.5, -13),
+            function()
+                for i, saved in ipairs(savedEntries) do
+                    if saved == entry then
+                        table.remove(savedEntries, i)
+                        break
+                    end
+                end
+
+                rebuildSaved()
+                setStatus("Removed from saved list.")
+            end
+        )
+    end
+end
+
+-- Refresh when aura assets are added or removed.
+auraFolder.ChildAdded:Connect(function()
+    task.defer(rebuildAuraList)
+end)
+
+auraFolder.ChildRemoved:Connect(function()
+    task.defer(rebuildAuraList)
+end)
+
+-- Rebuild saved list when switching to it.
+tabs.Saved.Activated:Connect(rebuildSaved)
+
+-- RightShift shows/hides the main generator.
+UserInputService.InputBegan:Connect(function(input, processed)
+    if not processed and input.KeyCode == Enum.KeyCode.RightShift then
+        menuOpen = not menuOpen
+        main.Visible = menuOpen
+    end
+end)
+
+rebuildAuraList()
+showPage("Auras")
+setStatus("Ready | Import JSON, then Generate Menu or Generate Code.")
+]])
+table.insert(conns,UIS.InputBegan:Connect(function(i,g) if not g and i.KeyCode==Enum.KeyCode.RightShift then root.Visible=not root.Visible end end))
+xb.MouseButton1Click:Connect(function() for _,c in ipairs(conns) do c:Disconnect() end sg:Destroy() end)
+task.delay(2,function() if lf then lf:Destroy() end root.Visible=true end)
