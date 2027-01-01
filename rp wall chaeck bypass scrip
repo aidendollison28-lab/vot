@@ -1,0 +1,917 @@
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local CoreGui = game:GetService("CoreGui")
+
+local player = Players.LocalPlayer
+local parentGui = gethui and gethui() or CoreGui
+
+-- Clean up old menu if re-executed
+local existing = parentGui:FindFirstChild("DesyncMenuUI")
+if existing then
+	existing:Destroy()
+end
+
+-- State Variables
+local isActive = false
+local isNoClip = true
+local isAntiTrap = true
+local isSilentSteps = true
+local isFlying = false
+local isSpeedBoost = false
+local isHighJump = false
+local isMinimized = false
+local wasAlreadySitting = false
+
+local realCharacter = nil
+local ghostCharacter = nil
+local steppedConn = nil
+local flyConn = nil
+local toolConnections = {}
+local animConnections = {}
+local activeCloneToolVisual = nil
+local activeCloneToolRef = nil
+
+local rayParams = RaycastParams.new()
+rayParams.FilterType = Enum.RaycastFilterType.Exclude
+
+-- Mutes or unmutes all footstep/movement Sound instances inside the clone
+local function updateCloneSounds(clone, muted)
+	if not clone then return end
+	for _, desc in ipairs(clone:GetDescendants()) do
+		if desc:IsA("Sound") then
+			if muted then
+				if desc:GetAttribute("OrigVolume") == nil then
+					desc:SetAttribute("OrigVolume", desc.Volume)
+				end
+				desc.Volume = 0
+				desc:Stop()
+			else
+				local orig = desc:GetAttribute("OrigVolume")
+				if orig ~= nil then
+					desc.Volume = orig
+				end
+			end
+		end
+	end
+end
+
+-- Triggers the closest ProximityPrompt or ClickDetector around the clone's current position
+local function triggerNearbyInteractions(clone)
+	if not clone then return end
+	local cRoot = clone:FindFirstChild("HumanoidRootPart")
+	if not cRoot then return end
+
+	local bestPrompt = nil
+	local bestPromptDist = math.huge
+
+	local bestClick = nil
+	local bestClickDist = math.huge
+
+	for _, desc in ipairs(workspace:GetDescendants()) do
+		if desc:IsA("ProximityPrompt") and desc.Enabled then
+			local parentPart = desc.Parent:IsA("BasePart") and desc.Parent or desc.Parent:FindFirstChildWhichIsA("BasePart")
+			if parentPart then
+				local dist = (parentPart.Position - cRoot.Position).Magnitude
+				if dist <= (desc.MaxActivationDistance + 8) and dist < bestPromptDist then
+					bestPrompt = desc
+					bestPromptDist = dist
+				end
+			end
+		elseif desc:IsA("ClickDetector") then
+			local parentPart = desc.Parent:IsA("BasePart") and desc.Parent or desc.Parent:FindFirstChildWhichIsA("BasePart")
+			if parentPart then
+				local dist = (parentPart.Position - cRoot.Position).Magnitude
+				if dist <= (desc.MaxActivationDistance + 8) and dist < bestClickDist then
+					bestClick = desc
+					bestClickDist = dist
+				end
+			end
+		end
+	end
+
+	if bestPrompt then
+		if fireproximityprompt then
+			pcall(fireproximityprompt, bestPrompt)
+		else
+			pcall(function()
+				bestPrompt:InputHoldBegin()
+				task.wait(bestPrompt.HoldDuration)
+				bestPrompt:InputHoldEnd()
+			end)
+		end
+	elseif bestClick then
+		if fireclickdetector then
+			pcall(fireclickdetector, bestClick)
+		end
+	end
+end
+
+-- Freezes your REAL body in its exact current pose (standing stays standing, sitting stays sitting)
+local function setRealBodyFrozen(char, freeze)
+	if not char then return end
+	local hrp = char:FindFirstChild("HumanoidRootPart")
+	local hum = char:FindFirstChildOfClass("Humanoid")
+	if not hrp or not hum then return end
+
+	if freeze then
+		hum.WalkSpeed = 0
+		hum.JumpPower = 0
+		hum.JumpHeight = 0
+		hrp.AssemblyLinearVelocity = Vector3.zero
+		hrp.AssemblyAngularVelocity = Vector3.zero
+		hrp.Anchored = true
+	else
+		hrp.Anchored = false
+		if wasAlreadySitting or hum.SeatPart ~= nil then
+			hum.Sit = true
+		end
+		hum.WalkSpeed = 16
+		hum.JumpPower = 50
+		hum.JumpHeight = 7.2
+	end
+end
+
+-- Attaches a visual copy of a Tool/Weapon onto ONLY the clone's hand
+local function clearCloneToolVisual()
+	if activeCloneToolVisual then
+		activeCloneToolVisual:Destroy()
+		activeCloneToolVisual = nil
+	end
+end
+
+local function attachToolToClone(tool, clone)
+	clearCloneToolVisual()
+	if not tool or not clone then return end
+
+	local handle = tool:FindFirstChild("Handle")
+	local rightHand = clone:FindFirstChild("RightHand") or clone:FindFirstChild("Right Arm")
+	if not handle or not rightHand then return end
+
+	local toolModel = Instance.new("Model")
+	toolModel.Name = "CloneEquippedTool"
+
+	local handleClone = handle:Clone()
+	handleClone.Anchored = false
+	handleClone.CanCollide = false
+	handleClone.CanTouch = false
+	handleClone.CanQuery = false
+	handleClone.Massless = true
+	handleClone.Parent = toolModel
+
+	for _, child in ipairs(tool:GetChildren()) do
+		if child:IsA("BasePart") and child ~= handle then
+			local partCopy = child:Clone()
+			partCopy.Anchored = false
+			partCopy.CanCollide = false
+			partCopy.CanTouch = false
+			partCopy.CanQuery = false
+			partCopy.Massless = true
+			local offset = handle.CFrame:ToObjectSpace(child.CFrame)
+			partCopy.CFrame = handleClone.CFrame * offset
+			local weld = Instance.new("WeldConstraint")
+			weld.Part0 = handleClone
+			weld.Part1 = partCopy
+			weld.Parent = partCopy
+			partCopy.Parent = toolModel
+		end
+	end
+
+	local gripOffset = CFrame.new(0, -1, 0) * CFrame.Angles(-math.pi / 2, 0, 0)
+	handleClone.CFrame = rightHand.CFrame * gripOffset * tool.Grip:Inverse()
+
+	local handWeld = Instance.new("WeldConstraint")
+	handWeld.Part0 = rightHand
+	handWeld.Part1 = handleClone
+	handWeld.Parent = handleClone
+
+	toolModel.Parent = clone
+	activeCloneToolVisual = toolModel
+end
+
+-- Binds E key, Clicks, and 1-9 Tools so the clone interacts with everything seamlessly
+local function setupCloneToolsAndInteractions(sourceChar, targetClone)
+	for _, conn in ipairs(toolConnections) do conn:Disconnect() end
+	table.clear(toolConnections)
+
+	clearCloneToolVisual()
+	activeCloneToolRef = nil
+
+	local realHum = sourceChar:FindFirstChildOfClass("Humanoid")
+	if realHum then
+		realHum:UnequipTools()
+	end
+
+	local backpack = player:FindFirstChildOfClass("Backpack")
+
+	local keyMap = {
+		[Enum.KeyCode.One] = 1, [Enum.KeyCode.Two] = 2, [Enum.KeyCode.Three] = 3,
+		[Enum.KeyCode.Four] = 4, [Enum.KeyCode.Five] = 5, [Enum.KeyCode.Six] = 6,
+		[Enum.KeyCode.Seven] = 7, [Enum.KeyCode.Eight] = 8, [Enum.KeyCode.Nine] = 9,
+	}
+
+	table.insert(toolConnections, UserInputService.InputBegan:Connect(function(input, gameProcessed)
+		if gameProcessed or not isActive then return end
+
+		if input.KeyCode == Enum.KeyCode.E then
+			triggerNearbyInteractions(targetClone)
+			return
+		end
+
+		local slot = keyMap[input.KeyCode]
+		if slot and backpack then
+			local tools = {}
+			for _, item in ipairs(backpack:GetChildren()) do
+				if item:IsA("Tool") then
+					table.insert(tools, item)
+				end
+			end
+			table.sort(tools, function(a, b) return a.Name < b.Name end)
+
+			local chosen = tools[slot]
+			if chosen then
+				if activeCloneToolRef == chosen then
+					activeCloneToolRef = nil
+					clearCloneToolVisual()
+				else
+					activeCloneToolRef = chosen
+					attachToolToClone(chosen, targetClone)
+				end
+			end
+		end
+
+		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+			if activeCloneToolRef then
+				pcall(function()
+					activeCloneToolRef:Activate()
+				end)
+			else
+				local mouse = player:GetMouse()
+				local target = mouse and mouse.Target
+				if target then
+					local cd = target:FindFirstChildOfClass("ClickDetector") or (target.Parent and target.Parent:FindFirstChildOfClass("ClickDetector"))
+					if cd and fireclickdetector then
+						pcall(fireclickdetector, cd)
+					end
+				end
+			end
+		end
+	end))
+end
+
+-- Drives your exact equipped Animation IDs on the clone independently
+local function setupEquippedAnimations(sourceChar, targetClone)
+	for _, conn in ipairs(animConnections) do
+		conn:Disconnect()
+	end
+	table.clear(animConnections)
+
+	local cHum = targetClone:FindFirstChildOfClass("Humanoid")
+	local animator = cHum and (cHum:FindFirstChildOfClass("Animator") or Instance.new("Animator", cHum))
+	if not cHum or not animator then return end
+
+	local clonedAnimate = targetClone:FindFirstChild("Animate")
+	if clonedAnimate then
+		clonedAnimate:Destroy()
+	end
+
+	local realAnimate = sourceChar:FindFirstChild("Animate")
+	local function getAnimObj(folderName, fallbackId)
+		local folder = realAnimate and realAnimate:FindFirstChild(folderName)
+		if folder then
+			for _, child in ipairs(folder:GetChildren()) do
+				if child:IsA("Animation") and child.AnimationId ~= "" then
+					local copy = Instance.new("Animation")
+					copy.AnimationId = child.AnimationId
+					return copy
+				end
+			end
+		end
+		local fallback = Instance.new("Animation")
+		fallback.AnimationId = fallbackId
+		return fallback
+	end
+
+	local isR15 = (cHum.RigType == Enum.HumanoidRigType.R15)
+	local idleAnim  = getAnimObj("idle",  isR15 and "rbxassetid://507766388" or "rbxassetid://180435571")
+	local walkAnim  = getAnimObj("walk",  isR15 and "rbxassetid://507777826" or "rbxassetid://180426354")
+	local runAnim   = getAnimObj("run",   isR15 and "rbxassetid://507767714" or "rbxassetid://180426354")
+	local jumpAnim  = getAnimObj("jump",  isR15 and "rbxassetid://507765000" or "rbxassetid://125750702")
+	local fallAnim  = getAnimObj("fall",  isR15 and "rbxassetid://507767968" or "rbxassetid://180436148")
+	local sitAnim   = getAnimObj("sit",   isR15 and "rbxassetid://2506281703" or "rbxassetid://178130996")
+	local climbAnim = getAnimObj("climb", isR15 and "rbxassetid://507765644" or "rbxassetid://180436334")
+
+	local tracks = {
+		Idle  = animator:LoadAnimation(idleAnim),
+		Walk  = animator:LoadAnimation(walkAnim),
+		Run   = animator:LoadAnimation(runAnim),
+		Jump  = animator:LoadAnimation(jumpAnim),
+		Fall  = animator:LoadAnimation(fallAnim),
+		Sit   = animator:LoadAnimation(sitAnim),
+		Climb = animator:LoadAnimation(climbAnim),
+	}
+
+	tracks.Idle.Priority  = Enum.AnimationPriority.Idle
+	tracks.Walk.Priority  = Enum.AnimationPriority.Movement
+	tracks.Run.Priority   = Enum.AnimationPriority.Movement
+	tracks.Jump.Priority  = Enum.AnimationPriority.Action
+	tracks.Fall.Priority  = Enum.AnimationPriority.Action
+	tracks.Sit.Priority   = Enum.AnimationPriority.Action
+	tracks.Climb.Priority = Enum.AnimationPriority.Movement
+
+	local currentTrack = nil
+	local function playTrack(track, speed)
+		if currentTrack ~= track then
+			if currentTrack then
+				currentTrack:Stop(0.15)
+			end
+			currentTrack = track
+			if currentTrack then
+				currentTrack:Play(0.15)
+			end
+		end
+		if currentTrack and speed then
+			currentTrack:AdjustSpeed(speed)
+		end
+	end
+
+	playTrack(tracks.Idle, 1)
+
+	table.insert(animConnections, cHum.Running:Connect(function(speed)
+		if cHum.Sit then return end
+		if speed > 0.75 then
+			if speed >= 11 then
+				playTrack(tracks.Run, speed / 16)
+			else
+				playTrack(tracks.Walk, speed / 10)
+			end
+		else
+			playTrack(tracks.Idle, 1)
+		end
+	end))
+
+	table.insert(animConnections, cHum.Jumping:Connect(function(active)
+		if active then
+			playTrack(tracks.Jump, 1)
+		end
+	end))
+
+	table.insert(animConnections, cHum.FreeFalling:Connect(function(active)
+		if active and not isFlying then
+			playTrack(tracks.Fall, 1)
+		end
+	end))
+
+	table.insert(animConnections, cHum.Seated:Connect(function(active)
+		if active then
+			playTrack(tracks.Sit, 1)
+		else
+			playTrack(tracks.Idle, 1)
+		end
+	end))
+
+	table.insert(animConnections, cHum.Climbing:Connect(function(speed)
+		if speed > 0.1 then
+			playTrack(tracks.Climb, speed / 12)
+		else
+			playTrack(tracks.Climb, 0)
+		end
+	end))
+end
+
+-- Fly System
+local function stopFly()
+	isFlying = false
+	if flyConn then
+		flyConn:Disconnect()
+		flyConn = nil
+	end
+	if ghostCharacter then
+		local cRoot = ghostCharacter:FindFirstChild("HumanoidRootPart")
+		local cHum = ghostCharacter:FindFirstChildOfClass("Humanoid")
+		if cRoot then
+			local bv = cRoot:FindFirstChild("CloneFlyVelocity")
+			local bg = cRoot:FindFirstChild("CloneFlyGyro")
+			if bv then bv:Destroy() end
+			if bg then bg:Destroy() end
+		end
+		if cHum then
+			cHum.PlatformStand = false
+		end
+	end
+end
+
+local function startFly()
+	if not isActive or not ghostCharacter then return end
+	local cRoot = ghostCharacter:FindFirstChild("HumanoidRootPart")
+	local cHum = ghostCharacter:FindFirstChildOfClass("Humanoid")
+	if not cRoot or not cHum then return end
+
+	isFlying = true
+	cHum.Sit = false
+	cHum.PlatformStand = true
+
+	local bv = Instance.new("BodyVelocity")
+	bv.Name = "CloneFlyVelocity"
+	bv.MaxForce = Vector3.new(9e9, 9e9, 9e9)
+	bv.Velocity = Vector3.zero
+	bv.Parent = cRoot
+
+	local bg = Instance.new("BodyGyro")
+	bg.Name = "CloneFlyGyro"
+	bg.MaxTorque = Vector3.new(9e9, 9e9, 9e9)
+	bg.P = 9e4
+	bg.CFrame = cRoot.CFrame
+	bg.Parent = cRoot
+
+	flyConn = RunService.RenderStepped:Connect(function()
+		if not isFlying or not isActive or not ghostCharacter then
+			stopFly()
+			return
+		end
+		local cam = workspace.CurrentCamera
+		if not cam then return end
+
+		local flySpeed = isSpeedBoost and 95 or 48
+		local moveDir = Vector3.zero
+
+		if UserInputService:IsKeyDown(Enum.KeyCode.W) then moveDir += cam.CFrame.LookVector end
+		if UserInputService:IsKeyDown(Enum.KeyCode.S) then moveDir -= cam.CFrame.LookVector end
+		if UserInputService:IsKeyDown(Enum.KeyCode.A) then moveDir -= cam.CFrame.RightVector end
+		if UserInputService:IsKeyDown(Enum.KeyCode.D) then moveDir += cam.CFrame.RightVector end
+		if UserInputService:IsKeyDown(Enum.KeyCode.Space) then
+			moveDir += Vector3.new(0, 1, 0)
+		end
+		if UserInputService:IsKeyDown(Enum.KeyCode.LeftShift) or UserInputService:IsKeyDown(Enum.KeyCode.Q) then
+			moveDir -= Vector3.new(0, 1, 0)
+		end
+
+		if moveDir.Magnitude > 0 then
+			moveDir = moveDir.Unit * flySpeed
+		end
+
+		bv.Velocity = moveDir
+		bg.CFrame = cam.CFrame
+	end)
+end
+
+-- ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "DesyncMenuUI"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = parentGui
+
+-- Main Window
+local mainFrame = Instance.new("Frame")
+mainFrame.Name = "MainFrame"
+mainFrame.Size = UDim2.new(0, 330, 0, 385)
+mainFrame.Position = UDim2.new(0.5, -165, 0.5, -192)
+mainFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 31)
+mainFrame.BorderSizePixel = 0
+mainFrame.Active = true
+mainFrame.Draggable = true
+mainFrame.Parent = screenGui
+
+local mainCorner = Instance.new("UICorner")
+mainCorner.CornerRadius = UDim.new(0, 8)
+mainCorner.Parent = mainFrame
+
+-- Top Bar
+local topBar = Instance.new("Frame")
+topBar.Size = UDim2.new(1, 0, 0, 36)
+topBar.BackgroundColor3 = Color3.fromRGB(36, 36, 44)
+topBar.BorderSizePixel = 0
+topBar.Parent = mainFrame
+
+local topCorner = Instance.new("UICorner")
+topCorner.CornerRadius = UDim.new(0, 8)
+topCorner.Parent = topBar
+
+local titleLabel = Instance.new("TextLabel")
+titleLabel.Size = UDim2.new(1, -76, 1, 0)
+titleLabel.Position = UDim2.new(0, 12, 0, 0)
+titleLabel.BackgroundTransparency = 1
+titleLabel.Text = "Astral Clone Hub"
+titleLabel.TextColor3 = Color3.fromRGB(240, 240, 245)
+titleLabel.TextXAlignment = Enum.TextXAlignment.Left
+titleLabel.Font = Enum.Font.GothamBold
+titleLabel.TextSize = 13
+titleLabel.Parent = topBar
+
+-- Hide ("-") Button
+local hideButton = Instance.new("TextButton")
+hideButton.Size = UDim2.new(0, 28, 0, 28)
+hideButton.Position = UDim2.new(1, -64, 0, 4)
+hideButton.BackgroundColor3 = Color3.fromRGB(70, 75, 90)
+hideButton.Text = "-"
+hideButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+hideButton.Font = Enum.Font.GothamBold
+hideButton.TextSize = 16
+hideButton.Parent = topBar
+
+local hideCorner = Instance.new("UICorner")
+hideCorner.CornerRadius = UDim.new(0, 6)
+hideCorner.Parent = hideButton
+
+-- Close ("X") Button
+local closeButton = Instance.new("TextButton")
+closeButton.Size = UDim2.new(0, 28, 0, 28)
+closeButton.Position = UDim2.new(1, -32, 0, 4)
+closeButton.BackgroundColor3 = Color3.fromRGB(200, 60, 60)
+closeButton.Text = "X"
+closeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+closeButton.Font = Enum.Font.GothamBold
+closeButton.TextSize = 14
+closeButton.Parent = topBar
+
+local closeCorner = Instance.new("UICorner")
+closeCorner.CornerRadius = UDim.new(0, 6)
+closeCorner.Parent = closeButton
+
+-- Content Container
+local contentFrame = Instance.new("Frame")
+contentFrame.Size = UDim2.new(1, 0, 1, -36)
+contentFrame.Position = UDim2.new(0, 0, 0, 36)
+contentFrame.BackgroundTransparency = 1
+contentFrame.Parent = mainFrame
+
+-- Master Astral Clone Button
+local toggleButton = Instance.new("TextButton")
+toggleButton.Size = UDim2.new(1, -24, 0, 42)
+toggleButton.Position = UDim2.new(0, 12, 0, 10)
+toggleButton.BackgroundColor3 = Color3.fromRGB(185, 65, 65)
+toggleButton.Text = "Astral Clone: OFF (Activate First)"
+toggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+toggleButton.Font = Enum.Font.GothamBold
+toggleButton.TextSize = 14
+toggleButton.Parent = contentFrame
+
+local toggleCorner = Instance.new("UICorner")
+toggleCorner.CornerRadius = UDim.new(0, 6)
+toggleCorner.Parent = toggleButton
+
+local function makeFeatureBtn(text, xScale, xOffset, yPos, wScale, wOffset)
+	local btn = Instance.new("TextButton")
+	btn.Size = UDim2.new(wScale, wOffset, 0, 34)
+	btn.Position = UDim2.new(xScale, xOffset, 0, yPos)
+	btn.BackgroundColor3 = Color3.fromRGB(45, 48, 60)
+	btn.Text = text
+	btn.TextColor3 = Color3.fromRGB(150, 155, 170)
+	btn.Font = Enum.Font.GothamBold
+	btn.TextSize = 12
+	btn.Parent = contentFrame
+
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, 6)
+	c.Parent = btn
+	return btn
+end
+
+local flyBtn      = makeFeatureBtn("Fly: OFF",                      0,   12, 60,  0.5, -15)
+local sitBtn      = makeFeatureBtn("Clone Sit Down",                0.5, 3,  60,  0.5, -15)
+local speedBtn    = makeFeatureBtn("Speed Boost: OFF",              0,   12, 100, 0.5, -15)
+local jumpBtn     = makeFeatureBtn("Super Jump: OFF",               0.5, 3,  100, 0.5, -15)
+local noclipBtn   = makeFeatureBtn("Floor-Safe NoClip: ON",         0,   12, 140, 1,   -24)
+local antiTrapBtn = makeFeatureBtn("Anti-Trap / No-Touch Walls: ON",0,   12, 180, 1,   -24)
+local silentBtn   = makeFeatureBtn("Silent Footsteps: ON",          0,   12, 220, 1,   -24)
+local interactBtn = makeFeatureBtn("Interact / Press E Nearby",     0,   12, 260, 1,   -24)
+
+local statusLabel = Instance.new("TextLabel")
+statusLabel.Size = UDim2.new(1, -24, 0, 36)
+statusLabel.Position = UDim2.new(0, 12, 0, 300)
+statusLabel.BackgroundTransparency = 1
+statusLabel.TextWrapped = true
+statusLabel.Text = "Anti-Trap disables Touched & hitbox triggers on clone parts."
+statusLabel.TextColor3 = Color3.fromRGB(160, 165, 180)
+statusLabel.Font = Enum.Font.Gotham
+statusLabel.TextSize = 11
+statusLabel.Parent = contentFrame
+
+local function refreshFeatureUI()
+	if not isActive then
+		for _, b in ipairs({ flyBtn, sitBtn, speedBtn, jumpBtn, noclipBtn, antiTrapBtn, silentBtn, interactBtn }) do
+			b.BackgroundColor3 = Color3.fromRGB(40, 42, 52)
+			b.TextColor3 = Color3.fromRGB(130, 135, 150)
+		end
+		flyBtn.Text = "Fly: OFF"
+		speedBtn.Text = "Speed Boost: OFF"
+		jumpBtn.Text = "Super Jump: OFF"
+		return
+	end
+
+	flyBtn.Text = isFlying and "Fly: ON" or "Fly: OFF"
+	flyBtn.BackgroundColor3 = isFlying and Color3.fromRGB(65, 130, 230) or Color3.fromRGB(55, 60, 75)
+	flyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+	sitBtn.BackgroundColor3 = Color3.fromRGB(55, 60, 75)
+	sitBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+	speedBtn.Text = isSpeedBoost and "Speed Boost: ON" or "Speed Boost: OFF"
+	speedBtn.BackgroundColor3 = isSpeedBoost and Color3.fromRGB(65, 130, 230) or Color3.fromRGB(55, 60, 75)
+	speedBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+	jumpBtn.Text = isHighJump and "Super Jump: ON" or "Super Jump: OFF"
+	jumpBtn.BackgroundColor3 = isHighJump and Color3.fromRGB(65, 130, 230) or Color3.fromRGB(55, 60, 75)
+	jumpBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+	noclipBtn.Text = isNoClip and "Floor-Safe NoClip: ON" or "Floor-Safe NoClip: OFF"
+	noclipBtn.BackgroundColor3 = isNoClip and Color3.fromRGB(65, 130, 230) or Color3.fromRGB(55, 60, 75)
+	noclipBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+	antiTrapBtn.Text = isAntiTrap and "Anti-Trap / No-Touch Walls: ON" or "Anti-Trap / No-Touch Walls: OFF"
+	antiTrapBtn.BackgroundColor3 = isAntiTrap and Color3.fromRGB(65, 130, 230) or Color3.fromRGB(55, 60, 75)
+	antiTrapBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+	silentBtn.Text = isSilentSteps and "Silent Footsteps: ON" or "Silent Footsteps: OFF"
+	silentBtn.BackgroundColor3 = isSilentSteps and Color3.fromRGB(65, 130, 230) or Color3.fromRGB(55, 60, 75)
+	silentBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+	interactBtn.BackgroundColor3 = Color3.fromRGB(50, 145, 95)
+	interactBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+end
+
+-- Stop Astral Clone
+local function stopAstralClone()
+	isActive = false
+	stopFly()
+	isSpeedBoost = false
+	isHighJump = false
+
+	if steppedConn then
+		steppedConn:Disconnect()
+		steppedConn = nil
+	end
+
+	for _, conn in ipairs(animConnections) do conn:Disconnect() end
+	table.clear(animConnections)
+
+	for _, conn in ipairs(toolConnections) do conn:Disconnect() end
+	table.clear(toolConnections)
+
+	clearCloneToolVisual()
+	activeCloneToolRef = nil
+
+	if realCharacter and realCharacter.Parent then
+		setRealBodyFrozen(realCharacter, false)
+		player.Character = realCharacter
+
+		local realHum = realCharacter:FindFirstChildOfClass("Humanoid")
+		if workspace.CurrentCamera and realHum then
+			workspace.CurrentCamera.CameraType = Enum.CameraType.Custom
+			workspace.CurrentCamera.CameraSubject = realHum
+		end
+	end
+
+	if ghostCharacter then
+		ghostCharacter:Destroy()
+		ghostCharacter = nil
+	end
+
+	realCharacter = nil
+	toggleButton.BackgroundColor3 = Color3.fromRGB(185, 65, 65)
+	toggleButton.Text = "Astral Clone: OFF (Activate First)"
+	statusLabel.Text = "Anti-Trap disables Touched & hitbox triggers on clone parts."
+	refreshFeatureUI()
+end
+
+-- Start Astral Clone
+local function startAstralClone()
+	local char = player.Character
+	local hrp = char and char:FindFirstChild("HumanoidRootPart")
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	if not char or not hrp or not hum then return end
+
+	isActive = true
+	realCharacter = char
+	wasAlreadySitting = hum.Sit or (hum.SeatPart ~= nil)
+	local spawnBaseCFrame = hrp.CFrame
+
+	char.Archivable = true
+	local clone = char:Clone()
+	char.Archivable = false
+
+	clone.Name = player.Name .. "_AstralClone"
+
+	for _, desc in ipairs(clone:GetDescendants()) do
+		if desc:IsA("Script") or desc:IsA("Tool") then
+			desc:Destroy()
+		elseif desc:IsA("BasePart") then
+			desc.Anchored = false
+			desc.CanTouch = not isAntiTrap
+			desc.CanQuery = not isAntiTrap
+			if desc.Name ~= "HumanoidRootPart" then
+				desc.Transparency = math.max(desc.Transparency, 0.35)
+			end
+		end
+	end
+
+	local baseSpeed = hum.WalkSpeed > 0 and hum.WalkSpeed or 16
+	local baseJumpPower = hum.JumpPower > 0 and hum.JumpPower or 50
+	local baseJumpHeight = hum.JumpHeight > 0 and hum.JumpHeight or 7.2
+
+	setRealBodyFrozen(char, true)
+
+	clone:PivotTo(spawnBaseCFrame * CFrame.new(0, 0, -3))
+	clone.Parent = workspace
+	ghostCharacter = clone
+
+	player.Character = clone
+
+	local cloneHum = clone:FindFirstChildOfClass("Humanoid")
+	if cloneHum then
+		cloneHum.Sit = false
+		cloneHum.WalkSpeed = baseSpeed
+		cloneHum.JumpPower = baseJumpPower
+		cloneHum.JumpHeight = baseJumpHeight
+	end
+
+	if workspace.CurrentCamera and cloneHum then
+		workspace.CurrentCamera.CameraType = Enum.CameraType.Custom
+		workspace.CurrentCamera.CameraSubject = cloneHum
+	end
+
+	setupEquippedAnimations(char, clone)
+	setupCloneToolsAndInteractions(char, clone)
+
+	updateCloneSounds(clone, isSilentSteps)
+	clone.DescendantAdded:Connect(function(desc)
+		if isSilentSteps and desc:IsA("Sound") then
+			desc:SetAttribute("OrigVolume", desc.Volume)
+			desc.Volume = 0
+			desc:Stop()
+		end
+		if isAntiTrap and desc:IsA("BasePart") then
+			desc.CanTouch = false
+			desc.CanQuery = false
+		end
+	end)
+
+	steppedConn = RunService.Stepped:Connect(function()
+		if not isActive then return end
+		if not ghostCharacter or not ghostCharacter.Parent or not realCharacter or not realCharacter.Parent then
+			stopAstralClone()
+			return
+		end
+
+		local rHum = realCharacter:FindFirstChildOfClass("Humanoid")
+		local rRoot = realCharacter:FindFirstChild("HumanoidRootPart")
+		if rHum and rRoot then
+			if wasAlreadySitting then
+				rHum.Sit = true
+			end
+			rHum.Jump = false
+			rHum:Move(Vector3.zero)
+			rRoot.AssemblyLinearVelocity = Vector3.zero
+			rRoot.AssemblyAngularVelocity = Vector3.zero
+		end
+
+		local cRoot = ghostCharacter:FindFirstChild("HumanoidRootPart")
+		local cHum = ghostCharacter:FindFirstChildOfClass("Humanoid")
+		if not cRoot or not cHum then
+			stopAstralClone()
+			return
+		end
+
+		cHum.WalkSpeed = isSpeedBoost and (baseSpeed * 2.2) or baseSpeed
+		if cHum.UseJumpPower then
+			cHum.JumpPower = isHighJump and (baseJumpPower * 2) or baseJumpPower
+		else
+			cHum.JumpHeight = isHighJump and (baseJumpHeight * 2.2) or baseJumpHeight
+		end
+
+		if isSilentSteps then
+			for _, s in ipairs(cRoot:GetChildren()) do
+				if s:IsA("Sound") and s.IsPlaying then
+					s.Volume = 0
+					s:Stop()
+				end
+			end
+		end
+
+		local isSitting = cHum.Sit or (cHum.SeatPart ~= nil)
+
+		local cam = workspace.CurrentCamera
+		if cam and cam.CameraSubject ~= cHum then
+			cam.CameraSubject = cHum
+		end
+
+		-- Enforce Anti-Trap (CanTouch & CanQuery off) & No-Clip every physics step
+		for _, part in ipairs(ghostCharacter:GetDescendants()) do
+			if part:IsA("BasePart") then
+				part.CanTouch = not isAntiTrap
+				part.CanQuery = not isAntiTrap
+				if (isNoClip and not isSitting) or isFlying then
+					part.CanCollide = false
+				end
+			end
+		end
+
+		if isNoClip and not isSitting and not isFlying then
+			rayParams.FilterDescendantsInstances = { ghostCharacter, realCharacter }
+			local floorRay = workspace:Raycast(cRoot.Position, Vector3.new(0, -10, 0), rayParams)
+			local standOffset = cHum.HipHeight + (cRoot.Size.Y * 0.5)
+
+			if floorRay then
+				local targetY = floorRay.Position.Y + standOffset
+				if cRoot.Position.Y <= targetY + 0.15 and cRoot.AssemblyLinearVelocity.Y <= 0 then
+					cRoot.CFrame = CFrame.new(cRoot.Position.X, targetY, cRoot.Position.Z) * cRoot.CFrame.Rotation
+					cRoot.AssemblyLinearVelocity = Vector3.new(cRoot.AssemblyLinearVelocity.X, 0, cRoot.AssemblyLinearVelocity.Z)
+				end
+			elseif cRoot.AssemblyLinearVelocity.Y < -2 then
+				cRoot.AssemblyLinearVelocity = Vector3.new(cRoot.AssemblyLinearVelocity.X, 0, cRoot.AssemblyLinearVelocity.Z)
+			end
+		end
+	end)
+
+	toggleButton.BackgroundColor3 = Color3.fromRGB(50, 165, 95)
+	toggleButton.Text = "Astral Clone: ON"
+	statusLabel.Text = "Clone active! Trap walls & touch barriers are ignored."
+	refreshFeatureUI()
+end
+
+-- Button Connections
+toggleButton.MouseButton1Click:Connect(function()
+	if isActive then
+		stopAstralClone()
+	else
+		startAstralClone()
+	end
+end)
+
+flyBtn.MouseButton1Click:Connect(function()
+	if not isActive then return end
+	if isFlying then
+		stopFly()
+	else
+		startFly()
+	end
+	refreshFeatureUI()
+end)
+
+sitBtn.MouseButton1Click:Connect(function()
+	if not isActive or not ghostCharacter then return end
+	local cHum = ghostCharacter:FindFirstChildOfClass("Humanoid")
+	if cHum then
+		if isFlying then stopFly() end
+		cHum.Sit = not cHum.Sit
+		refreshFeatureUI()
+	end
+end)
+
+speedBtn.MouseButton1Click:Connect(function()
+	if not isActive then return end
+	isSpeedBoost = not isSpeedBoost
+	refreshFeatureUI()
+end)
+
+jumpBtn.MouseButton1Click:Connect(function()
+	if not isActive then return end
+	isHighJump = not isHighJump
+	refreshFeatureUI()
+end)
+
+noclipBtn.MouseButton1Click:Connect(function()
+	if not isActive then return end
+	isNoClip = not isNoClip
+	refreshFeatureUI()
+end)
+
+antiTrapBtn.MouseButton1Click:Connect(function()
+	if not isActive then return end
+	isAntiTrap = not isAntiTrap
+	refreshFeatureUI()
+end)
+
+silentBtn.MouseButton1Click:Connect(function()
+	if not isActive then return end
+	isSilentSteps = not isSilentSteps
+	if ghostCharacter then
+		updateCloneSounds(ghostCharacter, isSilentSteps)
+	end
+	refreshFeatureUI()
+end)
+
+interactBtn.MouseButton1Click:Connect(function()
+	if not isActive or not ghostCharacter then return end
+	triggerNearbyInteractions(ghostCharacter)
+end)
+
+-- Hide & Close Logic
+hideButton.MouseButton1Click:Connect(function()
+	isMinimized = not isMinimized
+	contentFrame.Visible = not isMinimized
+	if isMinimized then
+		mainFrame.Size = UDim2.new(0, 330, 0, 36)
+		hideButton.Text = "+"
+	else
+		mainFrame.Size = UDim2.new(0, 330, 0, 385)
+		hideButton.Text = "-"
+	end
+end)
+
+closeButton.MouseButton1Click:Connect(function()
+	stopAstralClone()
+	screenGui:Destroy()
+end)
+
+refreshFeatureUI()
