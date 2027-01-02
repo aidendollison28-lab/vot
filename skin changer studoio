@@ -65,7 +65,7 @@ local function addBtn(p,lbl,code)
     local b=Instance.new("TextButton",f)
     b.Size=BTN_STYLE==2 and UDim2.new(0,92,0,26) or UDim2.new(1,-20,0,24)
     b.Position=BTN_STYLE==2 and UDim2.new(1,-100,0.5,-13) or UDim2.new(0,10,1,-30)
-    b.BackgroundColor3=BTN_STYLE==3 and Color3.fromRGB(28,34,48) or C1 b.Text="Execute" b.TextColor3=Color3.new(1,1,1) b.Font=Enum.Font.GothamBold b.TextSize=11 b.ZIndex=7 Instance.new("UICorner",b).CornerRadius=UDim.new(0,7)
+    b.BackgroundColor3=BTN_STYLE==3 and Color3.fromRGB(28,34,48) or C1 b.Text=(lbl=="Get More Skins Updated") and "Get More Skins Updated" or "Execute" b.TextColor3=Color3.new(1,1,1) b.Font=Enum.Font.GothamBold b.TextSize=11 b.ZIndex=7 Instance.new("UICorner",b).CornerRadius=UDim.new(0,7)
     local fn=loadstring(code)
     b.MouseButton1Click:Connect(function() if fn then pcall(fn) end end)
 end
@@ -3838,6 +3838,586 @@ UserInputService.InputChanged:Connect(function(i)
 	end
 end)
 ]])
+
+-- Added button: launch the full ZOREX ACCESSORY STUDIO script.
+addBtn(t1,"Get More Skins Updated",[=[
+-- ZOREX ACCESSORY STUDIO
+-- Standalone LocalScript for Roblox Studio / your own experience.
+-- Scans all client-visible descendants once on startup; press Rescan to scan again.
+-- Includes shop/catalog folders and model-based cosmetics where replicated to this client. Server-only storage is inaccessible.
+
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+local ContentProvider = game:GetService("ContentProvider")
+local HttpService = game:GetService("HttpService")
+local LocalPlayer = Players.LocalPlayer
+local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
+
+local old = PlayerGui:FindFirstChild("ZorexAccessoryStudio")
+if old then old:Destroy() end
+
+local COLORS = {bg=Color3.fromRGB(17,18,25), panel=Color3.fromRGB(27,29,40), panel2=Color3.fromRGB(36,39,53), purple=Color3.fromRGB(145,90,255), text=Color3.fromRGB(242,242,250), muted=Color3.fromRGB(165,169,190), red=Color3.fromRGB(205,70,83), green=Color3.fromRGB(65,170,125)}
+local gui = Instance.new("ScreenGui")
+gui.Name = "ZorexAccessoryStudio"; gui.ResetOnSpawn = false; gui.Parent = PlayerGui
+
+local function make(class, props, parent)
+    local obj = Instance.new(class)
+    for k,v in pairs(props) do obj[k] = v end
+    obj.Parent = parent
+    return obj
+end
+local function corner(obj, radius) make("UICorner", {CornerRadius=UDim.new(0,radius or 7)}, obj) end
+local function label(parent, text, size, pos, fontSize, color)
+    return make("TextLabel", {BackgroundTransparency=1, Text=text, Size=size, Position=pos, Font=Enum.Font.Gotham, TextSize=fontSize or 12, TextColor3=color or COLORS.text, TextXAlignment=Enum.TextXAlignment.Left, TextYAlignment=Enum.TextYAlignment.Center}, parent)
+end
+local function button(parent, text, size, pos, color)
+    local b = make("TextButton", {Text=text, Size=size, Position=pos, BackgroundColor3=color or COLORS.panel2, TextColor3=COLORS.text, Font=Enum.Font.GothamBold, TextSize=12, AutoButtonColor=true, BorderSizePixel=0}, parent); corner(b,6); return b
+end
+
+local main = make("Frame", {Name="Main", Size=UDim2.fromOffset(730,760), Position=UDim2.new(.5,-365,.5,-380), BackgroundColor3=COLORS.bg, BorderSizePixel=0}, gui); corner(main,10)
+local top = make("Frame", {Size=UDim2.new(1,0,0,42), BackgroundColor3=COLORS.panel, BorderSizePixel=0}, main); corner(top,10)
+label(top,"ZOREX  /  ACCESSORY STUDIO",UDim2.new(1,-145,1,0),UDim2.fromOffset(14,0),15,COLORS.purple)
+label(top,"Made by Zorex",UDim2.fromOffset(120,30),UDim2.new(1,-145,0,6),11,COLORS.muted).TextXAlignment=Enum.TextXAlignment.Right
+local hideBtn = button(top,"—",UDim2.fromOffset(28,28),UDim2.new(1,-68,0,7))
+local closeBtn = button(top,"X",UDim2.fromOffset(28,28),UDim2.new(1,-34,0,7),COLORS.red)
+
+-- Drag the entire window by its title bar; buttons remain clickable.
+do
+    local dragging = false
+    local dragStart, startPosition
+    top.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            dragging = true
+            dragStart = input.Position
+            startPosition = main.Position
+            input.Changed:Connect(function()
+                if input.UserInputState == Enum.UserInputState.End then dragging = false end
+            end)
+        end
+    end)
+    UserInputService.InputChanged:Connect(function(input)
+        if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+            local delta = input.Position - dragStart
+            main.Position = UDim2.new(startPosition.X.Scale, startPosition.X.Offset + delta.X, startPosition.Y.Scale, startPosition.Y.Offset + delta.Y)
+        end
+    end)
+end
+local left = make("Frame", {Size=UDim2.fromOffset(300,700), Position=UDim2.fromOffset(10,50), BackgroundColor3=COLORS.panel, BorderSizePixel=0}, main); corner(left,8)
+local right = make("Frame", {Size=UDim2.fromOffset(400,700), Position=UDim2.fromOffset(320,50), BackgroundColor3=COLORS.panel, BorderSizePixel=0}, main); corner(right,8)
+label(left,"WORLD ACCESSORIES & CLOTHING",UDim2.new(1,-20,0,28),UDim2.fromOffset(10,5),12,COLORS.purple)
+label(left,"Scans visible world, shop/catalog folders, and replicated cosmetics.",UDim2.new(1,-20,0,28),UDim2.fromOffset(10,28),10,COLORS.muted)
+local rescan = button(left,"RESCAN WORLD",UDim2.new(0.49,-12,0,30),UDim2.fromOffset(10,60),COLORS.purple)
+local hoverPickBtn = button(left,"HOVER PICK: OFF",UDim2.new(0.49,-12,0,30),UDim2.new(0.51,2,0,60),COLORS.panel2)
+local search = make("TextBox", {Size=UDim2.new(1,-20,0,28),Position=UDim2.fromOffset(10,98),BackgroundColor3=COLORS.bg,TextColor3=COLORS.text,PlaceholderText="Search name / type...",PlaceholderColor3=COLORS.muted,Text="",Font=Enum.Font.Gotham,TextSize=12,ClearTextOnFocus=false,BorderSizePixel=0},left); corner(search,5)
+local list = make("ScrollingFrame", {Size=UDim2.new(1,-20,1,-145),Position=UDim2.fromOffset(10,134),BackgroundColor3=COLORS.bg,BorderSizePixel=0,ScrollBarThickness=5,CanvasSize=UDim2.new(0,0,0,0)},left); corner(list,6)
+local listLayout = make("UIListLayout", {Padding=UDim.new(0,4),SortOrder=Enum.SortOrder.LayoutOrder},list)
+local selectedLabel = label(right,"SELECT AN ITEM",UDim2.new(1,-20,0,26),UDim2.fromOffset(10,5),13,COLORS.purple)
+local preview = make("ViewportFrame",{Name="ItemPreview",Size=UDim2.new(1,-20,0,150),Position=UDim2.fromOffset(10,34),BackgroundColor3=COLORS.bg,BorderSizePixel=0,Ambient=Color3.fromRGB(190,190,205),LightColor=Color3.fromRGB(255,255,255),LightDirection=Vector3.new(-1,-1,-1)},right); corner(preview,7)
+local previewWorld = Instance.new("WorldModel"); previewWorld.Parent=preview
+local previewCamera = Instance.new("Camera"); previewCamera.Parent=preview; preview.CurrentCamera=previewCamera
+local info = label(right,"Select an item to preview it. Textures display when Roblox has permission to load the asset.",UDim2.new(1,-20,0,34),UDim2.fromOffset(10,188),10,COLORS.muted); info.TextWrapped=true; info.TextYAlignment=Enum.TextYAlignment.Top
+local equipBtn = button(right,"EQUIP SELECTED",UDim2.new(1,-20,0,30),UDim2.fromOffset(10,225),COLORS.green)
+local removeBtn = button(right,"REMOVE / UNEQUIP",UDim2.new(1,-20,0,28),UDim2.fromOffset(10,260),COLORS.red)
+local resetBtn = button(right,"RESET OFFSETS",UDim2.new(0.49,-12,0,28),UDim2.fromOffset(10,293))
+local saveJsonBtn = button(right,"SAVE SELECTED AS JSON",UDim2.new(0.49,-12,0,28),UDim2.new(0.51,2,0,293),COLORS.purple)
+local status = label(right,"Status: Waiting for initial scan...",UDim2.new(1,-20,0,28),UDim2.fromOffset(10,323),10,COLORS.muted); status.TextWrapped=true
+
+local records, selected, equipped = {}, nil, {}
+local offset = Vector3.zero
+local rotation = Vector3.zero
+local sliderControls = {}
+local hoverPickEnabled = false
+local lastHoveredRecord = nil
+local function setStatus(s) status.Text = "Status: "..s end
+
+local SHOP_WORDS={"shop","store","catalog","catalogue","accessory","accessories","cosmetic","cosmetics","item","items","display","displaycase","showcase","inventory","wardrobe","avatar","hat","hair","face","back","aura","wing","cape","tail","mask","glove","shoe","shirt","pants","hood","helmet","shoulder","neck","outfit","skin","preview","collectible","merchant"}
+local function hasShopContext(inst)
+    local p=inst
+    while p and p~=game do
+        local n=string.lower(p.Name)
+        for _,word in ipairs(SHOP_WORDS) do
+            if string.find(n,word,1,true) then return true end
+        end
+        p=p.Parent
+    end
+    return false
+end
+local function classify(inst)
+    -- List individual accessories/clothing no matter what their parent folder is called.
+    if inst:IsA("Accessory") then return "Accessory" end
+    if inst:IsA("Shirt") or inst:IsA("Pants") or inst:IsA("ShirtGraphic") or inst:IsA("BodyColors") then return inst.ClassName end
+    if inst:IsA("Tool") then return "Tool" end
+    if inst:IsA("Model") or inst:IsA("Folder") then
+        -- Avoid showing a whole wrapper as a duplicate when its individual accessories are listed.
+        if inst:FindFirstChildWhichIsA("Accessory",true) then return nil end
+        local hasPart = inst:FindFirstChildWhichIsA("BasePart",true)
+        if not hasPart then return nil end
+        local n=string.lower(inst.Name)
+        local ownNameLooksRelevant=false
+        for _,word in ipairs(SHOP_WORDS) do
+            if string.find(n,word,1,true) then ownNameLooksRelevant=true; break end
+        end
+        -- Search deeper than just the model name: some shops store plain-named models
+        -- inside folders named Items, Inventory, Catalog, etc.
+        if ownNameLooksRelevant or hasShopContext(inst) then return "Model cosmetic / shop item" end
+        -- Catch unnamed/generic display models with actual mesh or surface assets.
+        for _,d in ipairs(inst:GetDescendants()) do
+            if d:IsA("MeshPart") or d:IsA("SpecialMesh") or d:IsA("SurfaceAppearance") or d:IsA("Decal") or d:IsA("Texture") then
+                return "Model / textured item"
+            end
+        end
+    end
+    return nil
+end
+local function isInsideCharacter(inst)
+    local p=inst
+    while p and p~=workspace do
+        if p:IsA("Model") and p:FindFirstChildOfClass("Humanoid") then return true end
+        p=p.Parent
+    end
+    return false
+end
+local function clearList()
+    for _,c in ipairs(list:GetChildren()) do if c:IsA("TextButton") then c:Destroy() end end
+end
+local function clearPreview()
+    for _,c in ipairs(previewWorld:GetChildren()) do c:Destroy() end
+end
+local function renderPreview(rec)
+    clearPreview()
+    if not rec or not rec.instance then return end
+    local src=rec.instance
+    if src:IsA("Shirt") or src:IsA("Pants") or src:IsA("ShirtGraphic") or src:IsA("BodyColors") then
+        info.Text="Clothing asset selected. Clothing templates need an avatar rig to preview accurately; this panel previews 3D accessories/models.\nType: "..rec.kind.."\nSource: "..rec.path
+        return
+    end
+    local clone
+    local ok,result=pcall(function()
+        if src:IsA("Accessory") or src:IsA("Tool") or src:IsA("Model") or src:IsA("BasePart") or src:IsA("Folder") then return src:Clone() end
+        return nil
+    end)
+    if ok then clone=result end
+    if not clone then info.Text="This item can be listed, but Roblox did not allow it to be cloned for preview.\nSource: "..rec.path; return end
+    for _,d in ipairs(clone:GetDescendants()) do
+        if d:IsA("Script") or d:IsA("LocalScript") or d:IsA("ModuleScript") then d:Destroy()
+        elseif d:IsA("BasePart") then d.Anchored=true; d.CanCollide=false; d.CanTouch=false; d.CanQuery=false end
+    end
+    if clone:IsA("BasePart") then clone.Anchored=true end
+    clone.Parent=previewWorld
+    local model
+    if clone:IsA("Model") then model=clone
+    else
+        model=Instance.new("Model"); model.Name="PreviewModel"; clone.Parent=model; model.Parent=previewWorld
+    end
+    local cf,size
+    local got=pcall(function() cf,size=model:GetBoundingBox() end)
+    if not got or not size then
+        local part=model:FindFirstChildWhichIsA("BasePart",true)
+        if part then cf=part.CFrame; size=part.Size else info.Text="No 3D geometry available for preview."; return end
+    end
+    local maxDim=math.max(size.X,size.Y,size.Z,1)
+    model:PivotTo(model:GetPivot()-cf.Position)
+    previewCamera.CFrame=CFrame.lookAt(Vector3.new(maxDim*1.8,maxDim*1.1,maxDim*2.4),Vector3.zero)
+    info.Text="Type: "..rec.kind.."\nSource: "..rec.path.."\nIf textures are missing, the asset may be private, unloaded, or permission-restricted."
+    task.spawn(function() pcall(function() ContentProvider:PreloadAsync(model:GetDescendants()) end) end)
+end
+
+local function renderList()
+    clearList()
+    local query=string.lower(search.Text)
+    local order=0
+    for i,rec in ipairs(records) do
+        if rec.instance and rec.instance.Parent and (query=="" or string.find(string.lower(rec.name.." "..rec.kind),query,1,true)) then
+            order+=1
+            local b=button(list,rec.name.."  ·  "..rec.kind,UDim2.new(1,-8,0,30),UDim2.fromOffset(4,0), selected==i and COLORS.purple or COLORS.panel2)
+            b.LayoutOrder=order
+            b.MouseButton1Click:Connect(function()
+                selected=i; selectedLabel.Text=rec.name; renderPreview(rec)
+                renderList()
+            end)
+        end
+    end
+    list.CanvasSize=UDim2.new(0,0,0,order*34+6)
+end
+local function scanWorld()
+    records={}; selected=nil; selectedLabel.Text="SELECT AN ITEM"; clearPreview()
+    local seen={}
+    -- Search all client-replicated containers, not just Workspace. ServerStorage and server-only shop inventories are inaccessible to LocalScripts.
+    for _,inst in ipairs(game:GetDescendants()) do
+        if not isInsideCharacter(inst) then
+            local kind=classify(inst)
+            if kind and not seen[inst] then
+                seen[inst]=true
+                local path=inst.Parent and inst.Parent:GetFullName() or "game"
+                table.insert(records,{instance=inst,name=inst.Name,kind=kind,path=path})
+            end
+        end
+    end
+    table.sort(records,function(a,b) return (a.name..a.kind):lower()<(b.name..b.kind):lower() end)
+    renderList(); setStatus("Deep scan complete: "..#records.." items found in client-visible world/shop folders. Server-only assets cannot be read.")
+end
+
+-- Hover Pick captures newly hovered items into records. Captured records remain searchable
+-- and selectable after the cursor moves elsewhere, until the user presses RESCAN WORLD.
+local function selectRecordFromWorldTarget(target)
+    if not target then return nil end
+    -- First reuse a record already in the scan list.
+    for i,rec in ipairs(records) do
+        local inst=rec.instance
+        if inst and inst.Parent and (target==inst or target:IsDescendantOf(inst)) then
+            return i,rec
+        end
+    end
+
+    -- Otherwise walk upward from the hovered part and capture the closest recognizable item.
+    local ancestor=target
+    local fallbackModel=nil
+    while ancestor and ancestor~=workspace and ancestor~=game do
+        if isInsideCharacter(ancestor) then return nil end
+        if ancestor:IsA("Model") and ancestor:FindFirstChildWhichIsA("BasePart",true) and not fallbackModel then
+            fallbackModel=ancestor
+        end
+        local kind=classify(ancestor)
+        if kind then
+            local path=ancestor.Parent and ancestor.Parent:GetFullName() or "game"
+            local rec={instance=ancestor,name=ancestor.Name,kind=kind,path=path,capturedByHover=true}
+            table.insert(records,rec)
+            table.sort(records,function(a,b) return (a.name..a.kind):lower()<(b.name..b.kind):lower() end)
+            -- Find its new index after sorting, then refresh the list so search can find it.
+            for i,item in ipairs(records) do
+                if item==rec then renderList(); return i,rec end
+            end
+        end
+        ancestor=ancestor.Parent
+    end
+
+    -- Generic named models (for example a teddy bear without mesh metadata) can still be captured.
+    local candidate=fallbackModel or (target:IsA("BasePart") and target or nil)
+    if candidate then
+        local path=candidate.Parent and candidate.Parent:GetFullName() or "game"
+        local rec={instance=candidate,name=candidate.Name,kind=candidate:IsA("Model") and "Hovered model" or "Hovered part",path=path,capturedByHover=true}
+        table.insert(records,rec)
+        table.sort(records,function(a,b) return (a.name..a.kind):lower()<(b.name..b.kind):lower() end)
+        for i,item in ipairs(records) do
+            if item==rec then renderList(); return i,rec end
+        end
+    end
+    return nil
+end
+
+hoverPickBtn.MouseButton1Click:Connect(function()
+    hoverPickEnabled=not hoverPickEnabled
+    hoverPickBtn.Text=hoverPickEnabled and "HOVER PICK: ON" or "HOVER PICK: OFF"
+    hoverPickBtn.BackgroundColor3=hoverPickEnabled and COLORS.purple or COLORS.panel2
+    lastHoveredRecord=nil
+    setStatus(hoverPickEnabled and "Hover Pick enabled. Move your cursor over a visible shop accessory/model in the world to select it." or "Hover Pick disabled.")
+end)
+
+local worldMouse=LocalPlayer:GetMouse()
+worldMouse.Move:Connect(function()
+    if not hoverPickEnabled or not gui.Parent or not main.Visible then return end
+    local target=worldMouse.Target
+    local i,rec=selectRecordFromWorldTarget(target)
+    if i and rec and i~=lastHoveredRecord then
+        lastHoveredRecord=i
+        selected=i
+        selectedLabel.Text=rec.name
+        renderPreview(rec)
+        renderList()
+        setStatus((rec.capturedByHover and "Captured and added to scan list: " or "Hover-selected: ")..rec.name..". Search for it or equip/export it; it stays in the list until Rescan.")
+    end
+end)
+
+local function removeEquipped(i)
+    local entry=equipped[i]
+    if not entry then return end
+    for _,obj in ipairs(entry.objects or {}) do if obj and obj.Parent then obj:Destroy() end end
+    if entry.clothing and entry.original then
+        local char=LocalPlayer.Character
+        if char then
+            local old=char:FindFirstChild(entry.className)
+            if old then old:Destroy() end
+            entry.original.Parent=char
+        end
+    end
+    equipped[i]=nil
+end
+local function getAttachPart(char, accessory)
+    local handle=accessory:FindFirstChild("Handle")
+    if handle then
+        for _,att in ipairs(handle:GetChildren()) do
+            if att:IsA("Attachment") then
+                local found=char:FindFirstChild(att.Name,true)
+                if found and found:IsA("Attachment") and found.Parent:IsA("BasePart") then return found.Parent end
+            end
+        end
+    end
+    return char:FindFirstChild("Head") or char:FindFirstChild("UpperTorso") or char:FindFirstChild("Torso") or char:FindFirstChild("HumanoidRootPart")
+end
+local function sanitizeCosmetic(root)
+    for _,d in ipairs(root:GetDescendants()) do
+        if d:IsA("BasePart") then d.CanCollide=false; d.CanTouch=false; d.CanQuery=false; d.Massless=true; d.AssemblyLinearVelocity=Vector3.zero; d.AssemblyAngularVelocity=Vector3.zero
+        elseif d:IsA("BodyMover") or d:IsA("LinearVelocity") or d:IsA("AngularVelocity") or d:IsA("VectorForce") or d:IsA("Torque") or d:IsA("AlignPosition") or d:IsA("AlignOrientation") then d:Destroy()
+        elseif d:IsA("Script") or d:IsA("LocalScript") then d:Destroy() end
+    end
+    if root:IsA("BasePart") then root.CanCollide=false; root.CanTouch=false; root.CanQuery=false; root.Massless=true end
+end
+local function cframeAdjustment()
+    return CFrame.new(offset) * CFrame.Angles(math.rad(rotation.X),math.rad(rotation.Y),math.rad(rotation.Z))
+end
+local function adjustEquipped()
+    local entry=selected and equipped[selected]
+    if not entry then return end
+    local adj=cframeAdjustment()
+    if entry.accessory and entry.handle and entry.handle.Parent then
+        local handle=entry.handle
+        local weld=handle:FindFirstChild("AccessoryWeld")
+        if weld and weld:IsA("Weld") and entry.baseC0 and entry.baseC1 then
+            weld.C0=entry.baseC0*adj
+            weld.C1=entry.baseC1
+        elseif entry.primary and entry.basePivot then
+            entry.model:PivotTo(entry.basePivot*adj)
+        end
+    elseif entry.modelWeld and entry.modelWeld.Parent and entry.baseC0 then
+        entry.modelWeld.C0 = entry.baseC0 * adj
+    elseif entry.model and entry.model.Parent and entry.basePivot then
+        entry.model:PivotTo(entry.basePivot*adj)
+    end
+end
+local function equipSelected()
+    if not selected then setStatus("Select an item first."); return end
+    local rec=records[selected]; if not rec or not rec.instance or not rec.instance.Parent then setStatus("That source item is no longer available. Rescan."); return end
+    if equipped[selected] then setStatus("This item is already equipped."); return end
+    local char=LocalPlayer.Character; if not char then setStatus("Character not ready."); return end
+    local src=rec.instance
+    if src:IsA("Shirt") or src:IsA("Pants") or src:IsA("ShirtGraphic") or src:IsA("BodyColors") then
+        local original=char:FindFirstChild(src.ClassName)
+        local originalClone=original and original:Clone() or nil
+        if original then original:Destroy() end
+        local clone=src:Clone(); clone.Parent=char
+        equipped[selected]={objects={clone},clothing=true,original=originalClone,className=src.ClassName}
+        setStatus("Equipped clothing. It replaces the matching clothing slot until removed."); return
+    end
+    if src:IsA("Accessory") then
+        local clone=src:Clone(); sanitizeCosmetic(clone)
+        local hum=char:FindFirstChildOfClass("Humanoid")
+        if not hum then clone:Destroy(); setStatus("No Humanoid found."); return end
+        local ok=pcall(function() hum:AddAccessory(clone) end)
+        if not ok then clone:Destroy(); setStatus("Could not attach this accessory to the current rig."); return end
+        task.wait()
+        local handle=clone:FindFirstChild("Handle")
+        local weld=handle and handle:FindFirstChild("AccessoryWeld")
+        equipped[selected]={objects={clone},accessory=true,handle=handle,baseC0=weld and weld.C0,baseC1=weld and weld.C1}
+        offset=Vector3.zero; rotation=Vector3.zero; adjustEquipped(); setStatus("Equipped "..rec.name..". Adjust with sliders."); return
+    end
+    if src:IsA("Tool") then
+        local clone=src:Clone(); sanitizeCosmetic(clone); clone.Parent=LocalPlayer:FindFirstChildOfClass("Backpack") or char
+        equipped[selected]={objects={clone}}; setStatus("Tool cloned to your Backpack if the game permits it."); return
+    end
+    if src:IsA("Model") or src:IsA("Folder") or src:IsA("BasePart") then
+        local clone
+        if src:IsA("Folder") then
+            clone=Instance.new("Model"); clone.Name=src.Name
+            for _,child in ipairs(src:GetChildren()) do
+                local ok,childClone=pcall(function() return child:Clone() end)
+                if ok and childClone then childClone.Parent=clone end
+            end
+        else
+            clone=src:Clone()
+            if clone:IsA("BasePart") then local wrapper=Instance.new("Model"); wrapper.Name=clone.Name; clone.Parent=wrapper; clone=wrapper end
+        end
+        sanitizeCosmetic(clone); clone.Parent=workspace
+        local head=char:FindFirstChild("Head")
+        local target=head or char:FindFirstChild("HumanoidRootPart") or char:FindFirstChild("UpperTorso") or char:FindFirstChild("Torso")
+        if not target then clone:Destroy(); setStatus("Could not find a character attachment part."); return end
+        local rootPart=clone.PrimaryPart or clone:FindFirstChildWhichIsA("BasePart",true)
+        if not rootPart then clone:Destroy(); setStatus("This model has no BasePart."); return end
+        clone.PrimaryPart=rootPart
+        -- Put the model in front of the face, not at floor level. Keep a relative weld so sliders work.
+        local forwardDistance=math.max(2, math.max(rootPart.Size.X,rootPart.Size.Y,rootPart.Size.Z)*0.75)
+        local desiredRootCFrame=target.CFrame * CFrame.new(0,0,-forwardDistance)
+        local pivotToRoot=clone:GetPivot():ToObjectSpace(rootPart.CFrame)
+        clone:PivotTo(desiredRootCFrame * pivotToRoot:Inverse())
+        for _,p in ipairs(clone:GetDescendants()) do
+            if p:IsA("BasePart") then
+                p.Anchored=false; p.CanCollide=false; p.CanTouch=false; p.CanQuery=false; p.Massless=true
+                -- Keep multi-part shop models together while they follow the character.
+                if p ~= rootPart then
+                    local link=Instance.new("WeldConstraint")
+                    link.Name="ZorexModelPartLink"; link.Part0=rootPart; link.Part1=p; link.Parent=rootPart
+                end
+            end
+        end
+        local weld=Instance.new("Weld")
+        weld.Name="ZorexCosmeticWeld"; weld.Part0=target; weld.Part1=rootPart
+        weld.C0=target.CFrame:ToObjectSpace(rootPart.CFrame); weld.C1=CFrame.identity; weld.Parent=rootPart
+        equipped[selected]={objects={clone},model=clone,primary=rootPart,modelWeld=weld,baseC0=weld.C0}
+        offset=Vector3.zero; rotation=Vector3.zero
+        for _,slider in ipairs(sliderControls) do slider.set(0) end
+        setStatus("Equipped in front of your face. Adjust position and rotation with the sliders."); return
+    end
+    setStatus("This item type can be found but cannot be equipped by this tool.")
+end
+
+local function makeSlider(titleText, y, minV, maxV, initial, callback)
+    label(right,titleText,UDim2.new(1,-20,0,20),UDim2.fromOffset(10,y),11,COLORS.text)
+    local track=make("Frame",{Size=UDim2.new(1,-30,0,6),Position=UDim2.fromOffset(15,y+26),BackgroundColor3=COLORS.panel2,BorderSizePixel=0},right); corner(track,3)
+    local fill=make("Frame",{Size=UDim2.new((initial-minV)/(maxV-minV),0,1,0),BackgroundColor3=COLORS.purple,BorderSizePixel=0},track); corner(fill,3)
+    local knob=make("Frame",{Size=UDim2.fromOffset(14,14),AnchorPoint=Vector2.new(.5,.5),Position=UDim2.new((initial-minV)/(maxV-minV),0,.5,0),BackgroundColor3=COLORS.text,BorderSizePixel=0},track); corner(knob,7)
+    local valueLabel=label(right,tostring(initial),UDim2.fromOffset(42,20),UDim2.new(1,-52,0,y),10,COLORS.muted); valueLabel.TextXAlignment=Enum.TextXAlignment.Right
+    local dragging=false
+    local function setFromX(x)
+        local alpha=math.clamp((x-track.AbsolutePosition.X)/track.AbsoluteSize.X,0,1)
+        local value=math.floor((minV+alpha*(maxV-minV))*10+0.5)/10
+        fill.Size=UDim2.new(alpha,0,1,0); knob.Position=UDim2.new(alpha,0,.5,0); valueLabel.Text=tostring(value); callback(value)
+    end
+    track.InputBegan:Connect(function(input) if input.UserInputType==Enum.UserInputType.MouseButton1 or input.UserInputType==Enum.UserInputType.Touch then dragging=true; setFromX(input.Position.X) end end)
+    knob.InputBegan:Connect(function(input) if input.UserInputType==Enum.UserInputType.MouseButton1 or input.UserInputType==Enum.UserInputType.Touch then dragging=true end end)
+    UserInputService.InputChanged:Connect(function(input) if dragging and (input.UserInputType==Enum.UserInputType.MouseMovement or input.UserInputType==Enum.UserInputType.Touch) then setFromX(input.Position.X) end end)
+    UserInputService.InputEnded:Connect(function(input) if input.UserInputType==Enum.UserInputType.MouseButton1 or input.UserInputType==Enum.UserInputType.Touch then dragging=false end end)
+    table.insert(sliderControls,{set=function(value) local alpha=(value-minV)/(maxV-minV); fill.Size=UDim2.new(alpha,0,1,0); knob.Position=UDim2.new(alpha,0,.5,0); valueLabel.Text=tostring(value) end})
+end
+local sliderY=365
+local function refreshAdjustment() adjustEquipped() end
+makeSlider("Move LEFT / RIGHT (SIDEWAYS)",sliderY,-5,5,0,function(v) offset=Vector3.new(v,offset.Y,offset.Z); refreshAdjustment() end)
+makeSlider("Move DOWN  ↔  UP",sliderY+48,-5,5,0,function(v) offset=Vector3.new(offset.X,v,offset.Z); refreshAdjustment() end)
+makeSlider("Move FORWARD  ↔  BACK",sliderY+96,-5,5,0,function(v) offset=Vector3.new(offset.X,offset.Y,v); refreshAdjustment() end)
+makeSlider("TURN / YAW",sliderY+144,-180,180,0,function(v) rotation=Vector3.new(rotation.X,v,rotation.Z); refreshAdjustment() end)
+makeSlider("TILT / PITCH",sliderY+192,-180,180,0,function(v) rotation=Vector3.new(v,rotation.Y,rotation.Z); refreshAdjustment() end)
+-- Roll slider is placed near the bottom of the panel.
+makeSlider("ROLL",sliderY+240,-180,180,0,function(v) rotation=Vector3.new(rotation.X,rotation.Y,v); refreshAdjustment() end)
+
+local function cframeArray(cf)
+    return {cf:GetComponents()}
+end
+
+local function serializeSelectedRecord(rec)
+    local src = rec and rec.instance
+    if not src or not src.Parent then return nil, "The selected source item is no longer available. Rescan first." end
+    local result = {
+        format = "ZorexAccessoryStudioModel",
+        version = 1,
+        name = rec.name,
+        kind = rec.kind,
+        sourcePath = rec.path,
+        sourceClass = src.ClassName,
+        note = "JSON stores model metadata and asset references, not the original Roblox binary asset itself.",
+        parts = {},
+        decals = {},
+        textures = {},
+        meshes = {},
+        surfaceAppearances = {},
+        -- Preserve the adjustment values from the sliders so the saved JSON remembers placement.
+        placement = {
+            offsetStuds = {x=offset.X, y=offset.Y, z=offset.Z},
+            rotationDegrees = {pitch=rotation.X, yaw=rotation.Y, roll=rotation.Z},
+            localAdjustmentCFrame = cframeArray(CFrame.new(offset) * CFrame.Angles(math.rad(rotation.X), math.rad(rotation.Y), math.rad(rotation.Z))),
+            description = "Offset is in studs; rotation is in degrees. These are the slider settings used when the JSON was exported."
+        },
+    }
+    local pivot = CFrame.identity
+    local gotPivot = pcall(function()
+        if src:IsA("Model") then pivot = src:GetPivot()
+        elseif src:IsA("BasePart") then pivot = src.CFrame
+        elseif src:IsA("Accessory") or src:IsA("Tool") or src:IsA("Folder") then
+            local part = src:FindFirstChildWhichIsA("BasePart", true)
+            if part then pivot = part.CFrame end
+        end
+    end)
+    if not gotPivot then pivot = CFrame.identity end
+
+    local function visit(inst)
+        if inst:IsA("BasePart") then
+            local rel = pivot:ToObjectSpace(inst.CFrame)
+            local item = {
+                name = inst.Name,
+                className = inst.ClassName,
+                size = {inst.Size.X, inst.Size.Y, inst.Size.Z},
+                relativeCFrame = cframeArray(rel),
+                color = {inst.Color.R, inst.Color.G, inst.Color.B},
+                material = tostring(inst.Material),
+                transparency = inst.Transparency,
+                reflectance = inst.Reflectance,
+                meshId = inst:IsA("MeshPart") and inst.MeshId or nil,
+                textureID = inst:IsA("MeshPart") and inst.TextureID or nil,
+            }
+            table.insert(result.parts, item)
+        elseif inst:IsA("SpecialMesh") then
+            table.insert(result.meshes, {name=inst.Name, meshType=tostring(inst.MeshType), meshId=inst.MeshId, textureId=inst.TextureId, scale={inst.Scale.X,inst.Scale.Y,inst.Scale.Z}, offset={inst.Offset.X,inst.Offset.Y,inst.Offset.Z}})
+        elseif inst:IsA("Decal") then
+            table.insert(result.decals, {name=inst.Name, texture=inst.Texture, face=tostring(inst.Face), transparency=inst.Transparency})
+        elseif inst:IsA("Texture") then
+            table.insert(result.textures, {name=inst.Name, texture=inst.Texture, face=tostring(inst.Face), transparency=inst.Transparency, studSpacingU=inst.StudsPerTileU, studSpacingV=inst.StudsPerTileV})
+        elseif inst:IsA("SurfaceAppearance") then
+            table.insert(result.surfaceAppearances, {name=inst.Name, colorMap=inst.ColorMap, metalnessMap=inst.MetalnessMap, normalMap=inst.NormalMap, roughnessMap=inst.RoughnessMap, alphaMode=tostring(inst.AlphaMode)})
+        end
+    end
+    if src:IsA("BasePart") or src:IsA("Accessory") or src:IsA("Tool") or src:IsA("Model") or src:IsA("Folder") then
+        visit(src)
+        for _,d in ipairs(src:GetDescendants()) do visit(d) end
+    elseif src:IsA("Shirt") then
+        result.clothing = {shirtTemplate=src.ShirtTemplate}
+    elseif src:IsA("Pants") then
+        result.clothing = {pantsTemplate=src.PantsTemplate}
+    elseif src:IsA("ShirtGraphic") then
+        result.clothing = {graphic=src.Graphic}
+    elseif src:IsA("BodyColors") then
+        result.clothing = {headColor=tostring(src.HeadColor), torsoColor=tostring(src.TorsoColor), leftArmColor=tostring(src.LeftArmColor), rightArmColor=tostring(src.RightArmColor), leftLegColor=tostring(src.LeftLegColor), rightLegColor=tostring(src.RightLegColor)}
+    else
+        result.note = "This instance type has limited export support; asset references may not recreate the original item."
+    end
+    return result
+end
+
+local function openJsonExport(jsonText, fileName)
+    local popup = make("Frame", {Name="JSONExportPopup", Size=UDim2.fromOffset(560,430), Position=UDim2.new(.5,-280,.5,-215), BackgroundColor3=COLORS.panel, BorderSizePixel=0, ZIndex=20}, gui); corner(popup,9)
+    label(popup,"SAVE SELECTED ITEM AS JSON",UDim2.new(1,-60,0,32),UDim2.fromOffset(12,4),14,COLORS.purple).ZIndex=21
+    local close = button(popup,"X",UDim2.fromOffset(28,26),UDim2.new(1,-36,0,6),COLORS.red); close.ZIndex=21
+    local box = make("TextBox", {Size=UDim2.new(1,-24,1,-100),Position=UDim2.fromOffset(12,38),BackgroundColor3=COLORS.bg,TextColor3=COLORS.text,PlaceholderText="JSON export",Text=jsonText,Font=Enum.Font.Code,TextSize=11,TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Top,TextWrapped=false,MultiLine=true,ClearTextOnFocus=false,TextEditable=true,BorderSizePixel=0,ZIndex=21},popup); corner(box,5)
+    local copy = button(popup,"COPY JSON",UDim2.new(.48,-8,0,30),UDim2.new(0,12,1,-48),COLORS.purple); copy.ZIndex=21
+    local save = button(popup,"SAVE .JSON FILE",UDim2.new(.48,-8,0,30),UDim2.new(.52,0,1,-48),COLORS.green); save.ZIndex=21
+    close.MouseButton1Click:Connect(function() popup:Destroy() end)
+    copy.MouseButton1Click:Connect(function()
+        local copied=false
+        if type(setclipboard)=="function" then copied=pcall(setclipboard,box.Text) end
+        if copied then setStatus("JSON copied to clipboard.") else box:CaptureFocus(); box.CursorPosition=#box.Text+1; setStatus("Clipboard API unavailable. Select the JSON text and copy it manually.") end
+    end)
+    save.MouseButton1Click:Connect(function()
+        if type(writefile)=="function" then
+            local ok,err=pcall(writefile,fileName,box.Text)
+            if ok then setStatus("Saved "..fileName) else setStatus("File save failed: "..tostring(err)) end
+        else
+            setStatus("File writing is unavailable here. Use COPY JSON, or copy the text manually.")
+            box:CaptureFocus()
+        end
+    end)
+end
+
+saveJsonBtn.MouseButton1Click:Connect(function()
+    if not selected or not records[selected] then setStatus("Select a model or accessory first."); return end
+    local rec=records[selected]
+    local data,err=serializeSelectedRecord(rec)
+    if not data then setStatus(err); return end
+    local ok,json=pcall(function() return HttpService:JSONEncode(data) end)
+    if not ok then setStatus("Could not encode this item as JSON."); return end
+    local safeName=string.gsub(rec.name or "Accessory", "[^%w_%-]", "_")
+    openJsonExport(json, "Zorex_"..safeName..".json")
+    setStatus("JSON prepared for "..rec.name..". Review the export window.")
+end)
+
+rescan.MouseButton1Click:Connect(scanWorld)
+search:GetPropertyChangedSignal("Text"):Connect(renderList)
+equipBtn.MouseButton1Click:Connect(equipSelected)
+removeBtn.MouseButton1Click:Connect(function() if selected then removeEquipped(selected); setStatus("Unequipped selected item.") else setStatus("Select an item first.") end end)
+resetBtn.MouseButton1Click:Connect(function() offset=Vector3.zero; rotation=Vector3.zero; for _,s in ipairs(sliderControls) do s.set(0) end; adjustEquipped(); setStatus("Position and rotation reset.") end)
+hideBtn.MouseButton1Click:Connect(function() main.Visible=false end)
+closeBtn.MouseButton1Click:Connect(function() for i in pairs(equipped) do removeEquipped(i) end; gui:Destroy() end)
+UserInputService.InputBegan:Connect(function(input,processed) if not processed and input.KeyCode==Enum.KeyCode.RightShift and gui.Parent then main.Visible=not main.Visible end end)
+
+-- Scan exactly once on launch. No continuous scanning loop.
+scanWorld()
+]=])
+
 table.insert(conns,UIS.InputBegan:Connect(function(i,g) if not g and i.KeyCode==Enum.KeyCode.RightShift then root.Visible=not root.Visible end end))
 xb.MouseButton1Click:Connect(function() for _,c in ipairs(conns) do c:Disconnect() end sg:Destroy() end)
 task.delay(2,function() if lf then lf:Destroy() end root.Visible=true end)
